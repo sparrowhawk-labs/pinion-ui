@@ -17,6 +17,33 @@ from the SAME `src/resources/css/*` the Blade preset uses (so it can't drift).
 > - **npm publish is pending**: claim the `@sparrowhawk-labs` npm org, `npm login`,
 >   flip `"private": true` off, then `npm publish --access public`.
 
+## Semantic mode (Tailwind + semantic colors, no Blade)
+
+For React / Inertia apps that already build with Tailwind CSS v4. Style with Tailwind
+utilities and **semantic colors only** (`bg-base-100`, `text-base-content`, `text-primary`,
+`bg-error`, ...), so every screen follows the active pinion theme.
+
+```css
+/* resources/css/app.css */
+@import 'tailwindcss';
+@import '@sparrowhawk-labs/pinion-ui-css/semantic.css'; /* daisyUI colors only + pinion themes */
+```
+
+```ts
+// vite.config.ts (vite-plus) or an oxlint config: the mode's default lint setting
+import semanticMode from '@sparrowhawk-labs/pinion-ui-css/lint/preset';
+// lint: { ...semanticMode, ... }  →  jsPlugins + 'pinion/no-raw-color': 'warn'
+```
+
+- `pinion/no-raw-color` warns on direct colors: palette utilities (`bg-red-500`,
+  `hover:border-blue-300`, `text-white`), arbitrary colors (`bg-[#ff0000]`) and literal
+  colors in inline styles (`style={{ color: '#333' }}`).
+- An intended direct color is declared with the unique marker `pn-raw-color: <reason>` in a
+  comment on the same line or the line before. A marker without a reason does not count.
+- `semantic.css` loads daisyUI with `themes: false` and every component excluded, then the
+  built pinion themes (`dist/pinion-ui.css`).
+- Tests: `npm test` (runs oxlint 1.94 over fixtures and compiles a sample app stylesheet).
+
 ## The harness (Phase 0)
 
 **North star:** the future plain-`dist` CSS must produce **computed-style-identical**

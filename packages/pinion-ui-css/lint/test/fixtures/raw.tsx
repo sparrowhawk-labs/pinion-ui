@@ -1,5 +1,5 @@
-// Every line marked `expect: raw-color` must get exactly one pinion/no-raw-color warning;
-// no other line may get one.
+// Every line marked as an expected raw color must get exactly one pinion/no-raw-color
+// warning; no other line may get one.
 import clsx from 'clsx';
 
 export function Raw({ active }: { active: boolean }) {

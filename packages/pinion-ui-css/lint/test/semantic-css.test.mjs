@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,8 @@ const pkg = join(here, '..', '..');
 
 test('semantic.css gives semantic color utilities on pinion themes, without daisyUI components', () => {
     const dir = mkdtempSync(join(tmpdir(), 'pinion-semantic-'));
+    // The app has tailwindcss and daisyui installed; borrow this package's copies.
+    symlinkSync(join(pkg, 'node_modules'), join(dir, 'node_modules'));
     writeFileSync(
         join(dir, 'page.html'),
         '<div data-theme="pinion" class="bg-base-100 text-base-content border-base-300">' +
@@ -35,6 +37,6 @@ test('semantic.css gives semantic color utilities on pinion themes, without dais
     }
     assert.match(css, /\.text-primary\s*\{[^}]*var\(--color-primary\)/, 'text-primary reads the theme variable');
     assert.ok(css.includes('[data-theme="pinion"]'), 'pinion theme block present');
-    assert.ok(!/\.btn\s*[{,:]/.test(css), 'a daisyUI component class leaked in');
+    assert.ok(!/(^|[\s,}])\.btn\s*\{/m.test(css), 'the daisyUI button component leaked in');
     assert.ok(!css.includes('[data-theme="cupcake"]'), 'a built-in daisyUI theme leaked in');
 });

@@ -16,7 +16,8 @@
     "gate:dist": "node harness/capture.mjs --css dist/pinion-ui.css --label dist --out harness/golden/dist.json && node harness/diff.mjs harness/golden/reference.json harness/golden/dist.json",
     "gen:themes": "node harness/gen-themes.mjs",
     "eject-table": "node harness/eject-table.mjs",
-    "dist": "npm run build:dist && npm run gate:dist"
+    "dist": "npm run build:dist && npm run gate:dist",
+    "test": "node --test lint/test/"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.1",
@@ -29,12 +30,18 @@
     ".": "./dist/pinion-ui.css",
     "./pinion-ui.css": "./dist/pinion-ui.css",
     "./fonts.css": "./dist/fonts.css",
-    "./source": "./src/dist.entry.css"
+    "./source": "./src/dist.entry.css",
+    "./semantic.css": "./semantic.css",
+    "./lint": "./lint/index.js",
+    "./lint/preset": "./lint/preset.js"
   },
   "files": [
     "dist",
     "fonts",
     "src/dist.entry.css",
+    "semantic.css",
+    "lint/index.js",
+    "lint/preset.js",
     "README.md"
   ]
 }
