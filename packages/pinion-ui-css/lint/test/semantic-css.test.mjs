@@ -1,0 +1,40 @@
+// Compiles an app stylesheet the way a semantic-mode app writes it (Tailwind v4 first, then this
+// package's semantic.css) over markup that uses semantic color classes, and checks the output:
+// the semantic color utilities exist and read the theme variables, pinion's themes are there,
+// and no daisyUI component class or built-in daisyUI theme leaks in.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const pkg = join(here, '..', '..');
+
+test('semantic.css gives semantic color utilities on pinion themes, without daisyUI components', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'pinion-semantic-'));
+    writeFileSync(
+        join(dir, 'page.html'),
+        '<div data-theme="pinion" class="bg-base-100 text-base-content border-base-300">' +
+            '<p class="text-primary bg-primary/10 text-error">x</p><button class="btn">y</button></div>',
+    );
+    writeFileSync(
+        join(dir, 'app.css'),
+        `@import 'tailwindcss';\n@import '${join(pkg, 'semantic.css')}';\n@source './page.html';\n`,
+    );
+    execFileSync(join(pkg, 'node_modules', '.bin', 'tailwindcss'), ['-i', 'app.css', '-o', 'out.css'], {
+        cwd: dir,
+        stdio: 'pipe',
+    });
+    const css = readFileSync(join(dir, 'out.css'), 'utf8');
+
+    for (const utility of ['.bg-base-100', '.text-base-content', '.border-base-300', '.text-primary', '.text-error']) {
+        assert.ok(css.includes(utility), `missing ${utility}`);
+    }
+    assert.match(css, /\.text-primary\s*\{[^}]*var\(--color-primary\)/, 'text-primary reads the theme variable');
+    assert.ok(css.includes('[data-theme="pinion"]'), 'pinion theme block present');
+    assert.ok(!/\.btn\s*[{,:]/.test(css), 'a daisyUI component class leaked in');
+    assert.ok(!css.includes('[data-theme="cupcake"]'), 'a built-in daisyUI theme leaked in');
+});
