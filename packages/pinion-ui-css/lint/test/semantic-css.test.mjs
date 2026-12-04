@@ -20,7 +20,8 @@ test('semantic.css gives semantic color utilities on pinion themes, without dais
     writeFileSync(
         join(dir, 'page.html'),
         '<div data-theme="pinion" class="bg-base-100 text-base-content border-base-300">' +
-            '<p class="text-primary bg-primary/10 text-error">x</p><button class="btn">y</button></div>',
+            '<p class="text-primary bg-primary/10 text-error">x</p><button class="btn">y</button>' +
+            '<div class="otp megamenu aura join glass">z</div></div>',
     );
     writeFileSync(
         join(dir, 'app.css'),
@@ -37,6 +38,14 @@ test('semantic.css gives semantic color utilities on pinion themes, without dais
     }
     assert.match(css, /\.text-primary\s*\{[^}]*var\(--color-primary\)/, 'text-primary reads the theme variable');
     assert.ok(css.includes('[data-theme="pinion"]'), 'pinion theme block present');
-    assert.ok(!/(^|[\s,}])\.btn\s*\{/m.test(css), 'the daisyUI button component leaked in');
+    for (const component of ['btn', 'otp', 'megamenu', 'aura', 'join', 'glass']) {
+        assert.ok(!new RegExp(`(^|[\\s,}])\\.${component}\\s*\\{`, 'm').test(css), `the daisyUI ${component} component leaked in`);
+    }
     assert.ok(!css.includes('[data-theme="cupcake"]'), 'a built-in daisyUI theme leaked in');
+});
+
+test('an app has to install tailwindcss and daisyui itself (peer dependencies)', () => {
+    const manifest = JSON.parse(readFileSync(join(pkg, 'package.json'), 'utf8'));
+    assert.ok(manifest.peerDependencies?.tailwindcss, 'tailwindcss is a peer dependency');
+    assert.ok(manifest.peerDependencies?.daisyui, 'daisyui is a peer dependency');
 });

@@ -12,6 +12,8 @@ export function Semantic({ active }: { active: boolean }) {
             <p style={{ color: 'currentColor', background: 'transparent' }}>keywords inline</p>
             {/* pn-raw-color: 取引先のロゴの決まった色 */}
             <p className="bg-[#e60012]">declared on the line before (JSX comment)</p>
+            <button aria-label="text-white">only class attributes and code strings are checked</button>
+            <p className="bg-(--brand) bg-[var(--x)] fill-current">variables are not direct colors</p>
             <p className="text-black">{label}</p> {/* pn-raw-color: 埋め込み先が黒を求める */}
         </div>
     );
