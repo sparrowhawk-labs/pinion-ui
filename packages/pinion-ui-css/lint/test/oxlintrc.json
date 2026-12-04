@@ -1,0 +1,5 @@
+{
+    "$comment": "The semantic-mode preset as an app would use it, pointing at this package's plugin.",
+    "jsPlugins": ["../index.js"],
+    "rules": { "pinion/no-raw-color": "warn" }
+}
