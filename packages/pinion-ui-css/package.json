@@ -37,7 +37,10 @@
     "./source": "./src/dist.entry.css",
     "./semantic.css": "./semantic.css",
     "./lint": "./lint/index.js",
-    "./lint/preset": "./lint/preset.js"
+    "./lint/preset": {
+      "types": "./lint/preset.d.ts",
+      "default": "./lint/preset.js"
+    }
   },
   "files": [
     "dist",
@@ -46,6 +49,7 @@
     "semantic.css",
     "lint/index.js",
     "lint/preset.js",
+    "lint/preset.d.ts",
     "README.md"
   ]
 }
