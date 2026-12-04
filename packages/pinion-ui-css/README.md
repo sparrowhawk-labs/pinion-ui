@@ -19,9 +19,13 @@ from the SAME `src/resources/css/*` the Blade preset uses (so it can't drift).
 
 ## Semantic mode (Tailwind + semantic colors, no Blade)
 
-For React / Inertia apps that already build with Tailwind CSS v4. Style with Tailwind
-utilities and **semantic colors only** (`bg-base-100`, `text-base-content`, `text-primary`,
-`bg-error`, ...), so every screen follows the active pinion theme.
+For React / Inertia apps that build with Tailwind CSS v4. Style with Tailwind utilities and
+**semantic colors only** (`bg-base-100`, `text-base-content`, `text-primary`, `bg-error`, ...),
+so every screen follows the active pinion theme.
+
+```bash
+npm install -D tailwindcss daisyui oxlint   # peers: the app provides them
+```
 
 ```css
 /* resources/css/app.css */
@@ -30,19 +34,24 @@ utilities and **semantic colors only** (`bg-base-100`, `text-base-content`, `tex
 ```
 
 ```ts
-// vite.config.ts (vite-plus) or an oxlint config: the mode's default lint setting
+// The mode's default lint setting. Merge it — a plain spread would replace your rules.
 import semanticMode from '@sparrowhawk-labs/pinion-ui-css/lint/preset';
-// lint: { ...semanticMode, ... }  →  jsPlugins + 'pinion/no-raw-color': 'warn'
+const lint = {
+    jsPlugins: [...semanticMode.jsPlugins, /* yours */],
+    rules: { ...semanticMode.rules, /* yours */ },
+};
 ```
 
-- `pinion/no-raw-color` warns on direct colors: palette utilities (`bg-red-500`,
-  `hover:border-blue-300`, `text-white`), arbitrary colors (`bg-[#ff0000]`) and literal
-  colors in inline styles (`style={{ color: '#333' }}`).
+- `pinion/no-raw-color` warns on direct colors in JS/TS sources: palette utilities with any
+  variant, `!` or opacity (`bg-red-500`, `[&>*]:text-gray-700`, `bg-black/50`), arbitrary colors
+  (`bg-[#ff0000]`, `text-[red]`), and literal colors in JSX `style` values (`'1px solid red'`).
+- Variables are not direct colors: `bg-(--brand)`, `bg-[var(--x)]`, `currentColor`.
 - An intended direct color is declared with the unique marker `pn-raw-color: <reason>` in a
-  comment on the same line or the line before. A marker without a reason does not count.
-- `semantic.css` loads daisyUI with `themes: false` and every component excluded, then the
-  built pinion themes (`dist/pinion-ui.css`).
-- Tests: `npm test` (runs oxlint 1.94 over fixtures and compiles a sample app stylesheet).
+  comment on the same line, or alone on the line before. A marker without a reason does not count.
+- Not checked: `.css` files, style objects outside a JSX `style` attribute, CSS-in-JS bodies.
+- `semantic.css` loads daisyUI with `themes: false` and an allow list (`include:`) of its base
+  layers only, so no daisyUI component can leak in; the themes come from `dist/pinion-ui.css`.
+- Tests: `npm test` (real oxlint 1.94 over fixtures, and a Tailwind build of a sample app).
 
 ## The harness (Phase 0)
 

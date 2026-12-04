@@ -1,3 +1,4 @@
+// 確かめ方: sparrowhawk-rust TASKS「pinion-ui のセマンティックカラーで書くモード」（2026-12-04）
 // Runs the real oxlint with the semantic-mode preset over two fixtures and checks which lines
 // get a pinion/no-raw-color warning: exactly the lines marked `expect: raw-color` in raw.tsx,
 // and none in semantic.tsx (semantic colors, keywords, and colors declared with pn-raw-color).

@@ -9,19 +9,43 @@
 const MESSAGE =
     '直接の色指定 {{token}} です。セマンティックカラー（bg-base-100・text-primary など）を使うか、意図した色なら同じ行か前の行に pn-raw-color: 理由 を書いてください。';
 
-// Color-bearing Tailwind utilities, longest first so `ring-offset` wins over `ring`.
+// Color-bearing Tailwind utilities, longest first so `border-s` wins over `border`.
 const UTILITIES = [
+    'mask-radial-from',
+    'mask-radial-to',
+    'mask-linear-from',
+    'mask-linear-to',
+    'mask-conic-from',
+    'mask-conic-to',
+    'mask-t-from',
+    'mask-t-to',
+    'mask-b-from',
+    'mask-b-to',
+    'mask-l-from',
+    'mask-l-to',
+    'mask-r-from',
+    'mask-r-to',
+    'mask-x-from',
+    'mask-x-to',
+    'mask-y-from',
+    'mask-y-to',
     'inset-shadow',
+    'text-shadow',
     'ring-offset',
     'drop-shadow',
+    'inset-ring',
+    'placeholder',
+    'decoration',
+    'border-bs',
+    'border-be',
     'border-x',
     'border-y',
     'border-t',
     'border-r',
     'border-b',
     'border-l',
-    'placeholder',
-    'decoration',
+    'border-s',
+    'border-e',
     'outline',
     'border',
     'divide',
@@ -36,7 +60,7 @@ const UTILITIES = [
     'via',
     'bg',
     'to',
-];
+].sort((a, b) => b.length - a.length);
 
 const PALETTE = [
     'slate',
@@ -67,16 +91,7 @@ const PALETTE = [
     'taupe',
 ];
 
-// Optional variant prefixes such as `hover:` or `md:`.
-const VARIANT = '(?:[A-Za-z0-9_-]+:)*';
-const UTILITY = `(?:${UTILITIES.join('|')})`;
-const SHADE = '(?:50|[1-9]00|950)';
-
-const PALETTE_UTILITY = new RegExp(`^${VARIANT}${UTILITY}-(?:${PALETTE.join('|')})-${SHADE}(?:/\\d+)?$`);
-const BLACK_WHITE_UTILITY = new RegExp(`^${VARIANT}${UTILITY}-(?:black|white)$`);
-const ARBITRARY_UTILITY = new RegExp(
-    `^${VARIANT}${UTILITY}-\\[(?:#|rgb\\(|rgba\\(|hsl\\(|hsla\\(|oklch\\(|oklab\\(|lab\\(|lch\\(|color\\()[^\\]]*\\]$`,
-);
+const PALETTE_SHADE = new RegExp(`^(?:${PALETTE.join('|')})-(?:50|[1-9]00|950)$`);
 
 // Full CSS named-color list (plus the style keywords handled separately).
 const NAMED_COLORS = new Set([
@@ -105,31 +120,146 @@ const NAMED_COLORS = new Set([
 ]);
 
 // Inline-style property names that carry a color in addition to `*color`.
-const STYLE_COLOR_PROPERTIES = new Set(['background', 'fill', 'stroke', 'outline']);
+const STYLE_COLOR_PROPERTIES = new Set([
+    'background',
+    'fill',
+    'stroke',
+    'outline',
+    'border',
+    'bordertop',
+    'borderright',
+    'borderbottom',
+    'borderleft',
+    'boxshadow',
+    'textshadow',
+]);
 
-// CSS color functions that make an inline-style value a literal color.
+// CSS color functions that make an arbitrary value or style token a literal color.
 const COLOR_FUNCTION = /^(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\(/i;
 
 const MARKER = /pn-raw-color:\s*(\S[^\n]*)/;
 
+/** The token after the last `:` that is outside square brackets and parentheses. */
+function stripVariants(token) {
+    let depth = 0;
+    for (let i = token.length - 1; i >= 0; i--) {
+        const char = token[i];
+        if (char === ']' || char === ')') depth++;
+        else if (char === '[' || char === '(') depth--;
+        else if (char === ':' && depth === 0) return token.slice(i + 1);
+    }
+    return token;
+}
+
+/** Remove the optional `/opacity` suffix (`/50`, `/[.5]`, `/(...)`). */
+function stripOpacity(value) {
+    let depth = 0;
+    for (let i = 0; i < value.length; i++) {
+        const char = value[i];
+        if (char === '[' || char === '(') depth++;
+        else if (char === ']' || char === ')') depth--;
+        else if (char === '/' && depth === 0) {
+            const suffix = value.slice(i + 1);
+            if (/^(?:\d+|\[.*\]|\(.*\))$/.test(suffix)) return value.slice(0, i);
+            return value;
+        }
+    }
+    return value;
+}
+
+/** Whether an arbitrary value's content (`[...]` or `(...)`) is a literal color. */
+function arbitraryValueIsColor(content) {
+    let value = content.trim();
+    const hint = /^([a-z-]+):/i.exec(value);
+    if (hint) {
+        if (hint[1].toLowerCase() !== 'color') return false;
+        value = value.slice(hint[0].length).trim();
+    }
+    if (!value || value.startsWith('--') || /^var\(/i.test(value)) return false;
+    if (value.startsWith('#')) return true;
+    if (COLOR_FUNCTION.test(value)) return true;
+    return NAMED_COLORS.has(value.toLowerCase());
+}
+
+/** Whether the value part of a utility (`red-500`, `[#f00]/50`, ...) is a literal color. */
+function colorValueIsRaw(value) {
+    const color = stripOpacity(value);
+    if (!color) return false;
+    if (PALETTE_SHADE.test(color) || color === 'black' || color === 'white') return true;
+    if ((color.startsWith('[') && color.endsWith(']')) || (color.startsWith('(') && color.endsWith(')'))) {
+        return arbitraryValueIsColor(color.slice(1, -1));
+    }
+    return false;
+}
+
+/** Whether a variant-stripped class token is a direct-color utility. */
+function isRawColorUtility(token) {
+    for (const utility of UTILITIES) {
+        if (!token.startsWith(`${utility}-`)) continue;
+        return colorValueIsRaw(token.slice(utility.length + 1));
+    }
+    return false;
+}
+
 /** Return the first raw-color class token in a class string, or null. */
 function rawColorToken(text) {
-    for (const token of text.split(/\s+/)) {
-        if (!token) continue;
-        if (PALETTE_UTILITY.test(token) || BLACK_WHITE_UTILITY.test(token) || ARBITRARY_UTILITY.test(token)) {
-            return token;
-        }
+    for (const raw of text.split(/\s+/)) {
+        if (!raw) continue;
+        const token = stripVariants(raw).replace(/^!+/, '').replace(/!+$/, '');
+        if (token && isRawColorUtility(token)) return token;
     }
     return null;
 }
 
-/** Whether an inline-style value is a literal color (theme variables and keywords are not). */
-function isLiteralColor(value) {
-    const color = value.trim();
-    if (!color) return false;
-    if (color.startsWith('#')) return true;
-    if (COLOR_FUNCTION.test(color)) return true;
-    return NAMED_COLORS.has(color.toLowerCase());
+/** Split a style value on spaces and commas that are outside parentheses. */
+function styleTokens(value) {
+    const tokens = [];
+    let current = '';
+    let depth = 0;
+    for (const char of value) {
+        if (char === '(') depth++;
+        else if (char === ')') depth = Math.max(0, depth - 1);
+        if (depth === 0 && /[\s,]/.test(char)) {
+            if (current) tokens.push(current);
+            current = '';
+            continue;
+        }
+        current += char;
+    }
+    if (current) tokens.push(current);
+    return tokens;
+}
+
+/** Whether a style token is a literal color (`#hex`, a color function, or a named color). */
+function isLiteralColorToken(token) {
+    const value = token.trim();
+    if (!value) return false;
+    if (value.startsWith('#')) return true;
+    if (COLOR_FUNCTION.test(value)) return true;
+    return NAMED_COLORS.has(value.toLowerCase());
+}
+
+/** The first literal-color node inside an inline-style value, or null. */
+function findStyleColor(node) {
+    if (!node) return null;
+    switch (node.type) {
+        case 'Literal':
+            if (typeof node.value !== 'string') return null;
+            return styleTokens(node.value).some(isLiteralColorToken) ? node : null;
+        case 'TemplateLiteral':
+            if (node.expressions.length > 0) return null;
+            return node.quasis.some((quasi) => styleTokens(quasi.value.cooked ?? quasi.value.raw).some(isLiteralColorToken))
+                ? node
+                : null;
+        case 'ConditionalExpression':
+            return findStyleColor(node.consequent) ?? findStyleColor(node.alternate);
+        case 'LogicalExpression':
+            return findStyleColor(node.left) ?? findStyleColor(node.right);
+        case 'ParenthesizedExpression':
+            return findStyleColor(node.expression);
+        default:
+            return null;
+    }
 }
 
 /** The name of an object property key, or null. */
@@ -146,6 +276,15 @@ function markerReason(comment) {
     return match ? match[1].trim() : '';
 }
 
+/** The nearest JSX attribute that contains a node, or null. */
+function jsxAttributeOf(node) {
+    for (let current = node.parent; current; current = current.parent) {
+        if (current.type === 'JSXAttribute') return current;
+        if (current.type === 'JSXElement' || current.type === 'JSXFragment') return null;
+    }
+    return null;
+}
+
 export default {
     meta: { name: 'pinion' },
     rules: {
@@ -158,14 +297,18 @@ export default {
             create(context) {
                 const sourceCode = context.sourceCode;
                 const comments = sourceCode.getAllComments();
-                const handled = new WeakSet();
+                const lines = (sourceCode.text ?? sourceCode.getText?.() ?? '').split('\n');
 
                 function isDeclared(node) {
                     const line = node.loc.start.line;
                     return comments.some((comment) => {
                         if (!markerReason(comment)) return false;
                         const { start, end } = comment.loc;
-                        return (start.line <= line && end.line >= line) || end.line === line - 1;
+                        if (start.line <= line && end.line >= line) return true;
+                        if (end.line !== line - 1) return false;
+                        // Only a comment standing alone (or after a JSX `{`) covers the next line.
+                        const before = (lines[start.line - 1] ?? '').slice(0, start.column);
+                        return /^[\s{]*$/.test(before);
                     });
                 }
 
@@ -174,15 +317,26 @@ export default {
                     context.report({ node, messageId: 'rawColor', data: { token } });
                 }
 
+                function checkString(node, text) {
+                    const token = rawColorToken(text);
+                    if (token) report(node, token);
+                }
+
                 return {
                     Literal(node) {
-                        if (handled.has(node) || typeof node.value !== 'string') return;
-                        const token = rawColorToken(node.value);
-                        if (token) report(node, token);
+                        if (typeof node.value !== 'string') return;
+                        const attribute = jsxAttributeOf(node);
+                        if (attribute && attribute.name?.name !== 'className' && attribute.name?.name !== 'class') {
+                            return;
+                        }
+                        checkString(node, node.value);
                     },
                     TemplateElement(node) {
-                        const token = rawColorToken(node.value.raw);
-                        if (token) report(node, token);
+                        const attribute = jsxAttributeOf(node);
+                        if (attribute && attribute.name?.name !== 'className' && attribute.name?.name !== 'class') {
+                            return;
+                        }
+                        checkString(node, node.value.raw);
                     },
                     JSXAttribute(node) {
                         if (node.name?.name !== 'style') return;
@@ -196,11 +350,8 @@ export default {
                             if (!name) continue;
                             const lower = name.toLowerCase();
                             if (!lower.endsWith('color') && !STYLE_COLOR_PROPERTIES.has(lower)) continue;
-                            const propertyValue = property.value;
-                            if (propertyValue?.type !== 'Literal' || typeof propertyValue.value !== 'string') continue;
-                            if (!isLiteralColor(propertyValue.value)) continue;
-                            handled.add(propertyValue);
-                            report(propertyValue, propertyValue.value.trim());
+                            const offender = findStyleColor(property.value);
+                            if (offender) report(offender, offender.value?.trim() || 'color');
                         }
                     },
                 };

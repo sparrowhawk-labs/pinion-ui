@@ -26,6 +26,10 @@
     "playwright": "^1.49.0",
     "tailwindcss": "^4.3.1"
   },
+  "peerDependencies": {
+    "tailwindcss": "^4",
+    "daisyui": "^5"
+  },
   "exports": {
     ".": "./dist/pinion-ui.css",
     "./pinion-ui.css": "./dist/pinion-ui.css",

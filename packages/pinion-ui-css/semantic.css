@@ -3,22 +3,16 @@
    ============================================================================
    Import this after `@import 'tailwindcss'` to style with daisyUI's semantic
    color utilities (bg-base-100, text-primary, bg-error, ...) on pinion's
-   themes. daisyUI is loaded with `themes: false` and every component excluded,
-   so it only contributes the color layer; pinion's built theme blocks then
-   come from dist/pinion-ui.css. Palette and literal colors are discouraged by
-   the matching oxlint rule (lint/index.js, preset in lint/preset.js).
+   themes. daisyUI is loaded with `themes: false` and an allow list of only its
+   base output, so no component can leak in; its color utilities come from the
+   theme variables, which the allow list does not filter. pinion's built theme
+   blocks then come from dist/pinion-ui.css. Palette and literal colors are
+   discouraged by the matching oxlint rule (lint/index.js, preset in
+   lint/preset.js).
    ============================================================================ */
 @plugin "daisyui" {
     themes: false;
-    exclude: alert, avatar, badge, breadcrumbs, button, calendar, card,
-        carousel, chat, checkbox, collapse, countdown, diff, divider,
-        dock, drawer, dropdown, fab, fieldset, fileinput, filter,
-        footer, hero, hover3d, hovergallery, indicator, input, kbd,
-        label, link, list, loading, mask, menu, mockup, modal, navbar,
-        progress, radialprogress, radio, range, rating, select,
-        skeleton, stack, stat, status, steps, swap, tab, table,
-        textarea, textrotate, timeline, toast, toggle, tooltip,
-        validator;
+    include: properties, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, svg;
 }
 
 @import "./dist/pinion-ui.css";
