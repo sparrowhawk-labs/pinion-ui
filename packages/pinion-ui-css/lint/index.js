@@ -276,13 +276,17 @@ function markerReason(comment) {
     return match ? match[1].trim() : '';
 }
 
-/** The nearest JSX attribute that contains a node, or null. */
-function jsxAttributeOf(node) {
-    for (let current = node.parent; current; current = current.parent) {
-        if (current.type === 'JSXAttribute') return current;
-        if (current.type === 'JSXElement' || current.type === 'JSXFragment') return null;
-    }
-    return null;
+/**
+ * Whether a string is the whole value of a JSX attribute that does not take classes, such as
+ * `aria-label="text-white"`. Strings deeper inside an attribute's expression (an object of
+ * options, a callback) are still code and still checked.
+ */
+function isNonClassAttributeValue(node) {
+    let current = node.type === 'TemplateElement' ? node.parent : node;
+    if (current?.parent?.type === 'JSXExpressionContainer') current = current.parent;
+    const attribute = current?.parent;
+    if (attribute?.type !== 'JSXAttribute' || attribute.value !== current) return false;
+    return !/class/i.test(attribute.name?.name ?? '');
 }
 
 export default {
@@ -324,18 +328,11 @@ export default {
 
                 return {
                     Literal(node) {
-                        if (typeof node.value !== 'string') return;
-                        const attribute = jsxAttributeOf(node);
-                        if (attribute && attribute.name?.name !== 'className' && attribute.name?.name !== 'class') {
-                            return;
-                        }
+                        if (typeof node.value !== 'string' || isNonClassAttributeValue(node)) return;
                         checkString(node, node.value);
                     },
                     TemplateElement(node) {
-                        const attribute = jsxAttributeOf(node);
-                        if (attribute && attribute.name?.name !== 'className' && attribute.name?.name !== 'class') {
-                            return;
-                        }
+                        if (isNonClassAttributeValue(node)) return;
                         checkString(node, node.value.raw);
                     },
                     JSXAttribute(node) {
@@ -351,7 +348,7 @@ export default {
                             const lower = name.toLowerCase();
                             if (!lower.endsWith('color') && !STYLE_COLOR_PROPERTIES.has(lower)) continue;
                             const offender = findStyleColor(property.value);
-                            if (offender) report(offender, offender.value?.trim() || 'color');
+                            if (offender) report(offender, (offender.value ?? offender.quasis?.[0]?.value.cooked ?? 'color').trim());
                         }
                     },
                 };

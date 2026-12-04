@@ -1,6 +1,7 @@
 // Every line marked as an expected raw color must get exactly one pinion/no-raw-color
 // warning; no other line may get one.
 import clsx from 'clsx';
+import { Field, Toast, setTone } from './ui';
 
 export function Raw({ active }: { active: boolean }) {
     const tone = active ? 'ring-emerald-400' : ''; // expect: raw-color
@@ -31,6 +32,9 @@ export function Raw({ active }: { active: boolean }) {
             <p className="text-shadow-red-500">text shadow</p> {/* expect: raw-color */}
             <p style={{ border: '1px solid red' }}>shorthand with a color</p> {/* expect: raw-color */}
             <p style={{ color: active ? 'red' : 'var(--color-primary)' }}>conditional</p> {/* expect: raw-color */}
+            <Toast options={{ className: 'bg-red-500' }} /> {/* expect: raw-color */}
+            <Field inputClassName="text-red-500" /> {/* expect: raw-color */}
+            <button onClick={() => setTone('bg-green-500')}>callback</button> {/* expect: raw-color */}
             <p className={gradient}>{active ? 'on' : 'off'}</p>
         </div>
     );

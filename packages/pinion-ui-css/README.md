@@ -48,9 +48,12 @@ const lint = {
 - Variables are not direct colors: `bg-(--brand)`, `bg-[var(--x)]`, `currentColor`.
 - An intended direct color is declared with the unique marker `pn-raw-color: <reason>` in a
   comment on the same line, or alone on the line before. A marker without a reason does not count.
-- Not checked: `.css` files, style objects outside a JSX `style` attribute, CSS-in-JS bodies.
+- Not checked: `.css` files, style objects outside a JSX `style` attribute, CSS-in-JS bodies,
+  colors inside larger values (`linear-gradient(red, blue)`, `shadow-[0_0_0_1px_red]`), and
+  plain (non-class) JSX attribute values such as `aria-label`.
 - `semantic.css` loads daisyUI with `themes: false` and an allow list (`include:`) of its base
-  layers only, so no daisyUI component can leak in; the themes come from `dist/pinion-ui.css`.
+  layers only, so `semantic.css` adds no daisyUI component; the themes come from
+  `dist/pinion-ui.css` (which today still carries daisyUI's `.join`).
 - Tests: `npm test` (real oxlint 1.94 over fixtures, and a Tailwind build of a sample app).
 
 ## The harness (Phase 0)
