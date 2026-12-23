@@ -37,7 +37,7 @@ class StatComposer
             'root'  => $wrapped
                 ? 'rounded-[var(--radius-box)] tune-border border-base-content/10 bg-base-100 shadow-[var(--shadow-box)] overflow-hidden'
                 : '',
-            'inner' => 'flex items-center justify-between gap-4 px-6 py-4',
+            'inner' => 'flex items-center justify-between gap-4 px-6 py-md',
             'text'  => 'flex flex-col gap-1 min-w-0',
             'figure' => self::figureClass($valueColor),
             'title'  => 'text-xs text-base-content/60 whitespace-nowrap',

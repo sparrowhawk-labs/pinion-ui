@@ -42,6 +42,8 @@ $tokens = [
     'spacing-3xs' => 2, 'spacing-2xs' => 4, 'spacing-xs' => 8, 'spacing-sm' => 12,
     'spacing-md' => 14, 'spacing-lg' => 20, 'spacing-xl' => 32, 'spacing-2xl' => 48,
     'spacing-3xl' => 64, 'spacing-4xl' => 64, 'spacing-5xl' => 96, 'spacing-6xl' => 128, 'spacing-7xl' => 160,
+    // vertical twin of spacing-*: this tune is denser up and down, unchanged sideways
+    'rhythm-md' => 14, 'rhythm-lg' => 12, 'rhythm-xs' => 8, 'rhythm-sm' => 12,
     'h-field-sm' => 32, 'h-field-md' => 36, 'h-field-lg' => 44, 'h-field-xs' => 28,
     'px-field-xs' => 10, 'px-field-sm' => 12, 'px-field-md' => 14, 'px-field-lg' => 20,
     'px-input-xs' => 8, 'px-input-sm' => 10, 'px-input-md' => 12, 'px-input-lg' => 14,
@@ -57,8 +59,10 @@ $t = new EjectTransformer($tokens, $colors);
 
 // t-shirt spacing -> numeric (tune-reactive value, not the default ramp)
 check($t, 'spacing md=14px -> p-3.5', '<div class="p-md">x</div>', '<div class="p-3.5">x</div>');
-check($t, 'spacing lg=20px -> gap-5', '<div class="gap-lg mt-lg space-y-xs">x</div>', '<div class="gap-5 mt-5 space-y-2">x</div>');
-check($t, 'variants + negative preserved', '<div class="hover:p-md md:-mt-lg">x</div>', '<div class="hover:p-3.5 md:-mt-5">x</div>');
+check($t, 'spacing lg=20px -> gap-5', '<div class="gap-x-lg pl-lg space-y-xs">x</div>', '<div class="gap-x-5 pl-5 space-y-2">x</div>');
+check($t, 'vertical classes take the vertical size', '<div class="mt-lg py-lg gap-y-lg -mb-lg">x</div>', '<div class="mt-3 py-3 gap-y-3 -mb-3">x</div>');
+check($t, 'two-axis class splits when the axes differ', '<div class="p-lg md:gap-lg -m-lg p-md">x</div>', '<div class="py-3 px-5 md:gap-y-3 md:gap-x-5 -my-3 -mx-5 p-3.5">x</div>');
+check($t, 'variants + negative preserved', '<div class="hover:p-md md:-mt-lg">x</div>', '<div class="hover:p-3.5 md:-mt-3">x</div>');
 
 // single-token tune utilities
 check($t, 'h-field / text-field', '<div class="h-field-md text-field-md">x</div>', '<div class="h-9 text-[14px]">x</div>');
@@ -67,7 +71,7 @@ check($t, 'radius + tune-border', '<div class="radius-box tune-border">x</div>',
 // compound expansion with variant distribution
 check($t, 'tune-btn-md expands', '<button class="tune-btn-md">x</button>', '<button class="h-9 px-3.5 text-[14px]">x</button>');
 check($t, 'tune-btn-xs uses text-field-sm', '<button class="tune-btn-xs">x</button>', '<button class="h-7 px-2.5 text-[13px]">x</button>');
-check($t, 'variant distributes over expansion', '<button class="md:tune-card-pad">x</button>', '<button class="md:p-5">x</button>');
+check($t, 'variant distributes over expansion', '<button class="md:tune-card-pad">x</button>', '<button class="md:py-3 md:px-5">x</button>');
 check($t, 'tune-textarea-md', '<textarea class="tune-textarea-md">x</textarea>', '<textarea class="px-3 py-2 text-[14px]">x</textarea>');
 
 // var() arbitrary substitution + beautify
@@ -106,7 +110,7 @@ check($t, 'ignore marker', '<div class="p-md">x</div> {{-- pinion-lint-ignore --
 
 // dynamic bindings
 check($t, ':class ternary', '<a :class="$on ? \'bg-primary\' : \'p-md\'">x</a>', '<a :class="$on ? \'bg-[#e08814]\' : \'p-3.5\'">x</a>');
-check($t, '@class array', "@class(['tune-btn-sm', 'gap-lg' => \$x])", "@class(['h-8 px-3 text-[13px]', 'gap-5' => \$x])");
+check($t, '@class array', "@class(['tune-btn-sm', 'gap-lg' => \$x])", "@class(['h-8 px-3 text-[13px]', 'gap-y-3 gap-x-5' => \$x])");
 
 /* ── layer 2: round-trip against the REAL table ──────────────────────────── */
 $table = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/src/resources/eject-table.json'), true);
@@ -127,9 +131,9 @@ if ($back === $vanilla) {
 // real-table spot values: tech|md compresses spacing
 $tech = new EjectTransformer($table['tokens']['tech|md'], $table['colors']['pinion']);
 $r = $tech->eject('<div class="p-md tune-btn-md">x</div>')['source'];
-if ($r === '<div class="p-3.5 h-9 px-3 text-[13px]">x</div>') {
+if ($r === '<div class="py-2 px-4 h-8 px-4 text-[13px]">x</div>') {
     $pass++;
-    echo "  PASS  real table: tech|md p-md=14px, btn px 12px, text 13px\n";
+    echo "  PASS  real table: tech|md p-md=8px tall and 16px wide, btn 32px, text 13px\n";
 } else {
     $fail++;
     echo "  FAIL  real table tech|md\n        got: $r\n";

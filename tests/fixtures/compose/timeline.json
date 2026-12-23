@@ -11,7 +11,7 @@
             "sideEnd": "row-start-1 row-end-4 col-start-3 col-end-4 self-center justify-self-start",
             "connectorBefore": "row-start-1 col-start-2 w-1 h-full mx-auto",
             "connectorAfter": "row-start-3 col-start-2 w-1 h-full mx-auto",
-            "box": "rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-2 px-4 text-xs"
+            "box": "rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-xs px-4 text-xs"
         }
     },
     {

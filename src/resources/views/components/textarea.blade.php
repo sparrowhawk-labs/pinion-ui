@@ -64,7 +64,7 @@
     @endif
 >
     @if($label)
-        <div class="flex items-baseline justify-between mb-1.5">
+        <div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]">
             <label for="{{ $textareaId }}" class="block text-[length:var(--text-field-sm)] font-medium {{ $c['labelColor'] }}">
                 {{ $label }}
                 @if($required)<span class="text-error ml-0.5">*</span>@endif
@@ -91,7 +91,7 @@
     </div>
 
     @if($hintText || $showCounter)
-        <div class="mt-1.5 flex items-baseline gap-3">
+        <div class="mt-[calc(var(--rhythm-sm)/2)] flex items-baseline gap-3">
             @if($hintText)
                 <p class="text-[length:var(--text-field-sm)] {{ $c['hintColor'] }}">{{ $hintText }}</p>
             @endif

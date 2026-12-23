@@ -24,7 +24,7 @@
         atMin() { return this.min !== null &amp;&amp; parseFloat(this.v) &lt;= this.min; },
         atMax() { return this.max !== null &amp;&amp; parseFloat(this.v) &gt;= this.max; },
     }">
-  <label for="qty" class="block mb-1.5 text-[length:var(--text-field-sm)] font-medium text-base-content"> Quantity </label>
+  <label for="qty" class="block mb-[calc(var(--rhythm-sm)/2)] text-[length:var(--text-field-sm)] font-medium text-base-content"> Quantity </label>
   <div class="inline-flex [&amp;&gt;*]:rounded-none [&amp;&gt;*:first-child]:rounded-l-[var(--radius-field)] [&amp;&gt;*:last-child]:rounded-r-[var(--radius-field)] [&amp;&gt;*:not(:last-child)]:border-r-0">
     <button type="button" class="shrink-0 inline-flex items-center justify-center bg-base-100 tune-border border-base-300 text-base-content/70 hover:bg-base-200 hover:text-base-content transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:z-10 disabled:opacity-50 disabled:cursor-not-allowed w-[var(--h-field-md)] h-[var(--h-field-md)]" aria-label="Decrease" tabindex="-1" x-on:click="dec()" x-bind:disabled="disabled || atMin()">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">

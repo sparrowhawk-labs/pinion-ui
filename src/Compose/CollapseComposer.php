@@ -22,7 +22,7 @@ class CollapseComposer
             // pure-CSS height transition with no JS and no fixed max-height.
             'panel'   => 'grid grid-rows-[0fr] peer-checked:grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-in-out',
             'wrap'    => 'overflow-hidden',
-            'content' => 'px-4 pb-4 text-sm',
+            'content' => 'px-4 pb-md text-sm',
             'icon'    => self::iconClass($icon),
         ];
     }
@@ -40,7 +40,7 @@ class CollapseComposer
 
     private static function title(?string $icon): string
     {
-        $base = 'flex w-full cursor-pointer select-none items-center justify-between gap-2 px-4 py-3 font-semibold';
+        $base = 'flex w-full cursor-pointer select-none items-center justify-between gap-2 px-4 py-sm font-semibold';
 
         return match ($icon) {
             'arrow' => $base.' peer-checked:[&>svg]:rotate-180',

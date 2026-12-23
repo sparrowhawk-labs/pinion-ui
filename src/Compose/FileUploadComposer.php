@@ -110,7 +110,7 @@ class FileUploadComposer
         $padding = match ($size) {
             'sm'    => 'px-4 py-5',
             'lg'    => 'px-10 py-12',
-            default => 'px-6 py-8',
+            default => 'px-6 py-xl',
         };
         $hover = self::dropzoneHover($color);
 
@@ -199,7 +199,7 @@ class FileUploadComposer
             default => 'text-[length:var(--text-field-sm)]',
         };
         return FieldVariants::join(
-            'flex flex-col gap-1.5 px-3 py-2 rounded-[var(--radius-field)] tune-border border-base-300 bg-base-100',
+            'flex flex-col gap-1.5 px-3 py-xs rounded-[var(--radius-field)] tune-border border-base-300 bg-base-100',
             'text-base-content', $text
         );
     }

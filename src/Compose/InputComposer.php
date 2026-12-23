@@ -21,7 +21,7 @@ class InputComposer
         $radius         = FieldVariants::radius($appearance);
 
         return [
-            'wrapper'       => self::wrapper($size, $variant, $radius, $disabled),
+            'wrapper'       => self::wrapper($size, $variant, $radius, $disabled, $floating && $hasLabel),
             'inputClass'    => self::inputClass($size, $floating, $hasLabel, $hasIconLeft, $hasIconRight),
             'addonBase'     => self::addonBase($size),
             'floatingLabel' => self::floatingLabel($size, $hasIconLeft),
@@ -30,15 +30,21 @@ class InputComposer
         ];
     }
 
-    private static function wrapper(string $size, string $variant, string $radius, bool $disabled): string
+    private static function wrapper(string $size, string $variant, string $radius, bool $disabled, bool $twoLines): string
     {
         $height = match ($size) {
             'sm'    => 'h-[var(--h-field-sm)]',
             'lg'    => 'h-[var(--h-field-lg)]',
             default => 'h-[var(--h-field-md)]',
         };
+        // A floating label puts two lines in the box: dense tunes must not cut them off.
+        $floor = ! $twoLines ? '' : match ($size) {
+            'sm'    => 'min-h-8',
+            'lg'    => 'min-h-12',
+            default => 'min-h-10',
+        };
         $disabledClass = $disabled ? 'opacity-60 cursor-not-allowed' : '';
-        return FieldVariants::join('flex items-stretch transition-colors', FieldVariants::CLIP, $radius, $variant, $disabledClass, $height);
+        return FieldVariants::join('flex items-stretch transition-colors', FieldVariants::CLIP, $radius, $variant, $disabledClass, $height, $floor);
     }
 
     private static function text(string $size): string

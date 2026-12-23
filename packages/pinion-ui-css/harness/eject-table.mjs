@@ -51,6 +51,8 @@ const SIZES13 = ['3xs', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'
 const FIELD4 = ['xs', 'sm', 'md', 'lg'];
 const TOKEN_PROBES = [
   ...SIZES13.map((s) => [`spacing-${s}`, 'padding-top', `padding-top:var(--spacing-${s})`]),
+  ...SIZES13.map((s) => [`rhythm-${s}`, 'padding-top', `padding-top:var(--rhythm-${s})`]),
+  ['rhythm-band', 'padding-top', 'padding-top:var(--rhythm-band)'],
   ...FIELD4.map((s) => [`h-field-${s}`, 'height', `height:var(--h-field-${s})`]),
   ...FIELD4.map((s) => [`px-field-${s}`, 'padding-left', `padding-left:var(--px-field-${s})`]),
   ...FIELD4.map((s) => [`px-input-${s}`, 'padding-left', `padding-left:var(--px-input-${s})`]),

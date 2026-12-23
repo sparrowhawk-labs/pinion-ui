@@ -3,7 +3,7 @@
         "name": "default — md soft primary, single page",
         "props": { "current": 1, "last": 1 },
         "expected": {
-            "wrapper": "flex flex-col sm:flex-row items-center justify-between gap-4 py-4 w-full",
+            "wrapper": "flex flex-col sm:flex-row items-center justify-between gap-4 py-md w-full",
             "nav": "flex shadow-[var(--shadow-box)]",
             "itemBase": "rounded-none first:rounded-l-[var(--radius-field)] last:rounded-r-[var(--radius-field)] inline-flex items-center justify-center font-medium transition-colors border-[length:var(--border)] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 h-[var(--h-field-md)] min-w-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2",
             "itemActive": "relative z-10 bg-solid-ink/15 text-solid-ink border-solid-ink/40 focus-visible:ring-primary cursor-default",

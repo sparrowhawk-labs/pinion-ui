@@ -69,12 +69,15 @@ class SelectComposer
                     default => 'h-[var(--h-field-md)]',
                 });
 
+        // A floating label puts two lines in the box: dense tunes must not cut them off.
+        $floor = ! $isFloating ? '' : ($size === 'lg' ? 'min-h-12' : 'min-h-10');
+
         $layout = $isList
             ? 'block'
             : ($isFloating ? 'flex items-stretch' : 'flex items-center');
 
         $disabledClass = $disabled ? 'opacity-60 cursor-not-allowed' : '';
-        return FieldVariants::join('relative', $layout, 'transition-colors', $isList ? '' : FieldVariants::CLIP, $radius, $variant, $disabledClass, $height);
+        return FieldVariants::join('relative', $layout, 'transition-colors', $isList ? '' : FieldVariants::CLIP, $radius, $variant, $disabledClass, $height, $floor);
     }
 
     private static function selectClass(string $size, bool $isList, bool $isFloating): string
@@ -203,7 +206,7 @@ class SelectComposer
             default => 'text-[length:var(--text-field-md)]',
         };
         return FieldVariants::join(
-            'flex items-center justify-between gap-2 px-3 py-2 rounded-[var(--radius-field)] cursor-pointer',
+            'flex items-center justify-between gap-2 px-3 py-xs rounded-[var(--radius-field)] cursor-pointer',
             'text-base-content hover:bg-base-200 transition-colors',
             $text
         );

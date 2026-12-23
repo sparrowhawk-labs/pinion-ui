@@ -45,7 +45,7 @@
 
 <div class="w-full">
     @if($label && !$floating)
-        <div class="flex items-baseline justify-between mb-1.5">
+        <div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]">
             <label for="{{ $selectId }}" class="block text-[length:var(--text-field-sm)] font-medium {{ $c['labelColor'] }}">
                 {{ $label }}
                 @if($required)<span class="text-error ml-0.5">*</span>@endif
@@ -214,6 +214,6 @@
     @endif
 
     @if($hintText)
-        <p class="mt-1.5 text-[length:var(--text-field-sm)] {{ $c['hintColor'] }}">{{ $hintText }}</p>
+        <p class="mt-[calc(var(--rhythm-sm)/2)] text-[length:var(--text-field-sm)] {{ $c['hintColor'] }}">{{ $hintText }}</p>
     @endif
 </div>

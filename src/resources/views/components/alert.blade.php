@@ -17,9 +17,9 @@
     $iconType = $icon ?? $defaultIcon;
 
     $sizeClasses = match($size) {
-        'sm' => 'min-h-[var(--h-field-sm)] px-[var(--px-field-sm)] py-[var(--px-field-sm)] text-[length:var(--text-field-sm)]',
-        'lg' => 'min-h-[var(--h-field-lg)] px-[var(--px-field-lg)] py-[var(--px-field-lg)] text-[length:var(--text-field-lg)]',
-        default => 'min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-[var(--px-field-md)] text-[length:var(--text-field-md)]',
+        'sm' => 'min-h-[var(--h-field-sm)] px-[var(--px-field-sm)] py-sm text-[length:var(--text-field-sm)]',
+        'lg' => 'min-h-[var(--h-field-lg)] px-[var(--px-field-lg)] py-lg text-[length:var(--text-field-lg)]',
+        default => 'min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-md text-[length:var(--text-field-md)]',
     };
 
     $variantClasses = match("{$appearance}-{$color}") {

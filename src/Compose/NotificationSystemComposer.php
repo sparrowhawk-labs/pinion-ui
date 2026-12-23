@@ -49,8 +49,8 @@ class NotificationSystemComposer
     private static function item(string $size): string
     {
         $sizePart = match ($size) {
-            'sm' => 'min-h-[var(--h-field-sm)] px-[var(--px-field-sm)] py-2 text-[length:var(--text-field-sm)] gap-2',
-            'lg' => 'min-h-[var(--h-field-lg)] px-[var(--px-field-lg)] py-3 text-[length:var(--text-field-lg)] gap-4',
+            'sm' => 'min-h-[var(--h-field-sm)] px-[var(--px-field-sm)] py-xs text-[length:var(--text-field-sm)] gap-2',
+            'lg' => 'min-h-[var(--h-field-lg)] px-[var(--px-field-lg)] py-sm text-[length:var(--text-field-lg)] gap-4',
             default => 'min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-2.5 text-[length:var(--text-field-md)] gap-3',
         };
         return FieldVariants::join(

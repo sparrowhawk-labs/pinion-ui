@@ -92,6 +92,29 @@ for (const { size } of CONTAINER_GUARD) {
 if (guardBad) fail(`container-scale guard: ${guardBad} value(s) off the default container scale — --spacing-<size> is shadowing width-family utilities`);
 console.log(`${guardBad ? '✗' : '✓'} container-scale guard: width-family named sizes pinned to Tailwind defaults`);
 
+/* --- axis gate ---
+   A tune changes height and vertical spacing, and nothing sideways: every
+   horizontal value is the same in every tune at every strength, and vertical
+   values follow the density step (see SPACING BY AXIS in tune-core.css). */
+const SIDEWAYS = ['px-2xs', 'px-xs', 'px-sm', 'px-md', 'px-lg', 'px-xl', 'px-2xl', 'px-4xl', 'px-field-xs', 'px-field-sm', 'px-field-md', 'px-field-lg', 'px-input-xs', 'px-input-sm', 'px-input-md', 'px-input-lg'];
+let axisBad = 0;
+const home = g.data['pinion|default|md'];
+for (const key of Object.keys(g.data)) {
+  for (const id of SIDEWAYS) {
+    const v = parseFloat(g.data[key]?.[id]?.['padding-left']);
+    const grow = v - parseFloat(home[id]['padding-left']);
+    const most = /^px-field-(md|lg)$/.test(id) ? 4.05 : 0.05; // a tall button widens by up to 4px
+    if ((grow < -0.05 || grow > most) && axisBad++ < 8) console.error(`  ✗ [${key}] ${id} = ${v}px, default ${home[id]['padding-left']}`);
+  }
+}
+const LADDER = ['corporate', 'sharp', 'default', 'soft', 'luxury']; // density -2 … 2
+for (const [id, prop] of [['h-field-md', 'height'], ['py-sm', 'padding-top'], ['py-md', 'padding-top'], ['py-lg', 'padding-top'], ['py-2xl', 'padding-top']]) {
+  const row = LADDER.map((t) => parseFloat(g.data[`pinion|${t}|md`][id][prop]));
+  if (row.some((v, i) => i && v <= row[i - 1])) { axisBad++; console.error(`  ✗ ${id} does not grow with density: ${row}`); }
+}
+if (axisBad) fail(`axis gate: ${axisBad} value(s)`);
+console.log(`${axisBad ? '✗' : '✓'} axis gate: nothing moves sideways, height and vertical spacing follow the density step`);
+
 /* --- untuned-default parity gate ---
    A root WITHOUT data-tune must render exactly as data-tune="default" at
    default strength. Every probe value in the UNTUNED combo must equal its

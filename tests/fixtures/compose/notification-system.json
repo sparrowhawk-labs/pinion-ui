@@ -68,7 +68,7 @@
         "name": "size=sm",
         "props": { "size": "sm" },
         "expected": {
-            "item": "pointer-events-auto flex items-start rounded-[var(--radius-box)] tune-border shadow-[var(--shadow-box)] min-h-[var(--h-field-sm)] px-[var(--px-field-sm)] py-2 text-[length:var(--text-field-sm)] gap-2",
+            "item": "pointer-events-auto flex items-start rounded-[var(--radius-box)] tune-border shadow-[var(--shadow-box)] min-h-[var(--h-field-sm)] px-[var(--px-field-sm)] py-xs text-[length:var(--text-field-sm)] gap-2",
             "iconSize": "w-4 h-4",
             "closeBtn": "shrink-0 inline-flex items-center justify-center rounded-[var(--radius-field)] opacity-60 hover:opacity-100 transition-opacity cursor-pointer leading-none w-5 h-5 text-base"
         }

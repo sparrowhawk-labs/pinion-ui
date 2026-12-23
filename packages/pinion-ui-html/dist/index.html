@@ -71,7 +71,7 @@
   --pn-solid-ink: var(--color-primary);
 }</pre><p class="g-row"><button type="button" class="g-copy" data-copy="brand">Copy CSS</button></p><p class="g-row">Only one component? Replace its color word in the HTML: <code>success</code> → <code>primary</code>.</p></li>
   </ul>
-  <pre data-src="starter" hidden>&lt;div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-[var(--px-field-md)] text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition=""&gt;
+  <pre data-src="starter" hidden>&lt;div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-md text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition=""&gt;
   &lt;div class="shrink-0 mt-0.5 text-success"&gt;
     &lt;svg class="w-[1.25em] h-[1.25em]" viewBox="0 0 24 24"&gt;
       &lt;g fill="none" stroke="currentColor" stroke-width="1.5"&gt;
@@ -180,7 +180,7 @@
 <article class="g-card" id="input">
   <header><h3>input</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="input" data-page aria-label="Copy input as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="input" aria-label="Copy input HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="w-full">
-  <div class="flex items-baseline justify-between mb-1.5">
+  <div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]">
     <label for="email" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"> Email </label>
   </div>
   <div class="flex items-stretch transition-colors overflow-clip rounded-[var(--radius-field)] bg-base-100 tune-border border-base-300 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary h-[var(--h-field-md)]">
@@ -188,12 +188,12 @@
       <input type="email" id="email" name="email" class="flex-1 min-w-0 w-full bg-transparent border-0 outline-none placeholder:text-base-content/40 peer text-[length:var(--text-field-md)] px-[var(--px-input-md)]" placeholder="you@example.com">
     </div>
   </div>
-  <p class="mt-1.5 text-[length:var(--text-field-sm)] text-base-content/50">We never share it.</p>
+  <p class="mt-[calc(var(--rhythm-sm)/2)] text-[length:var(--text-field-sm)] text-base-content/50">We never share it.</p>
 </div>
 </div>
   
   <details><summary>Show HTML</summary><pre data-src="input">&lt;div data-pinion class="w-full"&gt;
-  &lt;div class="flex items-baseline justify-between mb-1.5"&gt;
+  &lt;div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]"&gt;
     &lt;label for="email" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"&gt; Email &lt;/label&gt;
   &lt;/div&gt;
   &lt;div class="flex items-stretch transition-colors overflow-clip rounded-[var(--radius-field)] bg-base-100 tune-border border-base-300 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary h-[var(--h-field-md)]"&gt;
@@ -201,14 +201,14 @@
       &lt;input type="email" id="email" name="email" class="flex-1 min-w-0 w-full bg-transparent border-0 outline-none placeholder:text-base-content/40 peer text-[length:var(--text-field-md)] px-[var(--px-input-md)]" placeholder="you@example.com"&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;p class="mt-1.5 text-[length:var(--text-field-sm)] text-base-content/50"&gt;We never share it.&lt;/p&gt;
+  &lt;p class="mt-[calc(var(--rhythm-sm)/2)] text-[length:var(--text-field-sm)] text-base-content/50"&gt;We never share it.&lt;/p&gt;
 &lt;/div&gt;
 </pre></details>
 </article>
 <article class="g-card" id="textarea">
   <header><h3>textarea</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="textarea" data-page aria-label="Copy textarea as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="textarea" aria-label="Copy textarea HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="w-full">
-  <div class="flex items-baseline justify-between mb-1.5">
+  <div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]">
     <label for="message" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"> Message </label>
   </div>
   <div class="block transition-colors rounded-[var(--radius-textarea)] bg-base-100 tune-border border-base-300 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
@@ -218,7 +218,7 @@
 </div>
   
   <details><summary>Show HTML</summary><pre data-src="textarea">&lt;div data-pinion class="w-full"&gt;
-  &lt;div class="flex items-baseline justify-between mb-1.5"&gt;
+  &lt;div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]"&gt;
     &lt;label for="message" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"&gt; Message &lt;/label&gt;
   &lt;/div&gt;
   &lt;div class="block transition-colors rounded-[var(--radius-textarea)] bg-base-100 tune-border border-base-300 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary"&gt;
@@ -230,7 +230,7 @@
 <article class="g-card" id="select">
   <header><h3>select</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="select" data-page aria-label="Copy select as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="select" aria-label="Copy select HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="w-full">
-  <div class="flex items-baseline justify-between mb-1.5">
+  <div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]">
     <label for="plan" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"> Plan </label>
   </div>
   <div class="relative w-full" x-data="{
@@ -309,7 +309,7 @@
     </button>
     <ul x-show="open" x-cloak x-transition.opacity.duration.100ms="" class="absolute z-40 mt-1 w-full max-h-72 overflow-auto bg-base-100 tune-border border-base-300 rounded-[var(--radius-field)] shadow-[var(--shadow-box)] p-1" role="listbox" :aria-multiselectable="multi">
       <template x-for="opt in options" :key="opt.value">
-        <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-[var(--radius-field)] cursor-pointer text-base-content hover:bg-base-200 transition-colors text-[length:var(--text-field-md)]" :class="(isSelected(opt.value) ? 'bg-base-200 font-medium ' : '') + (opt.disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '')" role="option" :aria-selected="isSelected(opt.value)" @click="toggle(opt.value, opt.disabled)">
+        <li class="flex items-center justify-between gap-2 px-3 py-xs rounded-[var(--radius-field)] cursor-pointer text-base-content hover:bg-base-200 transition-colors text-[length:var(--text-field-md)]" :class="(isSelected(opt.value) ? 'bg-base-200 font-medium ' : '') + (opt.disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '')" role="option" :aria-selected="isSelected(opt.value)" @click="toggle(opt.value, opt.disabled)">
           <span x-text="opt.label"></span>
           <svg x-show="isSelected(opt.value)" class="shrink-0 size-4 text-base-content" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
@@ -322,7 +322,7 @@
 </div>
   
   <details><summary>Show HTML</summary><pre data-src="select">&lt;div data-pinion class="w-full"&gt;
-  &lt;div class="flex items-baseline justify-between mb-1.5"&gt;
+  &lt;div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]"&gt;
     &lt;label for="plan" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"&gt; Plan &lt;/label&gt;
   &lt;/div&gt;
   &lt;div class="relative w-full" x-data="{
@@ -401,7 +401,7 @@
     &lt;/button&gt;
     &lt;ul x-show="open" x-cloak x-transition.opacity.duration.100ms="" class="absolute z-40 mt-1 w-full max-h-72 overflow-auto bg-base-100 tune-border border-base-300 rounded-[var(--radius-field)] shadow-[var(--shadow-box)] p-1" role="listbox" :aria-multiselectable="multi"&gt;
       &lt;template x-for="opt in options" :key="opt.value"&gt;
-        &lt;li class="flex items-center justify-between gap-2 px-3 py-2 rounded-[var(--radius-field)] cursor-pointer text-base-content hover:bg-base-200 transition-colors text-[length:var(--text-field-md)]" :class="(isSelected(opt.value) ? 'bg-base-200 font-medium ' : '') + (opt.disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '')" role="option" :aria-selected="isSelected(opt.value)" @click="toggle(opt.value, opt.disabled)"&gt;
+        &lt;li class="flex items-center justify-between gap-2 px-3 py-xs rounded-[var(--radius-field)] cursor-pointer text-base-content hover:bg-base-200 transition-colors text-[length:var(--text-field-md)]" :class="(isSelected(opt.value) ? 'bg-base-200 font-medium ' : '') + (opt.disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '')" role="option" :aria-selected="isSelected(opt.value)" @click="toggle(opt.value, opt.disabled)"&gt;
           &lt;span x-text="opt.label"&gt;&lt;/span&gt;
           &lt;svg x-show="isSelected(opt.value)" class="shrink-0 size-4 text-base-content" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"&gt;
             &lt;path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"&gt;&lt;/path&gt;
@@ -496,8 +496,8 @@
 <article class="g-card" id="radio-group">
   <header><h3>radio-group</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="radio-group" data-page aria-label="Copy radio-group as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="radio-group" aria-label="Copy radio-group HTML">Copy HTML</button></span></header>
   <div class="g-stage"><fieldset data-pinion class="block">
-  <legend id="tier_group_1" class="block text-[length:var(--text-field-sm)] font-medium text-base-content mb-1.5"> Tier </legend>
-  <div class="flex flex-col gap-2" role="radiogroup" aria-labelledby="tier_group_1">
+  <legend id="tier_group_1" class="block text-[length:var(--text-field-sm)] font-medium text-base-content mb-[calc(var(--rhythm-sm)/2)]"> Tier </legend>
+  <div class="flex flex-col gap-xs" role="radiogroup" aria-labelledby="tier_group_1">
     <label for="tier_free_1" class="block cursor-pointer">
       <span class="flex items-center gap-2">
         <input type="radio" id="tier_free_1" class="peer sr-only" name="tier" value="free">
@@ -530,8 +530,8 @@
 </div>
   
   <details><summary>Show HTML</summary><pre data-src="radio-group">&lt;fieldset data-pinion class="block"&gt;
-  &lt;legend id="tier_group_1" class="block text-[length:var(--text-field-sm)] font-medium text-base-content mb-1.5"&gt; Tier &lt;/legend&gt;
-  &lt;div class="flex flex-col gap-2" role="radiogroup" aria-labelledby="tier_group_1"&gt;
+  &lt;legend id="tier_group_1" class="block text-[length:var(--text-field-sm)] font-medium text-base-content mb-[calc(var(--rhythm-sm)/2)]"&gt; Tier &lt;/legend&gt;
+  &lt;div class="flex flex-col gap-xs" role="radiogroup" aria-labelledby="tier_group_1"&gt;
     &lt;label for="tier_free_1" class="block cursor-pointer"&gt;
       &lt;span class="flex items-center gap-2"&gt;
         &lt;input type="radio" id="tier_free_1" class="peer sr-only" name="tier" value="free"&gt;
@@ -640,7 +640,7 @@
   </div>
   <ul class="mt-2 flex flex-col gap-1.5 empty:hidden" x-show="items.length &gt; 0" x-cloak>
     <template x-for="(item, index) in items" :key="index">
-      <li class="flex flex-col gap-1.5 px-3 py-2 rounded-[var(--radius-field)] tune-border border-base-300 bg-base-100 text-base-content text-[length:var(--text-field-sm)]">
+      <li class="flex flex-col gap-1.5 px-3 py-xs rounded-[var(--radius-field)] tune-border border-base-300 bg-base-100 text-base-content text-[length:var(--text-field-sm)]">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <template x-if="item.thumb">
@@ -724,7 +724,7 @@
   &lt;/div&gt;
   &lt;ul class="mt-2 flex flex-col gap-1.5 empty:hidden" x-show="items.length &amp;gt; 0" x-cloak&gt;
     &lt;template x-for="(item, index) in items" :key="index"&gt;
-      &lt;li class="flex flex-col gap-1.5 px-3 py-2 rounded-[var(--radius-field)] tune-border border-base-300 bg-base-100 text-base-content text-[length:var(--text-field-sm)]"&gt;
+      &lt;li class="flex flex-col gap-1.5 px-3 py-xs rounded-[var(--radius-field)] tune-border border-base-300 bg-base-100 text-base-content text-[length:var(--text-field-sm)]"&gt;
         &lt;div class="flex items-center justify-between gap-3"&gt;
           &lt;div class="flex items-center gap-2.5 min-w-0"&gt;
             &lt;template x-if="item.thumb"&gt;
@@ -812,7 +812,7 @@
 <article class="g-card" id="range-slider">
   <header><h3>range-slider</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="range-slider" data-page aria-label="Copy range-slider as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="range-slider" aria-label="Copy range-slider HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="w-full" x-data="{ pct: 40, v: '40' }">
-  <div class="flex items-baseline justify-between mb-1.5">
+  <div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]">
     <label for="volume" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"> Volume </label>
     <span class="text-[length:var(--text-field-xs)] text-base-content/70 tabular-nums" x-text="v">40</span>
   </div>
@@ -821,7 +821,7 @@
 </div>
   
   <details><summary>Show HTML</summary><pre data-src="range-slider">&lt;div data-pinion class="w-full" x-data="{ pct: 40, v: '40' }"&gt;
-  &lt;div class="flex items-baseline justify-between mb-1.5"&gt;
+  &lt;div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]"&gt;
     &lt;label for="volume" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"&gt; Volume &lt;/label&gt;
     &lt;span class="text-[length:var(--text-field-xs)] text-base-content/70 tabular-nums" x-text="v"&gt;40&lt;/span&gt;
   &lt;/div&gt;
@@ -857,7 +857,7 @@
         atMin() { return this.min !== null &amp;&amp; parseFloat(this.v) &lt;= this.min; },
         atMax() { return this.max !== null &amp;&amp; parseFloat(this.v) &gt;= this.max; },
     }">
-  <label for="qty" class="block mb-1.5 text-[length:var(--text-field-sm)] font-medium text-base-content"> Quantity </label>
+  <label for="qty" class="block mb-[calc(var(--rhythm-sm)/2)] text-[length:var(--text-field-sm)] font-medium text-base-content"> Quantity </label>
   <div class="inline-flex [&amp;&gt;*]:rounded-none [&amp;&gt;*:first-child]:rounded-l-[var(--radius-field)] [&amp;&gt;*:last-child]:rounded-r-[var(--radius-field)] [&amp;&gt;*:not(:last-child)]:border-r-0">
     <button type="button" class="shrink-0 inline-flex items-center justify-center bg-base-100 tune-border border-base-300 text-base-content/70 hover:bg-base-200 hover:text-base-content transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:z-10 disabled:opacity-50 disabled:cursor-not-allowed w-[var(--h-field-md)] h-[var(--h-field-md)]" aria-label="Decrease" tabindex="-1" x-on:click="dec()" x-bind:disabled="disabled || atMin()">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">
@@ -901,7 +901,7 @@
         atMin() { return this.min !== null &amp;amp;&amp;amp; parseFloat(this.v) &amp;lt;= this.min; },
         atMax() { return this.max !== null &amp;amp;&amp;amp; parseFloat(this.v) &amp;gt;= this.max; },
     }"&gt;
-  &lt;label for="qty" class="block mb-1.5 text-[length:var(--text-field-sm)] font-medium text-base-content"&gt; Quantity &lt;/label&gt;
+  &lt;label for="qty" class="block mb-[calc(var(--rhythm-sm)/2)] text-[length:var(--text-field-sm)] font-medium text-base-content"&gt; Quantity &lt;/label&gt;
   &lt;div class="inline-flex [&amp;amp;&amp;gt;*]:rounded-none [&amp;amp;&amp;gt;*:first-child]:rounded-l-[var(--radius-field)] [&amp;amp;&amp;gt;*:last-child]:rounded-r-[var(--radius-field)] [&amp;amp;&amp;gt;*:not(:last-child)]:border-r-0"&gt;
     &lt;button type="button" class="shrink-0 inline-flex items-center justify-center bg-base-100 tune-border border-base-300 text-base-content/70 hover:bg-base-200 hover:text-base-content transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:z-10 disabled:opacity-50 disabled:cursor-not-allowed w-[var(--h-field-md)] h-[var(--h-field-md)]" aria-label="Decrease" tabindex="-1" x-on:click="dec()" x-bind:disabled="disabled || atMin()"&gt;
       &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"&gt;
@@ -992,7 +992,7 @@
             if (target &gt;= 0) this.$nextTick(() =&gt; this.$refs['pin' + target]?.focus());
         },
     }">
-  <label class="block mb-1.5 text-[length:var(--text-field-sm)] font-medium text-base-content"> Code </label>
+  <label class="block mb-[calc(var(--rhythm-sm)/2)] text-[length:var(--text-field-sm)] font-medium text-base-content"> Code </label>
   <div class="flex items-center gap-2">
     <input type="text" x-model="digits[0]" x-ref="pin0" pattern="[0-9]" inputmode="numeric" maxlength="1" autocomplete="one-time-code" x-on:input="onInput(0, $event)" x-on:keydown="onKeydown(0, $event)" x-on:paste="onPaste($event)" aria-label="Digit 1" class="rounded-[var(--radius-field)] bg-base-100 text-center font-semibold tabular-nums focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed w-12 h-[var(--h-field-md)] text-xl tune-border border-base-300 focus:border-primary focus:ring-2 focus:ring-primary/30">
     <input type="text" x-model="digits[1]" x-ref="pin1" pattern="[0-9]" inputmode="numeric" maxlength="1" autocomplete="off" x-on:input="onInput(1, $event)" x-on:keydown="onKeydown(1, $event)" aria-label="Digit 2" class="rounded-[var(--radius-field)] bg-base-100 text-center font-semibold tabular-nums focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed w-12 h-[var(--h-field-md)] text-xl tune-border border-base-300 focus:border-primary focus:ring-2 focus:ring-primary/30">
@@ -1044,7 +1044,7 @@
             if (target &amp;gt;= 0) this.$nextTick(() =&amp;gt; this.$refs['pin' + target]?.focus());
         },
     }"&gt;
-  &lt;label class="block mb-1.5 text-[length:var(--text-field-sm)] font-medium text-base-content"&gt; Code &lt;/label&gt;
+  &lt;label class="block mb-[calc(var(--rhythm-sm)/2)] text-[length:var(--text-field-sm)] font-medium text-base-content"&gt; Code &lt;/label&gt;
   &lt;div class="flex items-center gap-2"&gt;
     &lt;input type="text" x-model="digits[0]" x-ref="pin0" pattern="[0-9]" inputmode="numeric" maxlength="1" autocomplete="one-time-code" x-on:input="onInput(0, $event)" x-on:keydown="onKeydown(0, $event)" x-on:paste="onPaste($event)" aria-label="Digit 1" class="rounded-[var(--radius-field)] bg-base-100 text-center font-semibold tabular-nums focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed w-12 h-[var(--h-field-md)] text-xl tune-border border-base-300 focus:border-primary focus:ring-2 focus:ring-primary/30"&gt;
     &lt;input type="text" x-model="digits[1]" x-ref="pin1" pattern="[0-9]" inputmode="numeric" maxlength="1" autocomplete="off" x-on:input="onInput(1, $event)" x-on:keydown="onKeydown(1, $event)" aria-label="Digit 2" class="rounded-[var(--radius-field)] bg-base-100 text-center font-semibold tabular-nums focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed w-12 h-[var(--h-field-md)] text-xl tune-border border-base-300 focus:border-primary focus:ring-2 focus:ring-primary/30"&gt;
@@ -1059,26 +1059,26 @@
 <article class="g-card" id="card">
   <header><h3>card</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="card" data-page aria-label="Copy card as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="card" aria-label="Copy card HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="rounded-[var(--radius-box)] tune-border overflow-hidden bg-base-100 text-base-content border-base-content/10   flex flex-col">
-  <div class="-mx-[var(--border)] py-lg px-[calc(var(--spacing-lg)+var(--border))] border-b-[length:var(--border)] border-base-content/10 ">
+  <div class="-mx-[var(--border)] px-[calc(var(--spacing-lg)+var(--border))] py-[var(--rhythm-band)] border-b-[length:var(--border)] border-base-content/10 ">
     <h3 class="font-bold">Starter</h3>
   </div>
-  <div class="-mx-[var(--border)] py-lg px-[calc(var(--spacing-lg)+var(--border))] flex-1">
+  <div class="-mx-[var(--border)] px-[calc(var(--spacing-lg)+var(--border))] py-lg flex-1">
     <p class="text-sm text-base-content/70">For side projects and small teams.</p>
   </div>
-  <div class="-mx-[var(--border)] py-lg px-[calc(var(--spacing-lg)+var(--border))] border-t-[length:var(--border)] border-base-content/10 ">
+  <div class="-mx-[var(--border)] px-[calc(var(--spacing-lg)+var(--border))] py-[var(--rhythm-band)] border-t-[length:var(--border)] border-base-content/10 ">
     <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-sm)] px-[var(--px-field-sm)] text-[length:var(--text-field-sm)] gap-1.5 bg-solid-primary text-solid-primary-content border-transparent hover:bg-solid-primary/90 focus-visible:ring-primary cursor-pointer"> Choose </button>
   </div>
 </div>
 </div>
   
   <details><summary>Show HTML</summary><pre data-src="card">&lt;div data-pinion class="rounded-[var(--radius-box)] tune-border overflow-hidden bg-base-100 text-base-content border-base-content/10   flex flex-col"&gt;
-  &lt;div class="-mx-[var(--border)] py-lg px-[calc(var(--spacing-lg)+var(--border))] border-b-[length:var(--border)] border-base-content/10 "&gt;
+  &lt;div class="-mx-[var(--border)] px-[calc(var(--spacing-lg)+var(--border))] py-[var(--rhythm-band)] border-b-[length:var(--border)] border-base-content/10 "&gt;
     &lt;h3 class="font-bold"&gt;Starter&lt;/h3&gt;
   &lt;/div&gt;
-  &lt;div class="-mx-[var(--border)] py-lg px-[calc(var(--spacing-lg)+var(--border))] flex-1"&gt;
+  &lt;div class="-mx-[var(--border)] px-[calc(var(--spacing-lg)+var(--border))] py-lg flex-1"&gt;
     &lt;p class="text-sm text-base-content/70"&gt;For side projects and small teams.&lt;/p&gt;
   &lt;/div&gt;
-  &lt;div class="-mx-[var(--border)] py-lg px-[calc(var(--spacing-lg)+var(--border))] border-t-[length:var(--border)] border-base-content/10 "&gt;
+  &lt;div class="-mx-[var(--border)] px-[calc(var(--spacing-lg)+var(--border))] py-[var(--rhythm-band)] border-t-[length:var(--border)] border-base-content/10 "&gt;
     &lt;button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-sm)] px-[var(--px-field-sm)] text-[length:var(--text-field-sm)] gap-1.5 bg-solid-primary text-solid-primary-content border-transparent hover:bg-solid-primary/90 focus-visible:ring-primary cursor-pointer"&gt; Choose &lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -1206,12 +1206,12 @@
   <header><h3>collapse</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="collapse" data-page aria-label="Copy collapse as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="collapse" aria-label="Copy collapse HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="radius-box overflow-hidden border border-base-300 bg-base-100">
   <input type="checkbox" id="collapse_1" class="peer sr-only">
-  <label for="collapse_1" class="flex w-full cursor-pointer select-none items-center justify-between gap-2 px-4 py-3 font-semibold">
+  <label for="collapse_1" class="flex w-full cursor-pointer select-none items-center justify-between gap-2 px-4 py-sm font-semibold">
     <span> Show details </span>
   </label>
   <div class="grid grid-rows-[0fr] peer-checked:grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-in-out">
     <div class="overflow-hidden">
-      <div class="px-4 pb-4 text-sm"> These are the details. </div>
+      <div class="px-4 pb-md text-sm"> These are the details. </div>
     </div>
   </div>
 </div>
@@ -1219,12 +1219,12 @@
   
   <details><summary>Show HTML</summary><pre data-src="collapse">&lt;div data-pinion class="radius-box overflow-hidden border border-base-300 bg-base-100"&gt;
   &lt;input type="checkbox" id="collapse_1" class="peer sr-only"&gt;
-  &lt;label for="collapse_1" class="flex w-full cursor-pointer select-none items-center justify-between gap-2 px-4 py-3 font-semibold"&gt;
+  &lt;label for="collapse_1" class="flex w-full cursor-pointer select-none items-center justify-between gap-2 px-4 py-sm font-semibold"&gt;
     &lt;span&gt; Show details &lt;/span&gt;
   &lt;/label&gt;
   &lt;div class="grid grid-rows-[0fr] peer-checked:grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-in-out"&gt;
     &lt;div class="overflow-hidden"&gt;
-      &lt;div class="px-4 pb-4 text-sm"&gt; These are the details. &lt;/div&gt;
+      &lt;div class="px-4 pb-md text-sm"&gt; These are the details. &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -1534,7 +1534,7 @@
         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"></path>
       </svg>
     </div>
-    <div class="row-start-1 row-end-4 col-start-3 col-end-4 self-center justify-self-start rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-2 px-4 text-xs">
+    <div class="row-start-1 row-end-4 col-start-3 col-end-4 self-center justify-self-start rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-xs px-4 text-xs">
       <div class="font-medium">Order received</div>
       <div class="text-sm text-base-content/70">Thank you</div>
     </div>
@@ -1548,7 +1548,7 @@
         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"></path>
       </svg>
     </div>
-    <div class="row-start-1 row-end-4 col-start-3 col-end-4 self-center justify-self-start rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-2 px-4 text-xs">
+    <div class="row-start-1 row-end-4 col-start-3 col-end-4 self-center justify-self-start rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-xs px-4 text-xs">
       <div class="font-medium">Shipped</div>
       <div class="text-sm text-base-content/70">On the way</div>
     </div>
@@ -1564,7 +1564,7 @@
         &lt;path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"&gt;&lt;/path&gt;
       &lt;/svg&gt;
     &lt;/div&gt;
-    &lt;div class="row-start-1 row-end-4 col-start-3 col-end-4 self-center justify-self-start rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-2 px-4 text-xs"&gt;
+    &lt;div class="row-start-1 row-end-4 col-start-3 col-end-4 self-center justify-self-start rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-xs px-4 text-xs"&gt;
       &lt;div class="font-medium"&gt;Order received&lt;/div&gt;
       &lt;div class="text-sm text-base-content/70"&gt;Thank you&lt;/div&gt;
     &lt;/div&gt;
@@ -1578,7 +1578,7 @@
         &lt;path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"&gt;&lt;/path&gt;
       &lt;/svg&gt;
     &lt;/div&gt;
-    &lt;div class="row-start-1 row-end-4 col-start-3 col-end-4 self-center justify-self-start rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-2 px-4 text-xs"&gt;
+    &lt;div class="row-start-1 row-end-4 col-start-3 col-end-4 self-center justify-self-start rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-xs px-4 text-xs"&gt;
       &lt;div class="font-medium"&gt;Shipped&lt;/div&gt;
       &lt;div class="text-sm text-base-content/70"&gt;On the way&lt;/div&gt;
     &lt;/div&gt;
@@ -1589,7 +1589,7 @@
 <article class="g-card" id="stat">
   <header><h3>stat</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="stat" data-page aria-label="Copy stat as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="stat" aria-label="Copy stat HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="rounded-[var(--radius-box)] tune-border border-base-content/10 bg-base-100 shadow-[var(--shadow-box)] overflow-hidden">
-  <div class="flex items-center justify-between gap-4 px-6 py-4">
+  <div class="flex items-center justify-between gap-4 px-6 py-md">
     <div class="flex flex-col gap-1 min-w-0">
       <div class="text-xs text-base-content/60 whitespace-nowrap">Revenue</div>
       <div class="text-3xl font-extrabold whitespace-nowrap text-base-content">$12k</div>
@@ -1599,7 +1599,7 @@
 </div>
   
   <details><summary>Show HTML</summary><pre data-src="stat">&lt;div data-pinion class="rounded-[var(--radius-box)] tune-border border-base-content/10 bg-base-100 shadow-[var(--shadow-box)] overflow-hidden"&gt;
-  &lt;div class="flex items-center justify-between gap-4 px-6 py-4"&gt;
+  &lt;div class="flex items-center justify-between gap-4 px-6 py-md"&gt;
     &lt;div class="flex flex-col gap-1 min-w-0"&gt;
       &lt;div class="text-xs text-base-content/60 whitespace-nowrap"&gt;Revenue&lt;/div&gt;
       &lt;div class="text-3xl font-extrabold whitespace-nowrap text-base-content"&gt;$12k&lt;/div&gt;
@@ -1611,13 +1611,13 @@
 <article class="g-card" id="stat-group">
   <header><h3>stat-group</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="stat-group" data-page aria-label="Copy stat-group as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="stat-group" aria-label="Copy stat-group HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="rounded-[var(--radius-box)] tune-border border-base-content/10 bg-base-100 overflow-hidden shadow-[var(--shadow-box)] flex divide-x divide-base-content/10">
-  <div class="flex items-center justify-between gap-4 px-6 py-4">
+  <div class="flex items-center justify-between gap-4 px-6 py-md">
     <div class="flex flex-col gap-1 min-w-0">
       <div class="text-xs text-base-content/60 whitespace-nowrap">Revenue</div>
       <div class="text-3xl font-extrabold whitespace-nowrap text-base-content">$12k</div>
     </div>
   </div>
-  <div class="flex items-center justify-between gap-4 px-6 py-4">
+  <div class="flex items-center justify-between gap-4 px-6 py-md">
     <div class="flex flex-col gap-1 min-w-0">
       <div class="text-xs text-base-content/60 whitespace-nowrap">Orders</div>
       <div class="text-3xl font-extrabold whitespace-nowrap text-base-content">248</div>
@@ -1627,13 +1627,13 @@
 </div>
   
   <details><summary>Show HTML</summary><pre data-src="stat-group">&lt;div data-pinion class="rounded-[var(--radius-box)] tune-border border-base-content/10 bg-base-100 overflow-hidden shadow-[var(--shadow-box)] flex divide-x divide-base-content/10"&gt;
-  &lt;div class="flex items-center justify-between gap-4 px-6 py-4"&gt;
+  &lt;div class="flex items-center justify-between gap-4 px-6 py-md"&gt;
     &lt;div class="flex flex-col gap-1 min-w-0"&gt;
       &lt;div class="text-xs text-base-content/60 whitespace-nowrap"&gt;Revenue&lt;/div&gt;
       &lt;div class="text-3xl font-extrabold whitespace-nowrap text-base-content"&gt;$12k&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;div class="flex items-center justify-between gap-4 px-6 py-4"&gt;
+  &lt;div class="flex items-center justify-between gap-4 px-6 py-md"&gt;
     &lt;div class="flex flex-col gap-1 min-w-0"&gt;
       &lt;div class="text-xs text-base-content/60 whitespace-nowrap"&gt;Orders&lt;/div&gt;
       &lt;div class="text-3xl font-extrabold whitespace-nowrap text-base-content"&gt;248&lt;/div&gt;
@@ -1731,7 +1731,7 @@
 <h2 id="g-feedback">Feedback</h2><div class="g-grid">
 <article class="g-card" id="alert">
   <header><h3>alert</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="alert" data-page aria-label="Copy alert as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="alert" aria-label="Copy alert HTML">Copy HTML</button></span></header>
-  <div class="g-stage"><div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-[var(--px-field-md)] text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition="">
+  <div class="g-stage"><div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-md text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition="">
   <div class="shrink-0 mt-0.5 text-success">
     <svg class="w-[1.25em] h-[1.25em]" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1752,7 +1752,7 @@
 </div>
 </div>
   
-  <details><summary>Show HTML</summary><pre data-src="alert">&lt;div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-[var(--px-field-md)] text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition=""&gt;
+  <details><summary>Show HTML</summary><pre data-src="alert">&lt;div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-md text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition=""&gt;
   &lt;div class="shrink-0 mt-0.5 text-success"&gt;
     &lt;svg class="w-[1.25em] h-[1.25em]" viewBox="0 0 24 24"&gt;
       &lt;g fill="none" stroke="currentColor" stroke-width="1.5"&gt;
@@ -2008,14 +2008,14 @@
   <header><h3>menu-divider</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="menu-divider" data-page aria-label="Copy menu-divider as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="menu-divider" aria-label="Copy menu-divider HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion>
   <a class="w-full flex items-center gap-2 transition-colors min-h-[var(--h-field-sm)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] text-base-content hover:bg-base-200 cursor-pointer" href="#a"> Profile </a>
-  <div role="separator" class="my-1 border-t border-base-content/10"></div>
+  <div role="separator" class="my-2xs border-t border-base-content/10"></div>
   <a class="w-full flex items-center gap-2 transition-colors min-h-[var(--h-field-sm)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] text-base-content hover:bg-base-200 cursor-pointer" href="#b"> Log out </a>
 </div>
 </div>
   
   <details><summary>Show HTML</summary><pre data-src="menu-divider">&lt;div data-pinion&gt;
   &lt;a class="w-full flex items-center gap-2 transition-colors min-h-[var(--h-field-sm)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] text-base-content hover:bg-base-200 cursor-pointer" href="#a"&gt; Profile &lt;/a&gt;
-  &lt;div role="separator" class="my-1 border-t border-base-content/10"&gt;&lt;/div&gt;
+  &lt;div role="separator" class="my-2xs border-t border-base-content/10"&gt;&lt;/div&gt;
   &lt;a class="w-full flex items-center gap-2 transition-colors min-h-[var(--h-field-sm)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] text-base-content hover:bg-base-200 cursor-pointer" href="#b"&gt; Log out &lt;/a&gt;
 &lt;/div&gt;
 </pre></details>
@@ -2027,7 +2027,7 @@
       <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
     </svg>
   </button>
-  <div x-show="open" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" class="absolute z-40 left-0 top-full mt-1 w-52 bg-base-100 border-[length:var(--border)] border-base-300 rounded-[var(--radius-box)] shadow-[var(--shadow-box)] py-1 overflow-hidden" x-cloak>
+  <div x-show="open" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" class="absolute z-40 left-0 top-full mt-1 w-52 bg-base-100 border-[length:var(--border)] border-base-300 rounded-[var(--radius-box)] shadow-[var(--shadow-box)] py-2xs overflow-hidden" x-cloak>
     <a class="w-full flex items-center gap-2 transition-colors min-h-[var(--h-field-sm)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] text-base-content hover:bg-base-200 cursor-pointer" href="#profile"> Profile </a>
     <a class="w-full flex items-center gap-2 transition-colors min-h-[var(--h-field-sm)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] text-base-content hover:bg-base-200 cursor-pointer" href="#logout"> Log out </a>
   </div>
@@ -2039,7 +2039,7 @@
       &lt;path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"&gt;&lt;/path&gt;
     &lt;/svg&gt;
   &lt;/button&gt;
-  &lt;div x-show="open" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" class="absolute z-40 left-0 top-full mt-1 w-52 bg-base-100 border-[length:var(--border)] border-base-300 rounded-[var(--radius-box)] shadow-[var(--shadow-box)] py-1 overflow-hidden" x-cloak&gt;
+  &lt;div x-show="open" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" class="absolute z-40 left-0 top-full mt-1 w-52 bg-base-100 border-[length:var(--border)] border-base-300 rounded-[var(--radius-box)] shadow-[var(--shadow-box)] py-2xs overflow-hidden" x-cloak&gt;
     &lt;a class="w-full flex items-center gap-2 transition-colors min-h-[var(--h-field-sm)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] text-base-content hover:bg-base-200 cursor-pointer" href="#profile"&gt; Profile &lt;/a&gt;
     &lt;a class="w-full flex items-center gap-2 transition-colors min-h-[var(--h-field-sm)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] text-base-content hover:bg-base-200 cursor-pointer" href="#logout"&gt; Log out &lt;/a&gt;
   &lt;/div&gt;
@@ -2196,7 +2196,7 @@
                 window.location.href = url.toString();
             }
         }
-    }" class="flex flex-col sm:flex-row items-center justify-between gap-4 py-4 w-full">
+    }" class="flex flex-col sm:flex-row items-center justify-between gap-4 py-md w-full">
   <p class="text-sm text-base-content/60 order-2 sm:order-1">
     <span class="font-medium text-base-content">11</span>–<span class="font-medium text-base-content">20</span> of <span class="font-medium text-base-content">90</span>
   </p>
@@ -2234,7 +2234,7 @@
                 window.location.href = url.toString();
             }
         }
-    }" class="flex flex-col sm:flex-row items-center justify-between gap-4 py-4 w-full"&gt;
+    }" class="flex flex-col sm:flex-row items-center justify-between gap-4 py-md w-full"&gt;
   &lt;p class="text-sm text-base-content/60 order-2 sm:order-1"&gt;
     &lt;span class="font-medium text-base-content"&gt;11&lt;/span&gt;–&lt;span class="font-medium text-base-content"&gt;20&lt;/span&gt; of &lt;span class="font-medium text-base-content"&gt;90&lt;/span&gt;
   &lt;/p&gt;

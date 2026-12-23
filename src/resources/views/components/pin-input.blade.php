@@ -73,7 +73,7 @@
         },
     }">
     @if($label)
-        <label class="block mb-1.5 text-[length:var(--text-field-sm)] font-medium {{ $c['labelColor'] }}">
+        <label class="block mb-[calc(var(--rhythm-sm)/2)] text-[length:var(--text-field-sm)] font-medium {{ $c['labelColor'] }}">
             {{ $label }}
         </label>
     @endif
@@ -112,6 +112,6 @@
     @endif
 
     @if($hintText)
-        <p class="mt-1.5 text-[length:var(--text-field-sm)] {{ $c['hintColor'] }}">{{ $hintText }}</p>
+        <p class="mt-[calc(var(--rhythm-sm)/2)] text-[length:var(--text-field-sm)] {{ $c['hintColor'] }}">{{ $hintText }}</p>
     @endif
 </div>

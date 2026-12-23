@@ -43,7 +43,7 @@
 
 <div class="w-full" x-data="{ pct: {{ $pct }}@if($showValue), v: '{{ $current }}'@endif }">
     @if($label)
-        <div class="flex items-baseline justify-between mb-1.5">
+        <div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]">
             <label for="{{ $inputId }}" class="block text-[length:var(--text-field-sm)] font-medium {{ $c['labelColor'] }}">
                 {{ $label }}@if($required)<span class="text-error ml-0.5">*</span>@endif
             </label>

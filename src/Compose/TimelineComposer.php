@@ -153,7 +153,7 @@ class TimelineComposer
      */
     private static function boxClass(): string
     {
-        return 'rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-2 px-4 text-xs';
+        return 'rounded-[var(--radius-box)] tune-border border-base-300 bg-base-100 shadow-[var(--shadow-box)] py-xs px-4 text-xs';
     }
 
     /**

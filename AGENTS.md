@@ -109,6 +109,20 @@ Because the layers are orthogonal, every class string you author — a composer,
 | **Between small inline items on one line/row** | Icon + label, badge + adjacent text, breadcrumb segments | `xs` (`gap-xs` / `space-x-xs`) |
 | **Tightest — within a tiny cluster** | Icon↔label inside a button, chip-internal gaps, dense list bullets | `2xs` (`gap-2xs` / `space-x-2xs` / `space-y-2xs`) |
 
+**Vertical moves, horizontal stays.** A tune changes control heights and vertical spacing only. Left and right edges, columns and text starts sit at the same x in every tune, so switching the tune never shifts a layout sideways. You write the same classes; the axis decides:
+
+| You write | Follows the tune | Same in every tune |
+|---|---|---|
+| `p-lg` | top / bottom | left / right (24px) |
+| `gap-md` | between rows | between columns (16px) |
+| `py-*` `pt-*` `mt-*` `mb-*` `my-*` `space-y-*` `gap-y-*` | all of it | — |
+| `px-*` `mx-*` `space-x-*` `gap-x-*` | — | all of it |
+| `tune-btn-*` `tune-input-*` | height (md: 32 / 36 / 40 / 44 / 48px) | side padding (a button gains 2–4px in the two airy steps) |
+
+In your own CSS use `var(--rhythm-lg)` for vertical and `var(--spacing-lg)` for horizontal: `padding: var(--rhythm-lg) var(--spacing-lg)`.
+
+**Density without changing the tune.** `data-tune-density="compact | snug | normal | relaxed | airy"` on `<html>`, or on one section, sets the vertical step and leaves font, radius and shadow alone: `<div data-tune-density="compact"><x-table>…</x-table></div>`. Tunes sit on the same five steps: `corporate` `tech` = compact, `sharp` `brutal` = snug, `default` `draft` `pixel` = normal, `soft` `editorial` `minimal` = relaxed, `luxury` = airy. On touch screens md controls are never below 44px. Space form fields with `space-y-lg`: a label then stays with its own field even in compact.
+
 When in doubt, pick the tier one level *tighter* than you'd guess — the tune's own strength setting (`data-tune-strength`) already amplifies the gap on airier tunes, so authoring at the "natural" density and letting the tune stretch it reads better than pre-inflating the choice.
 
 ### Edge dissolve — `pn-feather-{t,b,l,r,x,y}`

@@ -52,6 +52,31 @@ If you depend on this package in a production app, pin to a specific patch (`^0.
 
 A non-exhaustive audit trail of intentional breaking changes during `0.x`. Defaults flipped quietly (without a release-note callout) do not appear here; they don't exist.
 
+### Unreleased — spacing by axis
+
+- **Default flip — tune spacing moves on the vertical axis only.** Horizontal t-shirt spacing (`px-*`, `mx-*`, `gap-x-*`,
+  the sides of `p-*`, the columns of `gap-*`) and `--spacing-*` are now the same in every tune and at every strength.
+  Vertical spacing follows the new `--rhythm-*` tokens. At strength md (px, old → new):
+
+  | Tune | md height | card sides (`p-lg`) | rows (`gap-lg`) | input sides |
+  |---|---|---|---|---|
+  | corporate | 36 → 32 | 18 → 24 | 18 → 16 | 8 → 12 |
+  | tech | 36 → 32 | 20 → 24 | 20 → 16 | 8 → 12 |
+  | sharp | 38 → 36 | 20 → 24 | 20 | 12 |
+  | brutal | 42 → 40 | 24 | 24 → 20 | 12 |
+  | default, draft | 40 | 24 | 24 | 12 |
+  | pixel | 49.5 → 44 | 27 → 24 | 27 → 24 | 13.5 → 12 |
+  | soft, editorial | 40 → 44 | 32 → 24 | 32 → 26.5 | 12 |
+  | minimal | 37.5 → 44 | 33.75 → 24 | 33.75 → 26.5 | 11.25 → 12 |
+  | luxury | 40 → 48 | 32 → 24 | 32 → 29 | 12 |
+
+  `default` renders the same as before, except on touch screens, where md controls grow from 40 to 44px (all tunes).
+  To keep a height, set `--ovr-h-field-md`; to keep the old card sides, set `--ovr-space-lg` (it applies to both axes).
+- **Own CSS that reads `var(--spacing-*)` for vertical space stops following the tune.** Use `var(--rhythm-*)` there.
+- **`data-tune-density` `compact` / `airy` now also change control heights** and no longer change horizontal spacing.
+- Composer strings: fixed vertical paddings in 8 composers became the t-shirt class of the same value (`py-2` → `py-xs`), and
+  floating inputs / selects gained `min-h-10` (`min-h-8` sm input, `min-h-12` lg).
+
 ### v0.26.4 — 2026-11-07
 
 - **Default flip — the active page of `<x-pagination>` (primary) and the active `boxed` tab follow the solid fill.**

@@ -7,6 +7,23 @@ carries the authoritative audit trail of intentional default flips during `0.x`)
 
 For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.md`.
 
+## [Unreleased]
+
+### Changed
+- **Tunes now differ in height and vertical spacing, and no longer sideways.** `p-lg`, `gap-md` and the other t-shirt
+  utilities follow the tune on the vertical axis and stay the same on the horizontal one, so columns and edges keep
+  their place when the tune changes. Control heights spread from 32 to 48px (md) instead of 36 to 42px. The `default` tune
+  looks the same as before with a mouse. See SEMVER.md for the numbers.
+- On touch screens, md controls are at least 44px and lg at least 48px tall, in every tune.
+- `data-tune-density` has five steps (`compact` `snug` `normal` `relaxed` `airy`) and moves control heights as well. It can
+  be set on a single section.
+- `<x-input floating>` and `<x-select floating>` never shrink below their default height, so dense tunes no longer cut
+  the text off.
+
+### Added
+- `--rhythm-3xs` … `--rhythm-7xl`: the vertical counterpart of `--spacing-*`, for your own CSS.
+- `ui:eject` writes `py-* px-*` pairs when a tune's vertical and horizontal values differ.
+
 ## [0.26.6] — 2026-12-24
 
 Security fix for `<x-terminal>` (Laravel). Also released for the plain HTML version as [`html-v0.1.2`](#html-v012--2026-12-24).
@@ -49,7 +66,6 @@ fix as Laravel [`0.26.6`](#0266--2026-12-24).
 ### Fixed
 - **`terminal`:** the prompt and the command are on one line again, without the empty line and the wide indent before them
   (also included in the re-pasted HTML snippet, not in `pinion.js` / `pinion.css`).
-
 ## [html-v0.1.1] — 2026-12-23
 
 Plain HTML version only ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README.md)). Nothing changes for the Laravel package.

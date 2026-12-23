@@ -131,26 +131,28 @@
     //   scales with the tune border width automatically.
     $dividerBleed = $divider
         ? ($padding
-            // padded: keep vertical p-lg, widen inline padding by the border
-            ? '-mx-[var(--border)] py-lg px-[calc(var(--spacing-lg)+var(--border))]'
+            // padded: widen inline padding by the border; vertical comes from $band / py-lg
+            ? '-mx-[var(--border)] px-[calc(var(--spacing-lg)+var(--border))]'
             // unpadded: just restore the content position lost to the pull-out
             : '-mx-[var(--border)] px-[var(--border)]')
         : '';
+    $bodyPy = ($divider && $padding) ? 'py-lg' : '';
+    $band   = ($divider && $padding) ? 'py-[var(--rhythm-band)]' : '';
 @endphp
 
 <{{ $as }} {{ $attributes->merge(['class' => "$base $variantClasses $hover $outerPad flex flex-col"]) }}>
     @if(isset($header))
-        <div class="{{ $divider ? $dividerBleed : $sectionPad }} {{ $headerDivider }} {{ $headerGap }}">
+        <div class="{{ $divider ? $dividerBleed : $sectionPad }} {{ $band }} {{ $headerDivider }} {{ $headerGap }}">
             {{ $header }}
         </div>
     @endif
 
-    <div class="{{ $divider ? $dividerBleed : $sectionPad }} flex-1">
+    <div class="{{ $divider ? $dividerBleed : $sectionPad }} {{ $bodyPy }} flex-1">
         {{ $slot }}
     </div>
 
     @if(isset($footer))
-        <div class="{{ $divider ? $dividerBleed : $sectionPad }} {{ $footerDivider }} {{ $footerGap }}">
+        <div class="{{ $divider ? $dividerBleed : $sectionPad }} {{ $band }} {{ $footerDivider }} {{ $footerGap }}">
             {{ $footer }}
         </div>
     @endif

@@ -21,7 +21,7 @@ It is the same file as **Copy a starter page** in the gallery.
 </head>
 <body style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem">
 
-  <div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-[var(--px-field-md)] text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition="">
+  <div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-md text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition="">
     <div class="shrink-0 mt-0.5 text-success">
       <svg class="w-[1.25em] h-[1.25em]" viewBox="0 0 24 24">
         <g fill="none" stroke="currentColor" stroke-width="1.5">

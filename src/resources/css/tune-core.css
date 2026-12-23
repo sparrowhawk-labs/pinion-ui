@@ -12,7 +12,7 @@
 
    Token categories:
      Shape:   --radius-*, --border, --depth, --noise
-     Spacing: --spacing-*
+     Spacing: --spacing-* (side to side), --rhythm-* (up and down)
      Font:    --font-heading, --font-body, --font-mono, --font-weight-heading
      Size:    --h-field-*, --px-field-*, --text-field-* (component heights/paddings)
    ======================================== */
@@ -95,6 +95,21 @@
     --spacing-5xl: 6rem;
     --spacing-6xl: 8rem;
     --spacing-7xl: 10rem;
+
+    /* The same sizes, up and down (see SPACING BY AXIS below). */
+    --rhythm-3xs: 0.125rem;
+    --rhythm-2xs: 0.25rem;
+    --rhythm-xs: 0.5rem;
+    --rhythm-sm: 0.75rem;
+    --rhythm-md: 1rem;
+    --rhythm-lg: 1.5rem;
+    --rhythm-xl: 2rem;
+    --rhythm-2xl: 3rem;
+    --rhythm-3xl: 4rem;
+    --rhythm-4xl: 5rem;
+    --rhythm-5xl: 6rem;
+    --rhythm-6xl: 8rem;
+    --rhythm-7xl: 10rem;
 }
 
 /* --- CONTAINER-SCALE COMPENSATION (load-bearing — do not remove) ---
@@ -193,6 +208,26 @@
     --tb-space-5xl: 6rem;
     --tb-space-6xl: 8rem;
     --tb-space-7xl: 10rem;
+    /* Density: what one step is worth. A tune sits on a step from -2 (dense) to 2 (airy). */
+    /* Vertical spacing: what one denser step takes away. Large gaps give up a
+       smaller share than small ones, so groups stay apart in a dense page. */
+    --tb-step-3xs: 0.03125rem;
+    --tb-step-2xs: 0.0625rem;
+    --tb-step-xs: 0.125rem;
+    --tb-step-sm: 0.1875rem;
+    --tb-step-md: 0.25rem;
+    --tb-step-lg: 0.25rem;
+    --tb-step-xl: 0.3125rem;
+    --tb-step-2xl: 0.5rem;
+    --tb-step-3xl: 0.625rem;
+    --tb-step-4xl: 0.75rem;
+    --tb-step-5xl: 0.875rem;
+    --tb-step-6xl: 1.125rem;
+    --tb-step-7xl: 1.375rem;
+    --tb-density-airy: 0.625;     /* an airy step adds this share of a dense one */
+    --tb-density-btn: 0.125rem;   /* buttons widen a little as they get taller */
+    --tb-density-field: 0.25rem;  /* md / lg controls: ±4px per step */
+    --tb-density-field-s: 0.125rem; /* xs / sm controls: ±2px per step */
     /* Typographic rhythm (NEW tokens) */
     --tb-tracking-heading: -0.01em;
     --tb-leading-body: 1.6;
@@ -262,6 +297,7 @@
     --td-radius-field: 0rem;
     --td-radius-selector: 0rem;
     --td-border: 0rem;
+    --td-density: 0;
     --td-space-3xs: 0rem;
     --td-space-2xs: 0rem;
     --td-space-xs: 0rem;
@@ -330,55 +366,52 @@
         var(--ovr-border,
             calc(var(--tb-border) + var(--td-border) * var(--tune-k))));
 
-    /* ---- Spacing (t-shirt) ----
-       Public key = --spacing-<size>, the SAME key Tailwind's spacing-namespace
-       utilities (p-md / gap-lg / space-y-xl / mt-2xl …) read. The @theme block
-       (top of file) makes Tailwind GENERATE those utilities and provides a
-       static no-tune fallback; re-declaring the key here is what makes nested
-       [data-tune] scopes recompute it (custom-property substitution happens at
-       the declaring element — verified 2026-07-12, see design doc O1). */
+    /* ---- Spacing, side to side ----
+       Public key = --spacing-<size>, the key Tailwind's spacing utilities read
+       (px-md / gap-x-lg / pl-xl …). Built-in tunes set no delta here: left and
+       right edges stay where they are when the tune changes, so columns, labels
+       and icons keep one line. Vertical twin: --rhythm-<size>, below.
+       Re-declaring the key on [data-tune] is what makes nested scopes recompute
+       (custom-property substitution happens at the declaring element). */
     --spacing-3xs: max(0px,
         var(--ovr-space-3xs,
-            calc(var(--tb-space-3xs) + var(--td-space-3xs) * var(--tune-k))));
-    /* 2xs = the sub-xs tier (icon↔label, chip gaps). Floored at 2px so a
-       tight tune can pull truly close without a "touching" collapse. */
+            calc((var(--tb-space-3xs) + var(--td-space-3xs) * var(--tune-k)) * var(--tune-unit))));
     --spacing-2xs: max(2px,
         var(--ovr-space-2xs,
-            calc(var(--tb-space-2xs) + var(--td-space-2xs) * var(--tune-k))));
-    /* F8: WCAG 2.5.8 spacing exception — xs/sm floored at 8px. */
+            calc((var(--tb-space-2xs) + var(--td-space-2xs) * var(--tune-k)) * var(--tune-unit))));
     --spacing-xs: max(8px,
         var(--ovr-space-xs,
-            calc(var(--tb-space-xs) + var(--td-space-xs) * var(--tune-k))));
+            calc((var(--tb-space-xs) + var(--td-space-xs) * var(--tune-k)) * var(--tune-unit))));
     --spacing-sm: max(8px,
         var(--ovr-space-sm,
-            calc(var(--tb-space-sm) + var(--td-space-sm) * var(--tune-k))));
+            calc((var(--tb-space-sm) + var(--td-space-sm) * var(--tune-k)) * var(--tune-unit))));
     --spacing-md: max(0px,
         var(--ovr-space-md,
-            calc(var(--tb-space-md) + var(--td-space-md) * var(--tune-k))));
+            calc((var(--tb-space-md) + var(--td-space-md) * var(--tune-k)) * var(--tune-unit))));
     --spacing-lg: max(0px,
         var(--ovr-space-lg,
-            calc(var(--tb-space-lg) + var(--td-space-lg) * var(--tune-k))));
+            calc((var(--tb-space-lg) + var(--td-space-lg) * var(--tune-k)) * var(--tune-unit))));
     --spacing-xl: max(0px,
         var(--ovr-space-xl,
-            calc(var(--tb-space-xl) + var(--td-space-xl) * var(--tune-k))));
+            calc((var(--tb-space-xl) + var(--td-space-xl) * var(--tune-k)) * var(--tune-unit))));
     --spacing-2xl: max(0px,
         var(--ovr-space-2xl,
-            calc(var(--tb-space-2xl) + var(--td-space-2xl) * var(--tune-k))));
+            calc((var(--tb-space-2xl) + var(--td-space-2xl) * var(--tune-k)) * var(--tune-unit))));
     --spacing-3xl: max(0px,
         var(--ovr-space-3xl,
-            calc(var(--tb-space-3xl) + var(--td-space-3xl) * var(--tune-k))));
+            calc((var(--tb-space-3xl) + var(--td-space-3xl) * var(--tune-k)) * var(--tune-unit))));
     --spacing-4xl: max(0px,
         var(--ovr-space-4xl,
-            calc(var(--tb-space-4xl) + var(--td-space-4xl) * var(--tune-k))));
+            calc((var(--tb-space-4xl) + var(--td-space-4xl) * var(--tune-k)) * var(--tune-unit))));
     --spacing-5xl: max(0px,
         var(--ovr-space-5xl,
-            calc(var(--tb-space-5xl) + var(--td-space-5xl) * var(--tune-k))));
+            calc((var(--tb-space-5xl) + var(--td-space-5xl) * var(--tune-k)) * var(--tune-unit))));
     --spacing-6xl: max(0px,
         var(--ovr-space-6xl,
-            calc(var(--tb-space-6xl) + var(--td-space-6xl) * var(--tune-k))));
+            calc((var(--tb-space-6xl) + var(--td-space-6xl) * var(--tune-k)) * var(--tune-unit))));
     --spacing-7xl: max(0px,
         var(--ovr-space-7xl,
-            calc(var(--tb-space-7xl) + var(--td-space-7xl) * var(--tune-k))));
+            calc((var(--tb-space-7xl) + var(--td-space-7xl) * var(--tune-k)) * var(--tune-unit))));
 
     /* ---- Typographic rhythm ---- */
     /* F6: tracking clamp. */
@@ -404,59 +437,19 @@
             calc(var(--tb-fwh) + var(--td-fwh) * var(--tune-k))),
         900);
 
-    /* ---- Component height ---- */
-    /* F1: h-field floor 24px (xs/sm/md), 28px (lg). NOT 40/44 — corporate/tech
-       ship 36px md by design; 44px is a data-tune-touch opt-in, never here. */
-    --h-field-xs: max(24px,
-        var(--ovr-h-field-xs,
-            calc(var(--tb-h-field-xs) + var(--td-h-field-xs) * var(--tune-k))));
-    --h-field-sm: max(24px,
-        var(--ovr-h-field-sm,
-            calc(var(--tb-h-field-sm) + var(--td-h-field-sm) * var(--tune-k))));
-    --h-field-md: max(24px,
-        var(--ovr-h-field-md,
-            calc(var(--tb-h-field-md) + var(--td-h-field-md) * var(--tune-k))));
-    --h-field-lg: max(28px,
-        var(--ovr-h-field-lg,
-            calc(var(--tb-h-field-lg) + var(--td-h-field-lg) * var(--tune-k))));
-
     /* ---- Component padding (inline) ---- */
-    --px-field-xs: max(0px,
-        var(--ovr-px-field-xs,
-            calc(var(--tb-px-field-xs) + var(--td-px-field-xs) * var(--tune-k))));
-    --px-field-sm: max(0px,
-        var(--ovr-px-field-sm,
-            calc(var(--tb-px-field-sm) + var(--td-px-field-sm) * var(--tune-k))));
-    --px-field-md: max(0px,
-        var(--ovr-px-field-md,
-            calc(var(--tb-px-field-md) + var(--td-px-field-md) * var(--tune-k))));
-    --px-field-lg: max(0px,
-        var(--ovr-px-field-lg,
-            calc(var(--tb-px-field-lg) + var(--td-px-field-lg) * var(--tune-k))));
     --px-input-xs: max(0px,
         var(--ovr-px-input-xs,
-            calc(var(--tb-px-input-xs) + var(--td-px-input-xs) * var(--tune-k))));
+            calc((var(--tb-px-input-xs) + var(--td-px-input-xs) * var(--tune-k)) * var(--tune-unit))));
     --px-input-sm: max(0px,
         var(--ovr-px-input-sm,
-            calc(var(--tb-px-input-sm) + var(--td-px-input-sm) * var(--tune-k))));
+            calc((var(--tb-px-input-sm) + var(--td-px-input-sm) * var(--tune-k)) * var(--tune-unit))));
     --px-input-md: max(0px,
         var(--ovr-px-input-md,
-            calc(var(--tb-px-input-md) + var(--td-px-input-md) * var(--tune-k))));
+            calc((var(--tb-px-input-md) + var(--td-px-input-md) * var(--tune-k)) * var(--tune-unit))));
     --px-input-lg: max(0px,
         var(--ovr-px-input-lg,
-            calc(var(--tb-px-input-lg) + var(--td-px-input-lg) * var(--tune-k))));
-    --py-input-xs: max(0px,
-        var(--ovr-py-input-xs,
-            calc(var(--tb-py-input-xs) + var(--td-py-input-xs) * var(--tune-k))));
-    --py-input-sm: max(0px,
-        var(--ovr-py-input-sm,
-            calc(var(--tb-py-input-sm) + var(--td-py-input-sm) * var(--tune-k))));
-    --py-input-md: max(0px,
-        var(--ovr-py-input-md,
-            calc(var(--tb-py-input-md) + var(--td-py-input-md) * var(--tune-k))));
-    --py-input-lg: max(0px,
-        var(--ovr-py-input-lg,
-            calc(var(--tb-py-input-lg) + var(--td-py-input-lg) * var(--tune-k))));
+            calc((var(--tb-px-input-lg) + var(--td-px-input-lg) * var(--tune-k)) * var(--tune-unit))));
 
     /* ---- Control text ---- */
     /* F3: control-text floor 12px (NOT 14px — 5 tunes ship 13px control text). */
@@ -493,6 +486,142 @@
         var(--td-font-mono, ui-monospace, "SFMono-Regular", monospace));
 }
 
+/* --- SPACING BY AXIS: density ---------------------------------------------
+   One number moves everything vertical together: control heights, row padding,
+   the gaps between fields, section padding. Nothing moves sideways.
+
+     --tune-d   the step: the tune's own (--td-density × strength), or the one
+                given by [data-tune-density]. 0 = the default tune.
+     --tune-g   the same step for vertical gaps: airy steps count for less, or
+                one-line rows and card headers swell into empty bands
+     --tune-y   the same as a factor, for padding inside multi-line fields
+
+   The one sideways exception is a button's own padding: it gains 2px per airy
+   step (4px at most) so a tall button does not look pinched. No edge or column
+   depends on it.
+
+   Also resolved on [data-tune-density], so one dense table can sit in an airy
+   page: <div data-tune-density="compact">. */
+:root,
+[data-tune],
+[data-tune-density] {
+    --tune-d: clamp(-2.5, var(--ovr-density, calc(var(--td-density) * var(--tune-k))), 4);
+    --tune-g: calc(min(var(--tune-d), 0) + max(var(--tune-d), 0) * var(--tb-density-airy));
+    --tune-y: calc(1 + var(--tune-g) * 0.25);
+
+    --rhythm-3xs: max(0px,
+        var(--ovr-space-3xs,
+            calc((var(--tb-space-3xs) + var(--tune-g) * var(--tb-step-3xs) + var(--td-space-3xs) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-2xs: max(2px,
+        var(--ovr-space-2xs,
+            calc((var(--tb-space-2xs) + var(--tune-g) * var(--tb-step-2xs) + var(--td-space-2xs) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-xs: max(4px,
+        var(--ovr-space-xs,
+            calc((var(--tb-space-xs) + var(--tune-g) * var(--tb-step-xs) + var(--td-space-xs) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-sm: max(4px,
+        var(--ovr-space-sm,
+            calc((var(--tb-space-sm) + var(--tune-g) * var(--tb-step-sm) + var(--td-space-sm) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-md: max(0px,
+        var(--ovr-space-md,
+            calc((var(--tb-space-md) + var(--tune-g) * var(--tb-step-md) + var(--td-space-md) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-lg: max(0px,
+        var(--ovr-space-lg,
+            calc((var(--tb-space-lg) + var(--tune-g) * var(--tb-step-lg) + var(--td-space-lg) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-xl: max(0px,
+        var(--ovr-space-xl,
+            calc((var(--tb-space-xl) + var(--tune-g) * var(--tb-step-xl) + var(--td-space-xl) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-2xl: max(0px,
+        var(--ovr-space-2xl,
+            calc((var(--tb-space-2xl) + var(--tune-g) * var(--tb-step-2xl) + var(--td-space-2xl) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-3xl: max(0px,
+        var(--ovr-space-3xl,
+            calc((var(--tb-space-3xl) + var(--tune-g) * var(--tb-step-3xl) + var(--td-space-3xl) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-4xl: max(0px,
+        var(--ovr-space-4xl,
+            calc((var(--tb-space-4xl) + var(--tune-g) * var(--tb-step-4xl) + var(--td-space-4xl) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-5xl: max(0px,
+        var(--ovr-space-5xl,
+            calc((var(--tb-space-5xl) + var(--tune-g) * var(--tb-step-5xl) + var(--td-space-5xl) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-6xl: max(0px,
+        var(--ovr-space-6xl,
+            calc((var(--tb-space-6xl) + var(--tune-g) * var(--tb-step-6xl) + var(--td-space-6xl) * var(--tune-k)) * var(--tune-unit))));
+    --rhythm-7xl: max(0px,
+        var(--ovr-space-7xl,
+            calc((var(--tb-space-7xl) + var(--tune-g) * var(--tb-step-7xl) + var(--td-space-7xl) * var(--tune-k)) * var(--tune-unit))));
+
+    /* Control heights. The floor is 24px with a mouse (WCAG 2.5.8) and higher on
+       a touch screen (--h-floor-*, below). */
+    --h-field-xs: max(var(--h-floor-xs),
+        var(--ovr-h-field-xs,
+            calc((var(--tb-h-field-xs) + var(--td-h-field-xs) * var(--tune-k) + var(--tune-d) * var(--tb-density-field-s)) * var(--tune-unit))));
+    --h-field-sm: max(var(--h-floor-sm),
+        var(--ovr-h-field-sm,
+            calc((var(--tb-h-field-sm) + var(--td-h-field-sm) * var(--tune-k) + var(--tune-d) * var(--tb-density-field-s)) * var(--tune-unit))));
+    --h-field-md: max(var(--h-floor-md),
+        var(--ovr-h-field-md,
+            calc((var(--tb-h-field-md) + var(--td-h-field-md) * var(--tune-k) + var(--tune-d) * var(--tb-density-field)) * var(--tune-unit))));
+    --h-field-lg: max(var(--h-floor-lg),
+        var(--ovr-h-field-lg,
+            calc((var(--tb-h-field-lg) + var(--td-h-field-lg) * var(--tune-k) + var(--tune-d) * var(--tb-density-field)) * var(--tune-unit))));
+
+    /* A header or footer band of a card holds one line: it tightens in a dense
+       tune like the rows next to it, and stays put in an airy one. */
+    --rhythm-band: max(8px, calc((1.5rem + min(var(--tune-d), 0) * 0.375rem) * var(--tune-unit)));
+
+    /* Buttons: padding left and right. */
+    --px-field-xs: max(0px,
+        var(--ovr-px-field-xs,
+            calc((var(--tb-px-field-xs) + var(--td-px-field-xs) * var(--tune-k)) * var(--tune-unit))));
+    --px-field-sm: max(0px,
+        var(--ovr-px-field-sm,
+            calc((var(--tb-px-field-sm) + var(--td-px-field-sm) * var(--tune-k)) * var(--tune-unit))));
+    --px-field-md: max(0px,
+        var(--ovr-px-field-md,
+            calc((var(--tb-px-field-md) + var(--td-px-field-md) * var(--tune-k) + clamp(0, var(--tune-d), 2) * var(--tb-density-btn)) * var(--tune-unit))));
+    --px-field-lg: max(0px,
+        var(--ovr-px-field-lg,
+            calc((var(--tb-px-field-lg) + var(--td-px-field-lg) * var(--tune-k) + clamp(0, var(--tune-d), 2) * var(--tb-density-btn)) * var(--tune-unit))));
+
+    /* Multi-line fields: padding above and below. */
+    --py-input-xs: max(0px,
+        var(--ovr-py-input-xs,
+            calc((var(--tb-py-input-xs) * var(--tune-y) + var(--td-py-input-xs) * var(--tune-k)) * var(--tune-unit))));
+    --py-input-sm: max(0px,
+        var(--ovr-py-input-sm,
+            calc((var(--tb-py-input-sm) * var(--tune-y) + var(--td-py-input-sm) * var(--tune-k)) * var(--tune-unit))));
+    --py-input-md: max(0px,
+        var(--ovr-py-input-md,
+            calc((var(--tb-py-input-md) * var(--tune-y) + var(--td-py-input-md) * var(--tune-k)) * var(--tune-unit))));
+    --py-input-lg: max(0px,
+        var(--ovr-py-input-lg,
+            calc((var(--tb-py-input-lg) * var(--tune-y) + var(--td-py-input-lg) * var(--tune-k)) * var(--tune-unit))));
+}
+
+/* Smallest control heights. On a touch screen a standard control is at least 44px
+   and a small one never drops below its size in the default tune, however dense
+   the tune is. */
+:root {
+    --h-floor-xs: 24px;
+    --h-floor-sm: 24px;
+    --h-floor-md: 28px;
+    --h-floor-lg: 28px;
+}
+@media (pointer: coarse) {
+    :root {
+        --h-floor-xs: 28px;
+        --h-floor-sm: 32px;
+        --h-floor-md: 44px;
+        --h-floor-lg: 48px;
+    }
+}
+
+/* Two tunes scale the page's text through the root font size, which would scale
+   every rem with it. Spacing and heights are divided back, so only text follows.
+   On :root only: rem depends on the root alone, and nested scopes inherit it. */
+:root { --tune-unit: 1; }
+:root[data-tune="minimal"] { --tune-unit: calc(1 / 0.9375); }
+:root[data-tune="pixel"]   { --tune-unit: calc(1 / 1.125); }
+
 /* ============================================================================
    PER-TUNE DELTA BLOCKS (--td-*) — 11 tunes
    final = base + Δ at k=1; only non-zero deltas listed.
@@ -510,22 +639,17 @@
     --td-sh1-blur: 2px;
 }
 
-/* micro-tier (--spacing-2xs) per-tune deltas — kept together because they are
-   small and near-uniform: airy tunes loosen the tiniest gaps a touch, tight
-   tunes pull them closer. Scaled by --tune-k like every other delta, so the
-   micro response also strengthens at higher data-tune-strength. Listed here as
-   one block (not scattered) since the tier is subtle and read as a set. */
-[data-tune="minimal"]   { --td-space-2xs:  0.125rem; }
-[data-tune="soft"]      { --td-space-2xs:  0.125rem; }
-[data-tune="plush"]     { --td-space-2xs:  0.125rem; }
-[data-tune="proto"]       { --td-space-2xs:  0.125rem; }
-[data-tune="editorial"] { --td-space-2xs:  0.0625rem; }
-[data-tune="luxury"]    { --td-space-2xs:  0.0625rem; }
-[data-tune="draft"]     { --td-space-2xs:  0.0625rem; }
-[data-tune="sharp"]     { --td-space-2xs: -0.0625rem; }
-[data-tune="corporate"] { --td-space-2xs: -0.0625rem; }
-[data-tune="tech"]      { --td-space-2xs: -0.0625rem; }
-[data-tune="brutal"]    { --td-space-2xs: -0.0625rem; }
+/* Density step of each tune. default / draft / pixel stay on 0. */
+[data-tune="corporate"] { --td-density: -2; }
+[data-tune="tech"]      { --td-density: -2; }
+[data-tune="sharp"]     { --td-density: -1; }
+[data-tune="brutal"]    { --td-density: -1; }
+[data-tune="soft"]      { --td-density:  1; }
+[data-tune="editorial"] { --td-density:  1; }
+[data-tune="proto"]     { --td-density:  1; }
+[data-tune="minimal"]   { --td-density:  1; }
+[data-tune="luxury"]    { --td-density:  2; }
+[data-tune="plush"]     { --td-density:  2; }
 
 /* minimal — quiet, airiest. radius down, lighter weight, roomy whitespace,
    no shadow (flat). base page scale nudged smaller (k-exempt). */
@@ -536,9 +660,6 @@
     --td-fwh: -100;                   /* → 500 */
     --td-tracking-heading: -0.01em;   /* → -0.02em */
     --td-leading-body: 0.05;          /* → 1.65 */
-    --td-space-4xl: 2rem;         /* → 7rem */
-    --td-space-2xl: 1.5rem; /* → 4.5rem */
-    --td-space-lg: 0.75rem;      /* → 2.25rem */
     --td-text-field-xs: -0.0625rem;
     --td-text-field-sm: -0.0625rem;
     --td-text-field-md: -0.0625rem;
@@ -556,12 +677,6 @@
     --td-radius-selector: -1rem;      /* → 0 */
     --td-tracking-heading: -0.01em;   /* → -0.02em */
     --td-fwh: -100;                   /* → 500 (review) */
-    --td-space-4xl: -1rem;        /* → 4rem */
-    --td-space-lg: -0.25rem;     /* → 1.25rem */
-    --td-h-field-xs: -0.125rem;
-    --td-h-field-sm: -0.125rem;
-    --td-h-field-md: -0.125rem;
-    --td-h-field-lg: -0.125rem;
     --td-sh1-y: 1px;                  /* hairline */
     --td-sh1-blur: 2px;
     --td-font-heading: "Instrument Sans", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
@@ -579,14 +694,6 @@
     --td-leading-body: -0.1;          /* → 1.5 */
     --td-type-scale-ratio: -0.05;     /* → 1.15 */
     --td-fwh: 0;                      /* → 600 (review: 300 read too light; MECE held via IBM Plex + density) */
-    --td-space-4xl: -1rem;        /* → 4rem */
-    --td-space-lg: -0.375rem;    /* → 1.125rem — MECE separator */
-    --td-h-field-xs: -0.25rem;
-    --td-h-field-sm: -0.25rem;
-    --td-h-field-md: -0.25rem;        /* → 2.25rem */
-    --td-h-field-lg: -0.25rem;
-    --td-px-field-md: -0.25rem;
-    --td-px-input-md: -0.25rem;
     --td-text-field-xs: -0.0625rem;
     --td-text-field-sm: -0.0625rem;
     --td-text-field-md: -0.0625rem;   /* → 0.8125rem (13px) */
@@ -604,17 +711,6 @@
     --td-radius-selector: -0.75rem;   /* → 0.25rem */
     --td-leading-body: -0.1;          /* → 1.5 */
     --td-fwh: -100;                   /* → 500 */
-    --td-space-4xl: -1rem;        /* → 4rem */
-    --td-space-lg: -0.25rem;     /* → 1.25rem (review: tech slightly tighter than default; xl → tighter, xs → toward default) */
-    --td-space-sm: -0.25rem;     /* → 0.5rem */
-    --td-space-md: -0.125rem;       /* → 0.875rem */
-    --td-space-xs: -0.0625rem;    /* → 0.4375rem */
-    --td-h-field-xs: -0.25rem;
-    --td-h-field-sm: -0.25rem;
-    --td-h-field-md: -0.25rem;        /* → 2.25rem */
-    --td-h-field-lg: -0.25rem;
-    --td-px-field-md: -0.25rem;
-    --td-px-input-md: -0.25rem;
     --td-text-field-xs: -0.0625rem;
     --td-text-field-sm: -0.0625rem;
     --td-text-field-md: -0.0625rem;   /* → 0.8125rem (13px) */
@@ -635,11 +731,11 @@
     --td-radius-selector: -1rem;      /* → 0 */
     --td-border: 1.5px;               /* → 2.5px */
     --td-fwh: 100;                    /* → 700 (identity) */
-    --td-space-4xl: -1rem;        /* → 4rem */
-    --td-space-2xl: -1rem;  /* → 2rem */
+    /* chunky controls on a tight page: one step denser, but the controls stay at 40px / 48px */
+    --td-h-field-xs: 0.125rem;
     --td-h-field-sm: 0.125rem;
-    --td-h-field-md: 0.125rem;
-    --td-h-field-lg: 0.125rem;
+    --td-h-field-md: 0.25rem;
+    --td-h-field-lg: 0.25rem;
     /* hard-offset, dist 4px, FULL --tune-k → xs/md/xl = 1.8/4/7.6px ≈ 2/4/8 */
     --shadow-box: var(--ovr-shadow-box,
         calc(4px * var(--tune-k)) calc(4px * var(--tune-k)) 0 var(--shadow-ink));
@@ -656,8 +752,6 @@
     --td-tracking-heading: 0.01em;    /* → 0 */
     --td-leading-body: 0.1;           /* → 1.7 */
     --td-type-scale-ratio: 0.05;      /* → 1.25 */
-    --td-space-4xl: 1rem;         /* → 6rem */
-    --td-space-lg: 0.5rem;       /* → 2rem */
     --td-sh1-y: 1px;                  /* hairline */
     --td-sh1-blur: 2px;
     --td-font-heading: "Playfair Display", "BIZ UDPMincho", ui-serif, Georgia, serif;
@@ -672,8 +766,6 @@
     --td-tracking-heading: -0.005em;
     --td-leading-body: 0.05;          /* → 1.65 */
     --td-fwh: -300;                   /* → 300 */
-    --td-space-4xl: 1rem;         /* → 6rem */
-    --td-space-lg: 0.5rem;       /* → 2rem */
     /* soft shadow, blur driven by damped --shadow-k. */
     --shadow-box: var(--ovr-shadow-box,
         0 calc(2px * var(--shadow-k)) calc(10px * var(--shadow-k)) rgb(0 0 0 / 0.04));
@@ -693,9 +785,6 @@
     --td-radius-field: 0.5rem;        /* → 14px */
     --td-tracking-heading: 0.005em;
     --td-leading-body: 0.05;          /* → 1.65 */
-    --td-space-4xl: 1rem;         /* → 6rem */
-    --td-space-lg: 0.5rem;       /* → 2rem */
-    --td-px-input-md: 0rem;              /* roomy already via base */
     /* layered soft-blur, both layers driven by damped --shadow-k. */
     --shadow-box: var(--ovr-shadow-box,
         0 calc(8px * var(--shadow-k)) calc(24px * var(--shadow-k)) rgb(0 0 0 / 0.10),
@@ -713,9 +802,6 @@
     --td-tracking-heading: 0.005em;
     --td-leading-body: 0.1;           /* → 1.7 */
     --td-fwh: 100;                    /* → 700 */
-    --td-space-4xl: 1rem;         /* → 6rem */
-    --td-space-lg: 0.5rem;       /* → 2rem */
-    --td-px-input-md: 0rem;              /* roomy already via base */
     /* far blur + near contact + inner top highlight, blur driven by damped --shadow-k. */
     --shadow-box: var(--ovr-shadow-box,
         0 calc(10px * var(--shadow-k)) calc(30px * var(--shadow-k)) rgb(0 0 0 / 0.10),
@@ -746,7 +832,6 @@
     --td-tracking-heading: 0.01em;    /* → 0 */
     --td-leading-body: 0.4;           /* → 2.0 */
     --td-fwh: -200;                   /* → 400 */
-    --td-space-4xl: -1rem;        /* → 4rem */
     --td-h-field-xs: 0.25rem;
     --td-h-field-sm: 0.25rem;
     --td-h-field-md: 0.25rem;
@@ -810,15 +895,6 @@
     --td-fwh: -400;                   /* → 200 — the CJK heading face is hairline; Doto is lifted to 600 below */
     --td-type-scale-ratio: 0.05;      /* → 1.25 — larger display tiers keep the dots legible */
     --td-leading-body: 0.05;          /* → 1.65 */
-    --td-space-4xl: 1rem;             /* → 6rem */
-    --td-space-2xl: 1rem;             /* → 4rem */
-    --td-space-lg: 0.5rem;            /* → 2rem */
-    --td-h-field-md: 0.125rem;        /* → 2.625rem (42px) phone-first touch height */
-    --td-h-field-lg: 0.125rem;
-    --td-px-field-md: 0.25rem;        /* → 1.25rem — a pill needs side room */
-    --td-px-field-lg: 0.25rem;
-    --td-px-input-md: 0.25rem;        /* → 1rem */
-    --td-px-input-lg: 0.25rem;
     /* flat: no --td-sh* deltas (base is flat). */
     --td-font-heading: "Doto", "IBM Plex Sans JP", ui-sans-serif, system-ui, sans-serif;
     --td-font-body: "Inter", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
@@ -927,8 +1003,12 @@
 [data-tune-radius="lg"]     { --ovr-radius-box: 1rem; --ovr-radius-field: 0.5rem; --ovr-radius-textarea: 0.5rem; }
 [data-tune-radius="pill"]   { --ovr-radius-box: 1.5rem; --ovr-radius-field: 999px; --ovr-radius-selector: 999px; --ovr-radius-textarea: 1.5rem; }
 
-[data-tune-density="compact"] { --ovr-space-4xl: 3.5rem; --ovr-space-lg: 1rem; --ovr-space-sm: 0.5rem; }
-[data-tune-density="airy"]    { --ovr-space-4xl: 7rem; --ovr-space-lg: 2.25rem; --ovr-space-sm: 1rem; }
+/* density: the step itself, so controls, rows and sections move together. Works on any element. */
+[data-tune-density="compact"] { --ovr-density: -2; }
+[data-tune-density="snug"]    { --ovr-density: -1; }
+[data-tune-density="normal"]  { --ovr-density:  0; }
+[data-tune-density="relaxed"] { --ovr-density:  1; }
+[data-tune-density="airy"]    { --ovr-density:  2; }
 
 /* --- draft: rough/hand-drawn ink ---
    Displace the edges of bordered surfaces so every line looks hand-drafted
@@ -1136,7 +1216,7 @@
 
 @utility tune-alert-md {
     min-height: var(--h-field-md);
-    padding: var(--px-field-md);
+    padding: var(--rhythm-md) var(--px-field-md);
     font-size: var(--text-field-md);
 }
 
@@ -1148,7 +1228,7 @@
 
 @utility tune-accordion-body {
     padding-inline: var(--px-field-md);
-    padding-block: var(--spacing-sm);
+    padding-block: var(--rhythm-sm);
     font-size: var(--text-field-md);
 }
 
@@ -1165,7 +1245,7 @@
 }
 
 @utility tune-card-pad {
-    padding: var(--px-field-lg);
+    padding: var(--rhythm-lg) var(--px-field-lg);
 }
 
 @utility tune-modal-body {
@@ -1176,12 +1256,38 @@
     font-size: var(--text-field-lg);
 }
 
-/* --- Spacing utilities ---
-   Gone as of the v0.5 t-shirt rename: the spacing-namespace utilities
-   (p-md / px-sm / gap-lg / mt-2xl / space-y-xl / …) are now auto-generated by
-   Tailwind from the @theme --spacing-<size> keys at the top of this file.
-   Legacy tier utilities (gap-element, space-section, p-compact, …) were
-   removed — migration map in SEMVER.md. */
+/* --- Spacing utilities, by axis ---
+   Tailwind generates p-md / px-sm / gap-lg / space-y-xl … from the --spacing-<size>
+   keys, one value for both axes. The blocks below send the vertical half to
+   --rhythm-<size>. Authors keep writing the same classes.
+
+   Mechanics (the same as the ink utilities in pinion-ui.css): Tailwind emits its
+   own rule and then this one, and for the same class the later one wins. That
+   needs a FUNCTIONAL utility with as many declarations as Tailwind's.
+   `--value(--rhythm-*)` keeps numeric steps (`py-4`) and arbitrary values out.
+   Verified against tailwindcss 4.3. */
+@utility p-* { padding: --value(--rhythm-*) --value(--spacing-*); }
+@utility py-* { padding-block: --value(--rhythm-*); }
+@utility pt-* { padding-top: --value(--rhythm-*); }
+@utility pb-* { padding-bottom: --value(--rhythm-*); }
+@utility m-* { margin: --value(--rhythm-*) --value(--spacing-*); }
+@utility my-* { margin-block: --value(--rhythm-*); }
+@utility mt-* { margin-top: --value(--rhythm-*); }
+@utility mb-* { margin-bottom: --value(--rhythm-*); }
+@utility -m-* { margin: calc(--value(--rhythm-*) * -1) calc(--value(--spacing-*) * -1); }
+@utility -my-* { margin-block: calc(--value(--rhythm-*) * -1); }
+@utility -mt-* { margin-top: calc(--value(--rhythm-*) * -1); }
+@utility -mb-* { margin-bottom: calc(--value(--rhythm-*) * -1); }
+@utility gap-* { gap: --value(--rhythm-*) --value(--spacing-*); }
+@utility gap-y-* { row-gap: --value(--rhythm-*); }
+@utility space-y-* {
+    :where(& > :not(:last-child)) {
+        --tw-sort: row-gap;
+        --tw-space-y-reverse: 0;
+        margin-block-start: calc(--value(--rhythm-*) * var(--tw-space-y-reverse));
+        margin-block-end: calc(--value(--rhythm-*) * calc(1 - var(--tw-space-y-reverse)));
+    }
+}
 
 /* --- Font Utility Classes --- */
 

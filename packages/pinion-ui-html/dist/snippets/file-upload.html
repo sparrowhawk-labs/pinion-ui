@@ -49,7 +49,7 @@
   </div>
   <ul class="mt-2 flex flex-col gap-1.5 empty:hidden" x-show="items.length &gt; 0" x-cloak>
     <template x-for="(item, index) in items" :key="index">
-      <li class="flex flex-col gap-1.5 px-3 py-2 rounded-[var(--radius-field)] tune-border border-base-300 bg-base-100 text-base-content text-[length:var(--text-field-sm)]">
+      <li class="flex flex-col gap-1.5 px-3 py-xs rounded-[var(--radius-field)] tune-border border-base-300 bg-base-100 text-base-content text-[length:var(--text-field-sm)]">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <template x-if="item.thumb">

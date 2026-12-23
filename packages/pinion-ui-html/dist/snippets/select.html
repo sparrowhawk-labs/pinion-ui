@@ -1,5 +1,5 @@
 <div data-pinion class="w-full">
-  <div class="flex items-baseline justify-between mb-1.5">
+  <div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]">
     <label for="plan" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"> Plan </label>
   </div>
   <div class="relative w-full" x-data="{
@@ -78,7 +78,7 @@
     </button>
     <ul x-show="open" x-cloak x-transition.opacity.duration.100ms="" class="absolute z-40 mt-1 w-full max-h-72 overflow-auto bg-base-100 tune-border border-base-300 rounded-[var(--radius-field)] shadow-[var(--shadow-box)] p-1" role="listbox" :aria-multiselectable="multi">
       <template x-for="opt in options" :key="opt.value">
-        <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-[var(--radius-field)] cursor-pointer text-base-content hover:bg-base-200 transition-colors text-[length:var(--text-field-md)]" :class="(isSelected(opt.value) ? 'bg-base-200 font-medium ' : '') + (opt.disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '')" role="option" :aria-selected="isSelected(opt.value)" @click="toggle(opt.value, opt.disabled)">
+        <li class="flex items-center justify-between gap-2 px-3 py-xs rounded-[var(--radius-field)] cursor-pointer text-base-content hover:bg-base-200 transition-colors text-[length:var(--text-field-md)]" :class="(isSelected(opt.value) ? 'bg-base-200 font-medium ' : '') + (opt.disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '')" role="option" :aria-selected="isSelected(opt.value)" @click="toggle(opt.value, opt.disabled)">
           <span x-text="opt.label"></span>
           <svg x-show="isSelected(opt.value)" class="shrink-0 size-4 text-base-content" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>

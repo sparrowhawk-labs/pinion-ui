@@ -130,6 +130,11 @@ for (const u of ['space-x-xs', 'space-x-2xs']) {
 for (const u of ['space-y-2xs', 'space-y-md', 'space-y-sm', 'space-y-lg']) {
   probe({ id: u, className: u, capOn: 'firstChild', capture: ['margin-bottom'] });
 }
+/* One class per axis: the axis gate in selfcheck.mjs reads these. */
+for (const s of ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '4xl']) {
+  probe({ id: `px-${s}`, className: `px-${s}`, capture: PAD_INLINE });
+  if (s !== '4xl') probe({ id: `py-${s}`, className: `py-${s}`, capture: PAD_BLOCK });
+}
 probe({ id: 'mt-md', className: 'mt-md', capture: ['margin-top'] });
 probe({ id: 'mb-md', className: 'mb-md', capture: ['margin-bottom'] });
 probe({ id: 'mt-lg', className: 'mt-lg', capture: ['margin-top'] });

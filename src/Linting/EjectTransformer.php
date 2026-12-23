@@ -13,7 +13,8 @@ namespace SparrowhawkLabs\PinionUi\Linting;
  * tune.css's base+delta×strength cascade in PHP, which would drift).
  *
  * What gets ejected:
- *   - t-shirt spacing (p-md, gap-lg, -mt-xs, …)  -> numeric spacing classes
+ *   - t-shirt spacing (p-md, gap-lg, -mt-xs, …)  -> numeric spacing classes, one per
+ *     axis where the tune sets them apart (p-lg -> py-3 px-6)
  *   - single-token tune utilities (radius-box, tune-border, h-field-md,
  *     px-field-*, px-input-*, py-input-*, text-field-*) -> Tailwind equivalents
  *   - compound tune utilities (tune-btn-md, tune-input-lg, tune-card-pad, …)
@@ -91,12 +92,12 @@ final class EjectTransformer
         'tune-tab-sm' => [['h', 'h-field-sm'], ['px', 'px-field-sm'], ['text', 'text-field-sm']],
         'tune-tab-md' => [['h', 'h-field-md'], ['px', 'px-field-md'], ['text', 'text-field-md']],
         'tune-tab-lg' => [['h', 'h-field-lg'], ['px', 'px-field-lg'], ['text', 'text-field-lg']],
-        'tune-alert-md' => [['min-h', 'h-field-md'], ['p', 'px-field-md'], ['text', 'text-field-md']],
+        'tune-alert-md' => [['min-h', 'h-field-md'], ['py', 'rhythm-md'], ['px', 'px-field-md'], ['text', 'text-field-md']],
         'tune-accordion-header' => [['min-h', 'h-field-md'], ['px', 'px-field-md'], ['text', 'text-field-md']],
-        'tune-accordion-body' => [['px', 'px-field-md'], ['py', 'spacing-sm'], ['text', 'text-field-md']],
+        'tune-accordion-body' => [['px', 'px-field-md'], ['py', 'rhythm-sm'], ['text', 'text-field-md']],
         'tune-dropdown-trigger' => [['h', 'h-field-md'], ['px', 'px-field-md'], ['text', 'text-field-md']],
         'tune-menu-item' => [['min-h', 'h-field-sm'], ['px', 'px-field-md'], ['text', 'text-field-md']],
-        'tune-card-pad' => [['p', 'px-field-lg']],
+        'tune-card-pad' => [['py', 'rhythm-lg'], ['px', 'px-field-lg']],
         'tune-modal-body' => [['text', 'text-field-md']],
         'tune-modal-title' => [['text', 'text-field-lg']],
     ];
@@ -256,7 +257,7 @@ final class EjectTransformer
             if (str_starts_with($base, $prefix . '-')) {
                 $suffix = substr($base, strlen($prefix) + 1);
                 if (in_array($suffix, self::TSHIRT, true)) {
-                    return ['to' => $wrap($prefix . '-' . $this->quarter((float) $this->tokens["spacing-{$suffix}"]))];
+                    return ['to' => implode(' ', array_map($wrap, $this->spacing($prefix, $suffix)))];
                 }
                 break; // spacing prefix with non-t-shirt suffix: already vanilla
             }
@@ -295,6 +296,25 @@ final class EjectTransformer
         }
 
         return null;
+    }
+
+    /**
+     * A tune moves vertical spacing (`rhythm-*`) and leaves horizontal spacing (`spacing-*`) alone,
+     * so a two-axis class splits when the two differ: `p-lg` -> `py-3 px-6`.
+     *
+     * @return string[]
+     */
+    private function spacing(string $prefix, string $size): array
+    {
+        $x = $this->quarter((float) $this->tokens["spacing-{$size}"]);
+        $y = $this->quarter((float) ($this->tokens["rhythm-{$size}"] ?? $this->tokens["spacing-{$size}"]));
+
+        return match ($prefix) {
+            'p', 'm' => $x === $y ? ["{$prefix}-{$x}"] : ["{$prefix}y-{$y}", "{$prefix}x-{$x}"],
+            'gap' => $x === $y ? ["gap-{$x}"] : ["gap-y-{$y}", "gap-x-{$x}"],
+            'py', 'pt', 'pb', 'my', 'mt', 'mb', 'gap-y', 'space-y' => ["{$prefix}-{$y}"],
+            default => ["{$prefix}-{$x}"],
+        };
     }
 
     /** Emit the Tailwind class for one [kind, token] pair. */

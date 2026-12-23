@@ -16,7 +16,7 @@ class PaginationComposer
         $window = self::windowPages($current, $last, $onEachSide);
 
         return [
-            'wrapper'      => 'flex flex-col sm:flex-row items-center justify-between gap-4 py-4 w-full',
+            'wrapper'      => 'flex flex-col sm:flex-row items-center justify-between gap-4 py-md w-full',
             'wrapperSimple'=> 'inline-flex flex-col items-center gap-3',
             'nav'          => 'flex shadow-[var(--shadow-box)]',
             'itemBase'     => self::itemBase($size),
