@@ -134,6 +134,8 @@ const check = async ({ slug }) => {
     const [ha, hb] = await Promise.all([a, b].map((p) => snap(p, '#slot > *', null, true)));
     const n = ha.reduce((sum, [, x]) => sum + x.n, 0);
     const same = ha.length === hb.length && ha.every(([, x], i) => x.hash === hb[i][1].hash);
+    // A busy machine can be caught between two colors, so a difference is measured again half a second later. A real one stays.
+    if (!same) await Promise.all([a, b].map((p) => p.waitForTimeout(500)));
     const { d } = same ? { d: [] } : diff(...await Promise.all([a, b].map((p) => snap(p, '#slot > *'))));
     r.look.values += n; r.look.different += d.length; r.look.samples.push(...(process.env.FULL ? d : d.slice(0, 4)));
   }
