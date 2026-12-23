@@ -7,6 +7,20 @@ export const SITE = 'https://pinion-ui.dev/html/';
 export const HEAD = `<link rel="stylesheet" href="${CDN}/pinion.css">
 <script defer src="${CDN}/pinion.js"></script>`;
 
+/** Colors a component can take. Any of these words in a snippet can be replaced by another one. */
+export const COLORS = ['primary', 'secondary', 'accent', 'neutral', 'info', 'success', 'warning', 'error'];
+
+/** Shown in the gallery, on pinion-ui.dev and in the README. */
+export const BRAND = `:root {
+  --color-primary: #7a4b1e;
+  --color-primary-content: #ffffff;
+  --pn-solid-primary: var(--color-primary);
+  --pn-solid-primary-content: var(--color-primary-content);
+  --pn-ink: var(--color-primary);
+  --pn-solid-ink: var(--color-primary);
+}
+`;
+
 /** A complete file: save it as index.html, open it, and `component` works. */
 export const wholePage = (component) => `<!doctype html>
 <html lang="en" data-theme="pinion" data-tune="default">

@@ -1,6 +1,6 @@
 // dist/index.html — the page a developer opens first. Its own chrome is plain hand-written CSS
 // (g-*), on purpose: it is itself a non-Laravel, non-Tailwind page with components pasted in.
-import { HEAD, SITE, wholePage } from './release.mjs';
+import { BRAND, HEAD, SITE, wholePage } from './release.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const LOOKS = [
@@ -8,11 +8,12 @@ const LOOKS = [
   ['Brutal', 'pop', 'brutal'], ['Soft', 'macaron', 'plush'], ['Terminal', 'monokai-dark', 'tech'],
 ];
 
-const card = ({ slug, note }, html, needsJs) => `
+const GUIDE = 'https://github.com/sparrowhawk-labs/pinion-ui/blob/main/packages/pinion-ui-html/README.md';
+const card = ({ slug, note, guide }, html, needsJs) => `
 <article class="g-card" id="${slug}">
   <header><h3>${slug}</h3>${needsJs ? '<span class="g-tag">uses pinion.js</span>' : ''}<span class="g-actions">${slug === 'look-head' ? '' : `<button type="button" class="g-copy g-quiet" data-copy="${slug}" data-page aria-label="Copy ${slug} as a whole page">Whole page</button>`}<button type="button" class="g-copy" data-copy="${slug}" aria-label="Copy ${slug} HTML">Copy HTML</button></span></header>
   ${slug === 'look-head' ? '<p class="g-note">Goes in &lt;head&gt;. Remembers the visitor’s theme between visits.</p>' : `<div class="g-stage">${html}</div>`}
-  ${note ? `<p class="g-note">${esc(note)}</p>` : ''}
+  ${note ? `<p class="g-note">${esc(note)}${guide ? ` <a href="${GUIDE}#${guide[1]}">${guide[0]}</a>` : ''}</p>` : ''}
   <details><summary>Show HTML</summary><pre data-src="${slug}">${esc(html)}</pre></details>
 </article>`;
 
@@ -49,7 +50,8 @@ export function gallery(components, snippets) {
   .g-bar nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-left: auto; font-size: 14px; }
   .g-bar nav a { color: inherit; }
   @media (max-width: 600px) { .g-bar { position: static; } }
-  .g-look { display: flex; flex-wrap: wrap; gap: 6px; }
+  .g-look { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+  #g-attrs { flex-basis: 100%; margin: 2px 0 0; font-size: 13px; }
   .g-look button, .g-copy { font: 600 13px/1 system-ui, sans-serif; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--color-base-300); background: var(--color-base-100); color: inherit; cursor: pointer; }
   .g-look button[aria-pressed=true] { background: var(--color-base-content); color: var(--color-base-100); }
   .g-wrap h2 { font-size: 22px; margin: 44px 0 14px; scroll-margin-top: 70px; }
@@ -80,14 +82,16 @@ export function gallery(components, snippets) {
   <h1>Copy a component. Paste it into any page.</h1>
   <p class="g-lead">${components.length} components as plain HTML. No framework, no build step, no npm. Free, MIT.</p>
   <ul class="g-steps">
-    <li><b>New page</b><p>Copy a page with working tabs, paste it into an empty file named <code>index.html</code>, and open that file.</p><p><button type="button" class="g-copy" data-copy="tabs" data-page>Copy a starter page</button></p><p>For another component, press <strong>Whole page</strong> on it below.</p></li>
+    <li><b>New page</b><p>Copy a page with a message and a button, paste it into an empty file named <code>index.html</code>, and open that file.</p><p><button type="button" class="g-copy" data-copy="starter" data-page>Copy a starter page</button></p><p>For another component, press <strong>Whole page</strong> on it below.</p></li>
     <li><b>Page you already have</b><p>Add these two lines to your <code>&lt;head&gt;</code>. Then press <strong>Copy HTML</strong> on any component and paste it into your <code>&lt;body&gt;</code>.</p><pre data-src="head">${esc(HEAD)}</pre><p class="g-row"><button type="button" class="g-copy" data-copy="head">Copy two lines</button></p></li>
-    <li><b>Change the whole look (optional)</b><p>Two attributes restyle every component. Press the buttons below to see it.</p><pre id="g-attrs">&lt;html&gt;</pre></li>
+    <li><b>Your color</b><p>Add this to your CSS and change the first two values: the color, and the text on top of it.</p><pre data-src="brand">${esc(BRAND.trimEnd())}</pre><p class="g-row"><button type="button" class="g-copy" data-copy="brand">Copy CSS</button></p><p class="g-row">Only one component? Replace its color word in the HTML: <code>success</code> → <code>primary</code>.</p></li>
   </ul>
+  <pre data-src="starter" hidden>${esc(starterBody(snippets))}</pre>
   <pre data-src="page" hidden>${esc(wholePage('%COMPONENT%'))}</pre>
   <div class="g-bar">
-    <div class="g-look" role="group" aria-label="Look">${LOOKS.map(([n, th, tu], i) => `<button type="button" data-theme-to="${th}" data-tune-to="${tu}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>
+    <div class="g-look" role="group" aria-label="Look"><span>Change the whole look:</span>${LOOKS.map(([n, th, tu], i) => `<button type="button" data-theme-to="${th}" data-tune-to="${tu}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>
     <nav>${groups.map((g) => `<a href="#g-${anchor(g)}">${g.replace('&', '&amp;')}</a>`).join('')}</nav>
+    <p id="g-attrs" hidden>Put this on your page: <code></code> It also sets the page’s background, text color and font.</p>
   </div>
   ${groups.map((g) => `<h2 id="g-${anchor(g)}">${g.replace('&', '&amp;')}</h2><div class="g-grid">${components.filter((c) => c.group === g).map((c) => card(c, snippets[c.slug], needsJs(c.slug))).join('')}</div>`).join('\n')}
 </div>
@@ -111,7 +115,9 @@ export function gallery(components, snippets) {
       const { themeTo, tuneTo } = look.dataset, root = document.documentElement;
       if (themeTo) { root.dataset.theme = themeTo; root.dataset.tune = tuneTo; } else { delete root.dataset.theme; delete root.dataset.tune; }
       document.querySelectorAll('[data-theme-to]').forEach((b) => b.setAttribute('aria-pressed', b === look));
-      document.getElementById('g-attrs').textContent = themeTo ? '<html data-theme="' + themeTo + '" data-tune="' + tuneTo + '">' : '<html>';
+      const attrs = document.getElementById('g-attrs');
+      attrs.hidden = !themeTo;
+      attrs.querySelector('code').textContent = '<html data-theme="' + themeTo + '" data-tune="' + tuneTo + '">';
     }
   });
 </script>
@@ -120,4 +126,5 @@ export function gallery(components, snippets) {
 `;
 }
 
-export const starter = (snippets) => wholePage(snippets.tabs);
+const starterBody = (snippets) => `${snippets.alert}\n<br>\n\n${snippets.button}`;
+export const starter = (snippets) => wholePage(starterBody(snippets));

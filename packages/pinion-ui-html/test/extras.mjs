@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as playwright from 'playwright';
-import { CDN, version, wholePage } from '../build/release.mjs';
+import { colorable, coloredClasses, recolor } from '../build/colors.mjs';
+import { components } from '../build/components.mjs';
+import { BRAND, CDN, COLORS, version, wholePage } from '../build/release.mjs';
 
 const dist = join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), 'dist');
 const snippet = (slug) => readFileSync(join(dist, 'snippets', `${slug}.html`), 'utf8');
@@ -21,6 +23,8 @@ const engine = process.env.BROWSER ?? 'chromium'; // chromium | webkit (Safari) 
 const browser = await playwright[engine].launch();
 // The shipped files name the CDN. Before a release that address does not exist yet, so it is answered from dist/.
 // CDN=live leaves the network alone: run it after the tag is pushed.
+const readme = readFileSync(join(dist, '../README.md'), 'utf8');
+const yes = (p) => p.locator('[data-pinion]:has(#confirm_title) button', { hasText: 'Delete' }).last();
 const page = async (path, options) => { const ctx = await browser.newContext(options); const p = await ctx.newPage();
   if (process.env.CDN !== 'live') await p.route(`${CDN}/**`, (r) => { const f = new URL(r.request().url()).pathname.split('/dist/')[1]; return r.fulfill({ contentType: TYPES[extname(f)], body: readFileSync(join(dist, f)) }); });
   p.missing = []; p.on('response', (r) => r.status() >= 400 && p.missing.push(r.url())); await p.goto(base + path); await p.waitForTimeout(200); return p; };
@@ -28,8 +32,8 @@ const page = async (path, options) => { const ctx = await browser.newContext(opt
 const tests = {
   'modal opens from host code and reports the answer': async () => {
     body['/modal'] = snippet('modal'); const p = await page('/modal');
-    await p.evaluate(() => { window.addEventListener('confirmed', () => { window.answer = 'yes'; }); window.dispatchEvent(new CustomEvent('open-modal-confirm')); });
-    await p.getByRole('button', { name: 'Delete project' }).click(); await p.waitForTimeout(400);
+    await p.evaluate(() => { window.addEventListener('confirm-yes', () => { window.answer = 'yes'; }); window.dispatchEvent(new CustomEvent('open-modal-confirm')); });
+    await yes(p).click(); await p.waitForTimeout(400);
     return (await p.evaluate(() => window.answer)) === 'yes' && !(await p.getByText('This cannot be undone.').isVisible());
   },
   'toast fires from host code': async () => {
@@ -52,20 +56,42 @@ const tests = {
     await p.goto(`${base}/noscript`); const hidden = !(await p.getByText('Within two business days.').isVisible()); await p.waitForTimeout(3400);
     return hidden && (await p.getByText('Within two business days.').boundingBox()).height > 10 && p.getByText('Yes, within 30 days.').isVisible();
   },
-  'README: one modal for a table, with the name in the title': async () => {
-    const code = readFileSync(join(dist, '../README.md'), 'utf8').match(/```html\n(<button onclick[\s\S]*?)```/)[1]; const [button, script] = [code.slice(0, code.indexOf('<script>')), code.slice(code.indexOf('<script>'))];
-    body['/table'] = `<table><tr id="w"><td>${button}</td></tr></table>${script}${snippet('modal')}`; const p = await page('/table');
-    await p.locator('#w button').click(); await p.waitForTimeout(400); const named = await p.getByText('Delete Website?').isVisible();
-    await p.getByRole('button', { name: 'Delete project' }).click(); await p.waitForTimeout(300);
-    return named && (await p.locator('#w').count()) === 0;
+  'README: delete a table row, step by step': async () => {
+    const code = readme.match(/```html\n( *<table>[\s\S]*?)```/)[1];
+    const modal = snippet('modal').replace(/ {2}<div @click="open = true"[\s\S]*?\n {2}<\/div>\n/, '');
+    body['/table'] = `${code}${modal}`; const p = await page('/table');
+    await p.getByRole('row', { name: 'Blog' }).getByRole('button').click(); await p.waitForTimeout(400); const named = await p.getByText('Delete Blog?').isVisible();
+    await yes(p).click(); await p.waitForTimeout(400);
+    return named && !modal.includes('@click="open = true"') && (await p.locator('tr').allInnerTexts()).join().includes('Website') && !(await p.locator('table').innerText()).includes('Blog');
+  },
+  'README: a second modal under another name': async () => {
+    body['/two'] = snippet('modal') + snippet('modal').replaceAll('confirm', 'logout'); const p = await page('/two');
+    await p.evaluate(() => { window.got = []; for (const n of ['confirm-yes', 'logout-yes']) window.addEventListener(n, () => window.got.push(n)); window.dispatchEvent(new CustomEvent('open-modal-logout')); });
+    await p.waitForTimeout(400); const only = !(await p.locator('#confirm_title').isVisible()) && await p.locator('#logout_title').isVisible();
+    await p.locator('[data-pinion]:has(> div #logout_title) button', { hasText: 'Delete' }).last().click(); await p.waitForTimeout(300);
+    return only && (await p.evaluate(() => window.got.join())) === 'logout-yes';
   },
   'headings use the page font until a tune is set': async () => {
     body['/font'] = `<style>body{font-family:Georgia}</style>${snippet('card')}`; const p = await page('/font'); const font = () => p.locator('h3').evaluate((e) => getComputedStyle(e).fontFamily);
     const before = await font(); await p.evaluate(() => { document.documentElement.dataset.tune = 'editorial'; });
     return before === 'Georgia' && (await font()) !== 'Georgia';
   },
+  'every color word can be replaced by another': async () => {
+    const p = await page('/pinion.css'); await p.goto(`${base}/index.html`);
+    const slugs = colorable(Object.fromEntries(components.map((c) => [c.slug, snippet(c.slug)])));
+    const names = [...new Set(slugs.flatMap(([, html]) => coloredClasses(html).filter((c) => !/^(success|info|warning|error)/.test(c)).flatMap((c) => COLORS.map((w) => recolor(c, w)))))];
+    const missing = await p.evaluate(async (list) => { const css = await (await fetch('pinion.css')).text(); const plain = css.replace(/\\/g, ''); return list.filter((c) => !plain.includes(`.${c}`)); }, names);
+    if (missing.length) console.log('   no rule for', missing.slice(0, 12).join('  '));
+    return names.length > 100 && !missing.length;
+  },
+  'README: alert in the brand color, button in red': async () => {
+    body['/recolor'] = `<style>${BRAND}</style>${snippet('alert').replaceAll('success', 'primary')}${snippet('button').replaceAll('primary', 'error')}`; const p = await page('/recolor');
+    const css = (l, k) => l.evaluate((e, key) => getComputedStyle(e)[key], k);
+    return (await css(p.getByRole('alert'), 'borderLeftColor')) === 'rgb(122, 75, 30)' && (await css(p.locator('button[data-pinion]'), 'backgroundColor')) === (await p.evaluate(() => { const d = document.body.appendChild(document.createElement('i')); d.style.color = 'var(--color-error)'; return getComputedStyle(d).color; }));
+  },
   'brand color override': async () => {
-    const css = readFileSync(join(dist, '../README.md'), 'utf8').match(/```css\n([\s\S]*?)```/)[1]; // the block readers copy
+    const css = readme.match(/```css\n([\s\S]*?)```/)[1]; // the block readers copy
+    if (css !== BRAND || css !== readFileSync(join(dist, 'brand.css'), 'utf8')) return false;
     body['/brand'] = `<style>${css}</style>${snippet('button')}`;
     body['/brand-whole'] = wholePage(snippet('button')).replace('</head>', `<style>${css}</style></head>`);
     const color = async (path) => (await page(path)).locator('button').evaluate((b) => getComputedStyle(b).backgroundColor);
@@ -85,15 +111,14 @@ const tests = {
     // Only Chromium lets a test read the clipboard back, so record what the page writes.
     await p.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { window.copied = t; } } }); });
     const copied = async (sel) => { await p.locator(sel).click(); return p.evaluate(() => window.copied); };
-    return (await copied('#tabs [data-copy]:not([data-page])')) === snippet('tabs') && (await copied('#tabs [data-page]')) === wholePage(snippet('tabs'))
+    return (await copied('#tabs [data-copy]:not([data-page])')) === snippet('tabs') && (await copied('#tabs [data-page]')) === wholePage(snippet('tabs')) && (await copied('[data-copy=starter]')) === readFileSync(join(dist, 'starter.html'), 'utf8') && (await copied('[data-copy=brand]')) === BRAND.trimEnd()
       && p.missing.length === 0 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   },
-  'starter page works': async () => { const p = await page('/starter.html'); await p.getByRole('tab', { name: 'Specs' }).click(); await p.waitForTimeout(300); return p.getByText('Specs panel.').isVisible(); },
   'README: the first page works as written, on the version in package.json': async () => {
-    const readme = readFileSync(join(dist, '../README.md'), 'utf8');
     const pages = readme + readFileSync(join(dist, '../../../README.md'), 'utf8');
     if ([...pages.matchAll(/@html-v([\d.]+)\//g)].some(([, v]) => v !== version)) return false;
-    body['/first'] = readme.match(/```html\n(<!doctype[\s\S]*?)```/)[1]; const p = await page('/first');
+    if (readme.match(/```html\n(<!doctype[\s\S]*?)```/)[1] !== readFileSync(join(dist, 'starter.html'), 'utf8')) return false;
+    const p = await page('/starter.html');
     await p.locator('[aria-label=Close]').click(); await p.waitForTimeout(400);
     const button = await p.locator('button[data-pinion]').evaluate((b) => getComputedStyle(b).backgroundColor);
     return button === 'rgb(9, 105, 218)' && !(await p.getByText('Your changes are live.').isVisible()) && p.missing.length === 0;

@@ -27,7 +27,8 @@
   .g-bar nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-left: auto; font-size: 14px; }
   .g-bar nav a { color: inherit; }
   @media (max-width: 600px) { .g-bar { position: static; } }
-  .g-look { display: flex; flex-wrap: wrap; gap: 6px; }
+  .g-look { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+  #g-attrs { flex-basis: 100%; margin: 2px 0 0; font-size: 13px; }
   .g-look button, .g-copy { font: 600 13px/1 system-ui, sans-serif; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--color-base-300); background: var(--color-base-100); color: inherit; cursor: pointer; }
   .g-look button[aria-pressed=true] { background: var(--color-base-content); color: var(--color-base-100); }
   .g-wrap h2 { font-size: 22px; margin: 44px 0 14px; scroll-margin-top: 70px; }
@@ -58,19 +59,50 @@
   <h1>Copy a component. Paste it into any page.</h1>
   <p class="g-lead">57 components as plain HTML. No framework, no build step, no npm. Free, MIT.</p>
   <ul class="g-steps">
-    <li><b>New page</b><p>Copy a page with working tabs, paste it into an empty file named <code>index.html</code>, and open that file.</p><p><button type="button" class="g-copy" data-copy="tabs" data-page>Copy a starter page</button></p><p>For another component, press <strong>Whole page</strong> on it below.</p></li>
-    <li><b>Page you already have</b><p>Add these two lines to your <code>&lt;head&gt;</code>. Then press <strong>Copy HTML</strong> on any component and paste it into your <code>&lt;body&gt;</code>.</p><pre data-src="head">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.css"&gt;
-&lt;script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.js"&gt;&lt;/script&gt;</pre><p class="g-row"><button type="button" class="g-copy" data-copy="head">Copy two lines</button></p></li>
-    <li><b>Change the whole look (optional)</b><p>Two attributes restyle every component. Press the buttons below to see it.</p><pre id="g-attrs">&lt;html&gt;</pre></li>
+    <li><b>New page</b><p>Copy a page with a message and a button, paste it into an empty file named <code>index.html</code>, and open that file.</p><p><button type="button" class="g-copy" data-copy="starter" data-page>Copy a starter page</button></p><p>For another component, press <strong>Whole page</strong> on it below.</p></li>
+    <li><b>Page you already have</b><p>Add these two lines to your <code>&lt;head&gt;</code>. Then press <strong>Copy HTML</strong> on any component and paste it into your <code>&lt;body&gt;</code>.</p><pre data-src="head">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.css"&gt;
+&lt;script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.js"&gt;&lt;/script&gt;</pre><p class="g-row"><button type="button" class="g-copy" data-copy="head">Copy two lines</button></p></li>
+    <li><b>Your color</b><p>Add this to your CSS and change the first two values: the color, and the text on top of it.</p><pre data-src="brand">:root {
+  --color-primary: #7a4b1e;
+  --color-primary-content: #ffffff;
+  --pn-solid-primary: var(--color-primary);
+  --pn-solid-primary-content: var(--color-primary-content);
+  --pn-ink: var(--color-primary);
+  --pn-solid-ink: var(--color-primary);
+}</pre><p class="g-row"><button type="button" class="g-copy" data-copy="brand">Copy CSS</button></p><p class="g-row">Only one component? Replace its color word in the HTML: <code>success</code> → <code>primary</code>.</p></li>
   </ul>
+  <pre data-src="starter" hidden>&lt;div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-[var(--px-field-md)] text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition=""&gt;
+  &lt;div class="shrink-0 mt-0.5 text-success"&gt;
+    &lt;svg class="w-[1.25em] h-[1.25em]" viewBox="0 0 24 24"&gt;
+      &lt;g fill="none" stroke="currentColor" stroke-width="1.5"&gt;
+        &lt;circle cx="12" cy="12" r="10"&gt;&lt;/circle&gt;
+        &lt;path stroke-linecap="round" stroke-linejoin="round" d="m8.5 12.5l2 2l5-5"&gt;&lt;/path&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class="flex-1"&gt;
+    &lt;p class="font-semibold "&gt;Saved&lt;/p&gt;
+    &lt;div class="mt-1 "&gt; Your changes are live. &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type="button" class="shrink-0 opacity-60 hover:opacity-100 transition-opacity cursor-pointer" @click="show = false" aria-label="Close"&gt;
+    &lt;svg class="w-[1em] h-[1em]" viewBox="0 0 24 24"&gt;
+      &lt;path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m18 6l-12 12M6 6l12 12"&gt;&lt;/path&gt;
+    &lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;br&gt;
+
+&lt;button data-pinion class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-solid-primary text-solid-primary-content border-transparent hover:bg-solid-primary/90 focus-visible:ring-primary cursor-pointer"&gt; Save changes &lt;/button&gt;
+</pre>
   <pre data-src="page" hidden>&lt;!doctype html&gt;
 &lt;html lang="en" data-theme="pinion" data-tune="default"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
   &lt;title&gt;My page&lt;/title&gt;
-  &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.css"&gt;
-  &lt;script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.js"&gt;&lt;/script&gt;
+  &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.css"&gt;
+  &lt;script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.js"&gt;&lt;/script&gt;
 &lt;/head&gt;
 &lt;body style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem"&gt;
 
@@ -80,8 +112,9 @@
 &lt;/html&gt;
 </pre>
   <div class="g-bar">
-    <div class="g-look" role="group" aria-label="Look"><button type="button" data-theme-to="" data-tune-to="" aria-pressed="true">Default</button><button type="button" data-theme-to="pinion-dark" data-tune-to="default" aria-pressed="false">Dark</button><button type="button" data-theme-to="atelier" data-tune-to="editorial" aria-pressed="false">Editorial</button><button type="button" data-theme-to="pop" data-tune-to="brutal" aria-pressed="false">Brutal</button><button type="button" data-theme-to="macaron" data-tune-to="plush" aria-pressed="false">Soft</button><button type="button" data-theme-to="monokai-dark" data-tune-to="tech" aria-pressed="false">Terminal</button></div>
+    <div class="g-look" role="group" aria-label="Look"><span>Change the whole look:</span><button type="button" data-theme-to="" data-tune-to="" aria-pressed="true">Default</button><button type="button" data-theme-to="pinion-dark" data-tune-to="default" aria-pressed="false">Dark</button><button type="button" data-theme-to="atelier" data-tune-to="editorial" aria-pressed="false">Editorial</button><button type="button" data-theme-to="pop" data-tune-to="brutal" aria-pressed="false">Brutal</button><button type="button" data-theme-to="macaron" data-tune-to="plush" aria-pressed="false">Soft</button><button type="button" data-theme-to="monokai-dark" data-tune-to="tech" aria-pressed="false">Terminal</button></div>
     <nav><a href="#g-form">Form</a><a href="#g-data-display">Data display</a><a href="#g-feedback">Feedback</a><a href="#g-navigation">Navigation</a><a href="#g-overlay">Overlay</a><a href="#g-look-page">Look &amp; page</a></nav>
+    <p id="g-attrs" hidden>Put this on your page: <code></code> It also sets the page’s background, text color and font.</p>
   </div>
   <h2 id="g-form">Form</h2><div class="g-grid">
 <article class="g-card" id="button">
@@ -1142,7 +1175,7 @@
   </div>
 </div>
 </div>
-  <p class="g-note">Add an item: copy one block that starts with x-data="{ item: … }" and give it a new item word. No JavaScript wanted? Use collapse.</p>
+  <p class="g-note">Add a question: copy one whole &lt;div x-data="{ item: 'ship' }"&gt; … &lt;/div&gt;, change the word ship to any new word, then change the question and the answer. One answer stays open at a time. No JavaScript wanted? Use collapse instead.</p>
   <details><summary>Show HTML</summary><pre data-src="accordion">&lt;div data-pinion x-data="{ open: null }" class="w-full divide-y divide-base-300 radius-box tune-border border-base-300 overflow-hidden"&gt;
   &lt;div x-data="{ item: 'ship' }"&gt;
     &lt;button type="button" class="w-full flex items-center justify-between min-h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] py-0 font-medium text-base-content hover:bg-base-200/50 transition-colors cursor-pointer" x-on:click="open = (open === item) ? null : item" x-bind:aria-expanded="open === item"&gt;
@@ -2395,14 +2428,14 @@
         </div>
         <div class="flex shrink-0 items-center justify-end gap-xs mt-lg">
           <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-transparent text-base-content border-base-content/10 hover:bg-base-content hover:text-base-100 hover:border-transparent focus-visible:ring-base-content cursor-pointer" x-on:click="open = false"> Cancel </button>
-          <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-error text-error-content border-transparent hover:bg-error/90 focus-visible:ring-error cursor-pointer" x-on:click="open = false; $dispatch('confirmed')"> Delete project </button>
+          <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-error text-error-content border-transparent hover:bg-error/90 focus-visible:ring-error cursor-pointer" x-on:click="open = false; $dispatch('confirm-yes')"> Delete </button>
         </div>
       </div>
     </div>
   </template>
 </div>
 </div>
-  <p class="g-note">Open it from your own code: window.dispatchEvent(new CustomEvent("open-modal-confirm")). The red button closes it and fires a “confirmed” event on window. See “Talk to your own code” in the README.</p>
+  <p class="g-note">Open it from your own code: window.dispatchEvent(new CustomEvent("open-modal-confirm")). The red button closes it and sends “confirm-yes” to window. <a href="https://github.com/sparrowhawk-labs/pinion-ui/blob/main/packages/pinion-ui-html/README.md#ask-before-deleting-a-table-row">Ask before deleting a table row</a></p>
   <details><summary>Show HTML</summary><pre data-src="modal">&lt;div data-pinion x-data="{ open: false }" x-on:open-modal-confirm.window="open = true" x-on:close-modal-confirm.window="open = false"&gt;
   &lt;div @click="open = true" class="cursor-pointer"&gt;
     &lt;button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-error text-error-content border-transparent hover:bg-error/90 focus-visible:ring-error cursor-pointer"&gt; Delete &lt;/button&gt;
@@ -2424,7 +2457,7 @@
         &lt;/div&gt;
         &lt;div class="flex shrink-0 items-center justify-end gap-xs mt-lg"&gt;
           &lt;button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-transparent text-base-content border-base-content/10 hover:bg-base-content hover:text-base-100 hover:border-transparent focus-visible:ring-base-content cursor-pointer" x-on:click="open = false"&gt; Cancel &lt;/button&gt;
-          &lt;button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-error text-error-content border-transparent hover:bg-error/90 focus-visible:ring-error cursor-pointer" x-on:click="open = false; $dispatch('confirmed')"&gt; Delete project &lt;/button&gt;
+          &lt;button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-error text-error-content border-transparent hover:bg-error/90 focus-visible:ring-error cursor-pointer" x-on:click="open = false; $dispatch('confirm-yes')"&gt; Delete &lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -3829,7 +3862,9 @@
       const { themeTo, tuneTo } = look.dataset, root = document.documentElement;
       if (themeTo) { root.dataset.theme = themeTo; root.dataset.tune = tuneTo; } else { delete root.dataset.theme; delete root.dataset.tune; }
       document.querySelectorAll('[data-theme-to]').forEach((b) => b.setAttribute('aria-pressed', b === look));
-      document.getElementById('g-attrs').textContent = themeTo ? '<html data-theme="' + themeTo + '" data-tune="' + tuneTo + '">' : '<html>';
+      const attrs = document.getElementById('g-attrs');
+      attrs.hidden = !themeTo;
+      attrs.querySelector('code').textContent = '<html data-theme="' + themeTo + '" data-tune="' + tuneTo + '">';
     }
   });
 </script>

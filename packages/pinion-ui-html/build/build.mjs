@@ -8,6 +8,8 @@ import { components } from './components.mjs';
 import { flattenLayers, scopedReset, scopeUtilities } from './css.mjs';
 import { gallery, starter } from './gallery.mjs';
 import { toSnippet } from './html.mjs';
+import { BRAND } from './release.mjs';
+import { recolored } from './colors.mjs';
 
 const pkg = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const at = (...p) => join(pkg, ...p);
@@ -27,6 +29,8 @@ const snippets = Object.fromEntries(components.map(({ slug }) => [slug, `${toSni
 for (const [slug, html] of Object.entries(snippets)) writeFileSync(at('dist/snippets', `${slug}.html`), html);
 writeFileSync(at('dist/index.html'), gallery(components, snippets));
 writeFileSync(at('dist/starter.html'), starter(snippets));
+writeFileSync(at('dist/brand.css'), BRAND);
+writeFileSync(at('.cache/colors.html'), recolored(snippets).join('\n')); // read by pinion.entry.css
 
 // 2. CSS: Tailwind → unlayered → scoped → reset in front → minified
 run('node_modules/.bin/tailwindcss', ['-i', 'build/pinion.entry.css', '-o', '.cache/raw.css']);

@@ -6,6 +6,17 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "../../../src/resources/css/pinion-ui.css";
 @source "../dist/snippets/*.html";
+/* The same classes in all eight colors (colors.mjs), and the solid fill for the seven the preset has no token for. */
+@source "../.cache/colors.html";
+@theme inline {
+  --color-solid-secondary: var(--color-secondary); --color-solid-secondary-content: var(--color-secondary-content);
+  --color-solid-accent: var(--color-accent);       --color-solid-accent-content: var(--color-accent-content);
+  --color-solid-neutral: var(--color-neutral);     --color-solid-neutral-content: var(--color-neutral-content);
+  --color-solid-info: var(--color-info);           --color-solid-info-content: var(--color-info-content);
+  --color-solid-success: var(--color-success);     --color-solid-success-content: var(--color-success-content);
+  --color-solid-warning: var(--color-warning);     --color-solid-warning-content: var(--color-warning-content);
+  --color-solid-error: var(--color-error);         --color-solid-error-content: var(--color-error-content);
+}
 [x-cloak] { display: none !important; }
 /* Accordion and tab content must not vanish when the script never arrives. Alpine removes x-cloak
    as soon as it starts, so anything still cloaked after 3s has no script coming. */

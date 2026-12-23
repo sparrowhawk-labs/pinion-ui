@@ -43,7 +43,7 @@ export const components = [
     <x-accordion-item name="ship" title="When will it ship?">Within two business days.</x-accordion-item>
     <x-accordion-item name="refund" title="Can I get a refund?">Yes, within 30 days.</x-accordion-item>
 </x-accordion>`,
-    note: 'Add an item: copy one block that starts with x-data="{ item: … }" and give it a new item word. No JavaScript wanted? Use collapse.' },
+    note: 'Add a question: copy one whole <div x-data="{ item: \'ship\' }"> … </div>, change the word ship to any new word, then change the question and the answer. One answer stays open at a time. No JavaScript wanted? Use collapse instead.' },
   { slug: 'collapse', group: 'Data display', blade: `<x-collapse title="Show details">These are the details.</x-collapse>` },
   { slug: 'divider', group: 'Data display', blade: `<x-divider>or</x-divider>` },
   { slug: 'kbd', group: 'Data display', blade: `<x-kbd>Esc</x-kbd>` },
@@ -90,8 +90,8 @@ export const components = [
   { slug: 'lang-switcher', group: 'Navigation', blade: `<div class="flex justify-end"><x-lang-switcher current="en" :locales="[['code'=>'en','label'=>'EN','href'=>'/en'],['code'=>'ja','label'=>'JA','href'=>'/ja']]" /></div>`,
     note: 'The highlighted language is computed on the server. Move the highlight by hand on each language’s page.' },
   // ── Overlay ────────────────────────────────────────────────────────────
-  { slug: 'modal', group: 'Overlay', blade: `<x-modal id="confirm" title="Delete project?"><x-slot:trigger><x-button color="error">Delete</x-button></x-slot:trigger><p class="text-sm">This cannot be undone.</p><x-slot:actions><x-button appearance="outline" color="neutral" x-on:click="open = false">Cancel</x-button><x-button color="error" x-on:click="open = false; $dispatch('confirmed')">Delete project</x-button></x-slot:actions></x-modal>`,
-    note: 'Open it from your own code: window.dispatchEvent(new CustomEvent("open-modal-confirm")). The red button closes it and fires a “confirmed” event on window. See “Talk to your own code” in the README.' },
+  { slug: 'modal', group: 'Overlay', blade: `<x-modal id="confirm" title="Delete project?"><x-slot:trigger><x-button color="error">Delete</x-button></x-slot:trigger><p class="text-sm">This cannot be undone.</p><x-slot:actions><x-button appearance="outline" color="neutral" x-on:click="open = false">Cancel</x-button><x-button color="error" x-on:click="open = false; $dispatch('confirm-yes')">Delete</x-button></x-slot:actions></x-modal>`,
+    note: 'Open it from your own code: window.dispatchEvent(new CustomEvent("open-modal-confirm")). The red button closes it and sends “confirm-yes” to window.', guide: ['Ask before deleting a table row', 'ask-before-deleting-a-table-row'] },
   { slug: 'tooltip', group: 'Overlay', blade: `<x-tooltip text="Copied to clipboard"><x-button appearance="outline" color="neutral">Hover me</x-button></x-tooltip>` },
   { slug: 'popover', group: 'Overlay', blade: `<x-popover><x-slot:triggerSlot><x-button appearance="outline" color="neutral">Help</x-button></x-slot:triggerSlot><p class="text-sm">Use the email you signed up with.</p></x-popover>` },
   // ── Look & page ────────────────────────────────────────────────────────

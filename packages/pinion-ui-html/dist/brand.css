@@ -1,0 +1,8 @@
+:root {
+  --color-primary: #7a4b1e;
+  --color-primary-content: #ffffff;
+  --pn-solid-primary: var(--color-primary);
+  --pn-solid-primary-content: var(--color-primary-content);
+  --pn-ink: var(--color-primary);
+  --pn-solid-ink: var(--color-primary);
+}

@@ -19,7 +19,7 @@
         </div>
         <div class="flex shrink-0 items-center justify-end gap-xs mt-lg">
           <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-transparent text-base-content border-base-content/10 hover:bg-base-content hover:text-base-100 hover:border-transparent focus-visible:ring-base-content cursor-pointer" x-on:click="open = false"> Cancel </button>
-          <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-error text-error-content border-transparent hover:bg-error/90 focus-visible:ring-error cursor-pointer" x-on:click="open = false; $dispatch('confirmed')"> Delete project </button>
+          <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-error text-error-content border-transparent hover:bg-error/90 focus-visible:ring-error cursor-pointer" x-on:click="open = false; $dispatch('confirm-yes')"> Delete </button>
         </div>
       </div>
     </div>

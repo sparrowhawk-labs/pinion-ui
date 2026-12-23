@@ -7,6 +7,7 @@
 ## Your first component, in one file
 
 Save this as `index.html` and open it. You get a message you can close, and a button.
+It is the same file as **Copy a starter page** in the gallery.
 
 ```html
 <!doctype html>
@@ -15,8 +16,8 @@ Save this as `index.html` and open it. You get a message you can close, and a bu
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.css">
-  <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.css">
+  <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.js"></script>
 </head>
 <body style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem">
 
@@ -57,8 +58,8 @@ For any other component, press **Whole page** in the [gallery](https://pinion-ui
 1. Add two lines to your `<head>`:
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.css">
-   <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.js"></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.css">
+   <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.js"></script>
    ```
 
 2. In the [gallery](https://pinion-ui.dev/html/), press **Copy HTML** on a component and paste it into your `<body>`.
@@ -67,27 +68,38 @@ For any other component, press **Whole page** in the [gallery](https://pinion-ui
 Do not want a CDN? Download the [`dist`](dist) folder and point the two lines at your copy.
 Working with an AI assistant? Give it this page. The HTML of each component is at `dist/snippets/<name>.html`.
 
+## Your colors
+
+**Your brand color.** Add this to your CSS and change the first two values: the color, and the text on top of it.
+Buttons, tabs, checkboxes and everything else that says `primary` in its HTML follow it.
+
+```css
+:root {
+  --color-primary: #7a4b1e;
+  --color-primary-content: #ffffff;
+  --pn-solid-primary: var(--color-primary);
+  --pn-solid-primary-content: var(--color-primary-content);
+  --pn-ink: var(--color-primary);
+  --pn-solid-ink: var(--color-primary);
+}
+```
+
+**One component.** Replace the color word everywhere in its HTML: `success` → `primary` turns the green alert into your brand color,
+`primary` → `error` makes a button red. The words are `primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning` and `error`.
+
+**Text, lines and backgrounds** are `--color-base-content`, `--color-base-300` and `--color-base-100`. Set them the same way.
+The questions of an accordion are plain text, so they use `--color-base-content`.
+
 ## Good to know
 
 - **Your page keeps its own style.** Nothing outside `data-pinion` changes, as long as you do not set `data-theme` or `data-tune`.
   The other way round too: your `button { … }` or `p { … }` rules do not reach the components. Your class rules (`.content p`) do.
 - **37 of the 57 components need only the CSS.** The gallery marks the ones that use `pinion.js`.
   Alpine.js is already inside it, so do not add Alpine yourself. If JavaScript is off or the script fails to load, accordion and tab content is shown in full.
-- **Size:** 47 KB CSS and 29 KB JS, gzipped, for everything. For a short FAQ, use one `collapse` per question: it needs no JS at all.
+- **Size:** 50 KB CSS and 29 KB JS, gzipped, for everything.
+- **FAQ:** `accordion` keeps one answer open at a time and needs `pinion.js`. `collapse` (one per question) needs no JS. Both are fine.
+- **Space around a component** is yours to add, for example `style="margin-top: 24px"`.
 - **Font:** components use your page's font.
-- **Brand color:** add this to your CSS and change the first two values (the color, and the text on top of it).
-
-  ```css
-  :root {
-    --color-primary: #7a4b1e;
-    --color-primary-content: #ffffff;
-    --pn-solid-primary: var(--color-primary);
-    --pn-solid-primary-content: var(--color-primary-content);
-    --pn-ink: var(--color-primary);
-    --pn-solid-ink: var(--color-primary);
-  }
-  ```
-
 - **Change the look** with two attributes on `<html>`, for example `data-theme="atelier" data-tune="editorial"`.
   This also sets the background, text color and font of the page. To restyle one part only, put both on a wrapper `<div>`.
   Names are at the end of this page.
@@ -95,7 +107,7 @@ Working with an AI assistant? Give it this page. The HTML of each component is a
 - **Your own tweaks:** use your own class or `style="…"`. `pinion.css` holds only the classes the components use,
   so other Tailwind classes do nothing here.
 - **You may edit anything inside a snippet.** Text, order, and other snippets pasted into it (a button in a card, a form in a modal).
-- **Adding an accordion item:** copy one `<div x-data="{ item: 'ship' }">` block and change that one word.
+- **Adding an accordion item:** copy one whole `<div x-data="{ item: 'ship' }"> … </div>`, change `ship` to any new word, then change the question and the answer.
   **Adding a tab:** copy a button and the panel after it, and change `data-pn-tab` on both.
 - **Pasting the same component twice?** Give the second one new `id`, `for` and `name` values.
 
@@ -103,34 +115,44 @@ Working with an AI assistant? Give it this page. The HTML of each component is a
 
 | You want to | Write |
 |---|---|
-| Open the modal | `window.dispatchEvent(new CustomEvent('open-modal-confirm'))` (`close-modal-confirm` closes it; `confirm` is the name in the snippet) |
-| Know the answer | `window.addEventListener('confirmed', () => { … })`. The red button in the snippet sends it |
+| Open the modal | `window.dispatchEvent(new CustomEvent('open-modal-confirm'))`. `close-modal-confirm` closes it |
+| Know the answer | `window.addEventListener('confirm-yes', () => { … })`. The red button in the snippet sends it |
 | Show a toast | `window.dispatchEvent(new CustomEvent('notify', { detail: { type: 'success', content: 'Saved' } }))` |
 | Read a field | It is a normal form field: `change` and `input` events, `name`, form submit |
 
-One modal is enough for a whole table. Remember which row was clicked, put its name in the title, open the modal, act on `confirmed`:
+`confirm` is the name of the modal in the snippet. For a second modal on the page, paste it again and replace every `confirm` in it
+with another word, for example `logout`. Its events are then `open-modal-logout` and `logout-yes`.
 
-```html
-<button onclick="askDelete(this.closest('tr'), 'Website')">Delete</button>
-<script>
-  let row;
-  function askDelete(tr, name) {
-    row = tr;
-    window.dispatchEvent(new CustomEvent('open-modal-confirm'));
-    document.getElementById('confirm_title').textContent = `Delete ${name}?`;
-  }
-  window.addEventListener('confirmed', () => row.remove());
-</script>
-```
+### Ask before deleting a table row
 
-If you open it only from your own code, delete the first `<div @click="open = true">…</div>` (the red trigger button) from the snippet.
+1. Paste the `modal` snippet at the end of your `<body>`, outside the table.
+   Delete its first inner block, `<div @click="open = true"> … </div>`: that is the demo button, and you have your own.
+2. Your table and script. One modal serves every row; the title takes the name from the first cell.
+
+   ```html
+   <table>
+     <tr><td>Website</td><td><button onclick="askDelete(this)">Delete</button></td></tr>
+     <tr><td>Blog</td><td><button onclick="askDelete(this)">Delete</button></td></tr>
+   </table>
+   <script>
+     let row;
+     function askDelete(button) {
+       row = button.closest('tr');
+       window.dispatchEvent(new CustomEvent('open-modal-confirm'));
+       document.getElementById('confirm_title').textContent = `Delete ${row.cells[0].textContent}?`;
+     }
+     window.addEventListener('confirm-yes', () => row.remove());
+   </script>
+   ```
+
+The table and buttons here are yours, so they keep your page's look. Use the `table` and `button` snippets if you want them to match.
 
 ## Limits
 
 | Where | What happens |
 |---|---|
 | Version 0.1 | The HTML of a component may still change between versions. The address above names one version, so a page you made keeps working. |
-| Browsers | Every component is tested in the engines of Chrome, Safari and Firefox on a Mac. Not tested on phones. The CSS is built with Tailwind v4, which needs Chrome 111, Safari 16.4 or Firefox 128, or newer. |
+| Browsers | Every component is tested in the engines of Chrome, Safari and Firefox on a Mac. Not tested on a real phone yet. The CSS is built with Tailwind v4, which needs Chrome 111, Safari 16.4 or Firefox 128, or newer. |
 | `pagination`, `pagination-simple`, `lang-switcher` | Work, but the current page or language is fixed in the HTML. Write it for each page yourself. |
 | A page that uses Bootstrap | Everything works. Some colors and paddings follow Bootstrap, because both use names like `text-primary`. |
 | A page that already uses Tailwind | Use the Tailwind preset in [`pinion-ui-css`](../pinion-ui-css) instead. |

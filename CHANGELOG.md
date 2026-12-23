@@ -7,6 +7,18 @@ carries the authoritative audit trail of intentional default flips during `0.x`)
 
 For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.md`.
 
+## [html-v0.1.1] — 2026-12-23
+
+Plain HTML version only ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README.md)). Nothing changes for the Laravel package.
+
+### Added
+- **Your own color in one paste.** [`dist/brand.css`](./packages/pinion-ui-html/dist/brand.css) is a short block to put in your CSS: change the first two values and every `primary` component follows.
+- **Any component in any of the 8 colors.** Replace the color word in the pasted HTML (`success` → `primary`) and the styles for it are already in `pinion.css`.
+- README: a step-by-step "Ask before deleting a table row".
+
+### Changed
+- The first example is the same everywhere (README, gallery, pinion-ui.dev): a message you can close, and a button.
+
 ## [html-v0.1.0] — 2026-12-23
 
 First release of the plain HTML version ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README.md)). It has its own

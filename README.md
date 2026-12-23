@@ -4,6 +4,8 @@
 
 ### 📖 [pinion-ui.dev](https://pinion-ui.dev) — full docs, live component playground, theme/tune explorer
 
+**Not using Laravel?** The components also come as plain HTML to copy and paste: no framework, no build step, no npm. [Open the gallery →](https://pinion-ui.dev/html/) · [Guide](./packages/pinion-ui-html#readme)
+
 <br clear="left">
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/sparrowhawk-labs/pinion-ui.svg?style=flat-square)](https://packagist.org/packages/sparrowhawk-labs/pinion-ui)
@@ -13,22 +15,13 @@
 
 <video src="https://github.com/sparrowhawk-labs/pinion-ui/raw/main/.github/media/hero.mp4" autoplay muted loop playsinline width="100%">One specimen, two attributes — data-tune morphs shape/space/type, data-theme morphs color</video>
 
-**Not using Laravel?** The components also come as [plain HTML](./packages/pinion-ui-html#readme): no framework, no build step, no npm. [Copy one from the gallery →](https://pinion-ui.dev/html/)
-
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.css">
-<script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.js"></script>
-```
-
-The rest of this page is about the Laravel package.
-
-A Blade UI component library for Laravel built on **Tailwind v4 + daisyUI v5 + Alpine.js**. Ships 46 ready-to-use components and an 11-preset *Tune* token system that lets you reshape spacing, radii, and typography with a single attribute swap — without touching component code.
+A Blade UI component library for Laravel built on **Tailwind v4 + daisyUI v5 + Alpine.js**. Ships 57 ready-to-use components and a 13-preset *Tune* token system that lets you reshape spacing, radii, and typography with a single attribute swap — without touching component code.
 
 By [Sparrowhawk Labs](https://sparrowhawk-labs.dev) — part of the `pinion-*` series. Hard-requires [`sparrowhawk-labs/pinion-icons`](https://github.com/sparrowhawk-labs/pinion-icons).
 
 ## Features
 
-- **47 components** — buttons, inputs, selects, checkboxes, radios, toggles, textareas, file-upload, rating, range-slider, input-number, input-group, pin-input, dropdowns, popovers, modals, tabs, sidebars, accordions, collapses, alerts, badges, avatars, cards, tooltips, breadcrumbs, paginations, timelines, indicators, steppers, stats, skeletons, spinners, notification toasts, hero sections, theme-switcher, and more.
+- **57 components** — buttons, inputs, selects, checkboxes, radios, toggles, textareas, file-upload, rating, range-slider, input-number, input-group, pin-input, dropdowns, popovers, modals, tabs, sidebars, accordions, collapses, alerts, badges, avatars, cards, tooltips, breadcrumbs, paginations, timelines, indicators, steppers, stats, skeletons, spinners, notification toasts, hero sections, theme-switcher, and more.
 - **55 original themes × light/dark** — a brand default (`pinion`/`pinion-dark`) plus mood, SaaS, and industry palettes (`monokai`, `payments`, `atelier`, …), each shipped as a `<name>` / `<name>-dark` pair. daisyUI's built-in themes are deliberately not bundled — the lineup is the color system.
 - **Three orthogonal style layers** — `data-theme` for color, `data-tune` for shape/space/font, Blade props for component variant. Mix freely (`data-theme="monokai-dark" data-tune="soft"`).
 - **13 Tune presets** — `default`, `minimal`, `sharp`, `soft`, `plush`, `corporate`, `tech`, `brutal`, `editorial`, `luxury`, `pixel`, `draft`, `proto`. Each preset bundles ~30 CSS custom properties.
@@ -196,7 +189,7 @@ alone.
 
 ## Components
 
-47 components organised into 7 groups. See [`reference/components/index.md`](./reference/components/index.md) for the full API reference (props, slots, examples) per component.
+The main ones by group. See [`reference/components/index.md`](./reference/components/index.md) for all of them, with the API reference (props, slots, examples) of each.
 
 ### Form (15)
 `button`, `button-group`, `input`, `textarea`, `select`, `checkbox`, `radio`, `radio-group`, `toggle`, `file-upload`, `rating`, `range-slider`, `input-number`, `input-group`, `pin-input`
