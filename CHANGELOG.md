@@ -18,6 +18,10 @@ For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.m
   - If you passed text through `e()` to work around this, remove it: `&lt;` is now shown as `&lt;`.
   - Until you update: `'text' => e($text)` in Laravel.
 
+### Fixed
+- `<x-terminal>` and the plain HTML `terminal`: the prompt and the command are on one line again, without the empty line and the
+  wide indent before them.
+
 ## [html-v0.1.1] — 2026-12-23
 
 Plain HTML version only ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README.md)). Nothing changes for the Laravel package.

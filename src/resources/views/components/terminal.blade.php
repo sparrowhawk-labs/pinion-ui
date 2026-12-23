@@ -98,10 +98,8 @@
         </div>
         <div class="p-4 font-mono text-sm leading-relaxed" style="color:#f0f0f0">
             <template x-for="(line, i) in lines" :key="i">
-                <div x-show="i <= lineIndex" class="whitespace-pre-wrap break-all">
-                    <span class="{{ $promptColorClass }}" x-text="line.prompt"></span>
-                    <span x-html="' ' + highlight(line.display)"></span>
-                </div>
+                {{-- One line on purpose: `whitespace-pre-wrap` shows every space and line break between these tags. --}}
+                <div x-show="i <= lineIndex" class="whitespace-pre-wrap break-all"><span class="{{ $promptColorClass }}" x-text="line.prompt"></span><span x-html="' ' + highlight(line.display)"></span></div>
             </template>
         </div>
     </div>

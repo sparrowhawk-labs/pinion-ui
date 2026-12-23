@@ -30,6 +30,10 @@ const page = async (path, options) => { const ctx = await browser.newContext(opt
   p.missing = []; p.on('response', (r) => r.status() >= 400 && p.missing.push(r.url())); await p.goto(base + path); await p.waitForTimeout(200); return p; };
 
 const tests = {
+  'terminal keeps the prompt and the command on one line': async () => {
+    body['/terminal-line'] = snippet('terminal'); const p = await page('/terminal-line'); await p.waitForTimeout(900);
+    return p.evaluate(() => { const [prompt, text] = [...document.querySelectorAll('.whitespace-pre-wrap span')].map((e) => e.getBoundingClientRect()); return prompt.top === text.top && prompt.left - document.querySelector('.whitespace-pre-wrap').getBoundingClientRect().left < 1; });
+  },
   'terminal shows the HTML in a line as text and runs none of it': async () => {
     const lines = JSON.stringify([{ prompt: '$', text: 'cat <file> &lt; <img src=x onerror=window.ran=true>', typed: false, display: '' }]).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
     const html = snippet('terminal'); body['/terminal'] = html.replace(/lines: \[.*\],/, () => `lines: ${lines},`); const p = await page('/terminal');

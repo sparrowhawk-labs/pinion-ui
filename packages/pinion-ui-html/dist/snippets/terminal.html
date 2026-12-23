@@ -42,10 +42,7 @@
     </div>
     <div class="p-4 font-mono text-sm leading-relaxed" style="color:#f0f0f0">
       <template x-for="(line, i) in lines" :key="i">
-        <div x-show="i &lt;= lineIndex" class="whitespace-pre-wrap break-all">
-          <span class="text-primary" x-text="line.prompt"></span>
-          <span x-html="' ' + highlight(line.display)"></span>
-        </div>
+        <div x-show="i &lt;= lineIndex" class="whitespace-pre-wrap break-all"><span class="text-primary" x-text="line.prompt"></span><span x-html="' ' + highlight(line.display)"></span></div>
       </template>
     </div>
   </div>

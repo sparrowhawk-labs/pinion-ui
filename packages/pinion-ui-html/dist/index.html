@@ -1466,10 +1466,7 @@
     </div>
     <div class="p-4 font-mono text-sm leading-relaxed" style="color:#f0f0f0">
       <template x-for="(line, i) in lines" :key="i">
-        <div x-show="i &lt;= lineIndex" class="whitespace-pre-wrap break-all">
-          <span class="text-primary" x-text="line.prompt"></span>
-          <span x-html="' ' + highlight(line.display)"></span>
-        </div>
+        <div x-show="i &lt;= lineIndex" class="whitespace-pre-wrap break-all"><span class="text-primary" x-text="line.prompt"></span><span x-html="' ' + highlight(line.display)"></span></div>
       </template>
     </div>
   </div>
@@ -1520,10 +1517,7 @@
     &lt;/div&gt;
     &lt;div class="p-4 font-mono text-sm leading-relaxed" style="color:#f0f0f0"&gt;
       &lt;template x-for="(line, i) in lines" :key="i"&gt;
-        &lt;div x-show="i &amp;lt;= lineIndex" class="whitespace-pre-wrap break-all"&gt;
-          &lt;span class="text-primary" x-text="line.prompt"&gt;&lt;/span&gt;
-          &lt;span x-html="' ' + highlight(line.display)"&gt;&lt;/span&gt;
-        &lt;/div&gt;
+        &lt;div x-show="i &amp;lt;= lineIndex" class="whitespace-pre-wrap break-all"&gt;&lt;span class="text-primary" x-text="line.prompt"&gt;&lt;/span&gt;&lt;span x-html="' ' + highlight(line.display)"&gt;&lt;/span&gt;&lt;/div&gt;
       &lt;/template&gt;
     &lt;/div&gt;
   &lt;/div&gt;

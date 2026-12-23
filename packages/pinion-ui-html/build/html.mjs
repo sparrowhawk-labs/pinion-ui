@@ -1,4 +1,4 @@
-import { parseFragment, serialize } from 'parse5';
+import { parseFragment, serialize, serializeOuter } from 'parse5';
 import beautify from 'js-beautify';
 
 const isElement = (n) => n.tagName !== undefined;
@@ -43,6 +43,13 @@ export function toSnippet(html) {
     if (n.tagName === 'template' && n.attrs.some((a) => a.name === 'x-teleport')) n.content.childNodes.filter(isElement).forEach(mark);
   });
   keyOnce(root);
+  // Indenting would show on the page where white space is kept, so those elements go around the formatter.
+  const kept = [];
+  walk(root, (n) => {
+    if (!n.childNodes?.some(isElement) || !/\bwhitespace-pre/.test(attr(n, 'class')?.value ?? '')) return;
+    kept.push(serializeOuter(n).slice(0, -`</${n.tagName}>`.length).replace(/^<[^>]*>/, ''));
+    n.childNodes = [{ nodeName: '#text', value: `kept-${kept.length - 1}`, parentNode: n }];
+  });
   const pretty = beautify.html(serialize(root), { indent_size: 2, wrap_line_length: 0, preserve_newlines: false, inline: ['b', 'i', 'em', 'strong', 'code'] });
-  return pretty.replace(/ data-pinion=""/g, ' data-pinion').replace(/(\s(?:x-cloak|x-collapse|disabled|checked|required|selected|multiple|readonly))=""/g, '$1');
+  return pretty.replace(/kept-(\d+)/g, (_, i) => kept[i]).replace(/ data-pinion=""/g, ' data-pinion').replace(/(\s(?:x-cloak|x-collapse|disabled|checked|required|selected|multiple|readonly))=""/g, '$1');
 }

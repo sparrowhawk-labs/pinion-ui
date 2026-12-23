@@ -16,7 +16,7 @@ character-by-character; output lines appear instantly, the way real stdout would
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `lines` | `array<int, array{prompt?: string, text: string, typed?: bool}>` | `[]` | The script. `prompt` defaults to `'$'`. `typed` (default `true`) animates the line character-by-character; set `false` for an output/response line that should just appear instantly. |
+| `lines` | `array<int, array{prompt?: string, text: string, typed?: bool}>` | `[]` | The script. `prompt` defaults to `'$'`. `typed` (default `true`) animates the line character-by-character; set `false` for an output/response line that should just appear instantly. `text` is always shown as text: HTML in it is not run, so do not escape it yourself. |
 | `title` | `string \| null` | `null` | Optional label shown next to the traffic-light dots (e.g. a fake window title). |
 | `autoplay` | `bool` | `true` | Starts the animation on mount (`x-init`). Set `false` to trigger `run()` yourself (e.g. from a parent's Alpine scope or on an intersection observer). |
 | `speed` | `int` | `28` | Milliseconds per character for `typed` lines. |
