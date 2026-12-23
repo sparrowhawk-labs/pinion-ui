@@ -1,22 +1,71 @@
 # Pinion UI for plain HTML
 
-Copy a component, paste it into any page. No framework, no build step, no npm.
+57 components as plain HTML. Copy one, paste it into any page. No framework, no build step, no npm. Free, MIT.
 
-> Prototype. Not published yet: use the files in `dist/`.
+**[Open the gallery → pinion-ui.dev/html](https://pinion-ui.dev/html/)**
 
-## Add one component to your page
+## Your first component, in one file
 
-1. Put `dist/pinion.css` and `dist/pinion.js` next to your page and add two lines to `<head>`:
+Save this as `index.html` and open it. You get a message you can close, and a button.
+
+```html
+<!doctype html>
+<html lang="en" data-theme="pinion" data-tune="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My page</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.css">
+  <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.js"></script>
+</head>
+<body style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem">
+
+  <div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-[var(--px-field-md)] text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition="">
+    <div class="shrink-0 mt-0.5 text-success">
+      <svg class="w-[1.25em] h-[1.25em]" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.5 12.5l2 2l5-5"></path>
+        </g>
+      </svg>
+    </div>
+    <div class="flex-1">
+      <p class="font-semibold ">Saved</p>
+      <div class="mt-1 "> Your changes are live. </div>
+    </div>
+    <button type="button" class="shrink-0 opacity-60 hover:opacity-100 transition-opacity cursor-pointer" @click="show = false" aria-label="Close">
+      <svg class="w-[1em] h-[1em]" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m18 6l-12 12M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  <br>
+
+  <button data-pinion class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-solid-primary text-solid-primary-content border-transparent hover:bg-solid-primary/90 focus-visible:ring-primary cursor-pointer"> Save changes </button>
+
+</body>
+</html>
+```
+
+Now change `data-theme="pinion" data-tune="default"` to `data-theme="pop" data-tune="brutal"` and reload: same HTML, different look.
+
+For any other component, press **Whole page** in the [gallery](https://pinion-ui.dev/html/) and paste it into an empty file.
+
+## Add a component to a page you already have
+
+1. Add two lines to your `<head>`:
 
    ```html
-   <link rel="stylesheet" href="pinion.css">
-   <script defer src="pinion.js"></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.css">
+   <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.js"></script>
    ```
 
-2. Open `dist/index.html` in a browser, press **Copy HTML** on a component, paste it into your `<body>`.
-   The same HTML is in `dist/snippets/<name>.html`. `dist/starter.html` is a finished example.
+2. In the [gallery](https://pinion-ui.dev/html/), press **Copy HTML** on a component and paste it into your `<body>`.
+   Change the words. Keep the `data-pinion` attribute: it turns the styles on.
 
-3. Change the words. Keep the `data-pinion` attribute: it turns the styles on.
+Do not want a CDN? Download the [`dist`](dist) folder and point the two lines at your copy.
+Working with an AI assistant? Give it this page. The HTML of each component is at `dist/snippets/<name>.html`.
 
 ## Good to know
 
@@ -80,9 +129,11 @@ If you open it only from your own code, delete the first `<div @click="open = tr
 
 | Where | What happens |
 |---|---|
+| Version 0.1 | The HTML of a component may still change between versions. The address above names one version, so a page you made keeps working. |
+| Browsers | Every component is tested in the engines of Chrome, Safari and Firefox on a Mac. Not tested on phones. The CSS is built with Tailwind v4, which needs Chrome 111, Safari 16.4 or Firefox 128, or newer. |
 | `pagination`, `pagination-simple`, `lang-switcher` | Work, but the current page or language is fixed in the HTML. Write it for each page yourself. |
 | A page that uses Bootstrap | Everything works. Some colors and paddings follow Bootstrap, because both use names like `text-primary`. |
-| A page that already uses Tailwind | Use the Tailwind preset in `../pinion-ui-css` instead. |
+| A page that already uses Tailwind | Use the Tailwind preset in [`pinion-ui-css`](../pinion-ui-css) instead. |
 | React, Vue | The HTML works when inserted as an HTML string. There are no `<Tabs>`-style components yet. |
 
 ## Theme and tune names
@@ -95,5 +146,8 @@ Most tunes name a Google Font. Load it yourself if you want it; without it the p
 ## Develop
 
 `npm run build` expands the Blade components (needs a Laravel app with pinion-ui; set `PINION_APP`).
-`npm test` opens every component in a browser: look against the Laravel build, behavior with and without JS,
-inside a Bootstrap page and a hand-styled page, in React and in Vue. Results: `test/RESULTS.md`.
+`npm test` opens every component in the engines of Chrome, Safari and Firefox: look against the Laravel build,
+behavior with and without JS, inside a Bootstrap page and a hand-styled page, in React and in Vue. Results: [`test/RESULTS.md`](test/RESULTS.md).
+After a release, `node test/live.mjs` and `CDN=live node test/extras.mjs` run against the published files.
+
+Release: raise `version` in `package.json` and the addresses in this file, `npm run build`, `npm test`, commit, push the tag `html-v<version>`.

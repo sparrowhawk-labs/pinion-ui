@@ -7,6 +7,15 @@ carries the authoritative audit trail of intentional default flips during `0.x`)
 
 For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.md`.
 
+## [html-v0.1.0] — 2026-12-23
+
+First release of the plain HTML version ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README.md)). It has its own
+version and its own tags (`html-v*`). Nothing changes for the Laravel package.
+
+### Added
+- **57 components as HTML to copy and paste**, with one stylesheet and one script served from jsDelivr. No Laravel, no build step, no npm.
+- **Gallery at [pinion-ui.dev/html](https://pinion-ui.dev/html/)**: copy a component, or copy it as a whole page that works when saved as a file.
+
 ## [0.26.4] — 2026-11-07
 
 ### Changed

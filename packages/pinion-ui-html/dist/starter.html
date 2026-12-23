@@ -1,16 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="pinion" data-tune="default">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="pinion.css">
-  <script defer src="pinion.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.css">
+  <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.js"></script>
 </head>
-<body>
-  <h1>My page</h1>
+<body style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem">
 
-  <!-- Pasted from index.html. Change the words, keep data-pinion. -->
   <div data-pinion x-data="{ activeTab: null }" x-init="if (!activeTab) { activeTab = $el.querySelector('[data-pn-tab]')?.dataset.pnTab ?? null }" class="w-full flex flex-wrap items-stretch gap-0 after:content-[&quot;&quot;] after:order-0 after:flex-1 after:border-b after:border-base-300 after:self-stretch" role="tablist">
     <button type="button" role="tab" data-pn-tab="overview" x-bind:aria-selected="activeTab === $el.dataset.pnTab" x-bind:class="activeTab === $el.dataset.pnTab ? 'text-primary border-b-2 border-primary' : 'text-base-content/60 hover:text-base-content border-b-2 border-transparent'" class="order-0 relative inline-flex items-center font-medium transition-colors cursor-pointer whitespace-nowrap h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)]" x-on:click="activeTab = $el.dataset.pnTab"> Overview </button>
     <div data-pn-tab="overview" role="tabpanel" class="order-1 basis-full mt-sm" x-show="activeTab === $el.dataset.pnTab" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-cloak>
@@ -21,5 +19,6 @@
       <p class="text-sm">Specs panel.</p>
     </div>
   </div>
+
 </body>
 </html>

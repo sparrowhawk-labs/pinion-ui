@@ -1,13 +1,13 @@
 {
   "name": "@sparrowhawk-labs/pinion-ui-html",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
-  "description": "Prototype: pinion-ui components as copy-paste HTML. One stylesheet, one script, no build step.",
+  "description": "Pinion UI components as copy-paste HTML. One stylesheet, one script, no build step.",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "node build/build.mjs",
-    "test": "node test/run.mjs && node test/extras.mjs"
+    "test": "node test/all.mjs"
   },
   "devDependencies": {
     "@alpinejs/collapse": "^3.17.6",

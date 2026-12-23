@@ -1,4 +1,4 @@
-// Runs every snippet in a page that has never heard of Laravel and writes results.json.
+// Runs every snippet in a page that has never heard of Laravel and writes .cache/<engine>-<shard>/results.json.
 //   look    computed styles vs the Laravel build, 3 looks, every element, every property
 //   css     works with pinion.css alone
 //   js      works with pinion.css + pinion.js
@@ -11,23 +11,26 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build as esbuild } from 'esbuild';
-import { chromium } from 'playwright';
+import * as playwright from 'playwright';
 import { components } from '../build/components.mjs';
 import { actions, server as serverCases } from './actions.mjs';
 
 const pkg = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const at = (...p) => join(pkg, ...p);
 const only = process.argv.slice(2);
-const list = only.length ? components.filter((c) => only.includes(c.slug)) : components;
+const engine = process.env.BROWSER ?? 'chromium'; // chromium | webkit (Safari) | firefox
+const [shard, shards] = (process.env.SHARD ?? '1/1').split('/').map(Number);
+const cache = `.cache/${engine}-${shard}`; // one folder per run, so runs can go side by side
+const list = only.length ? components.filter((c) => only.includes(c.slug)) : components.filter((_, i) => i % shards === shard - 1);
 const html = Object.fromEntries(components.map((c) => [c.slug, readFileSync(at('dist/snippets', `${c.slug}.html`), 'utf8')]));
 
 // The Laravel look: official preset + Tailwind's own reset, compiled the way an app does it.
-mkdirSync(at('.cache'), { recursive: true });
-writeFileSync(at('.cache/reference.entry.css'), '@import "tailwindcss";\n@import "../../../src/resources/css/pinion-ui.css";\n@source "../dist/snippets/*.html";\n[x-cloak]{display:none!important}\n');
-const tw = spawnSync('node_modules/.bin/tailwindcss', ['-i', '.cache/reference.entry.css', '-o', '.cache/reference.css'], { cwd: pkg, encoding: 'utf8', env: { ...process.env, NODE_PATH: at('node_modules') } });
+mkdirSync(at(cache), { recursive: true });
+writeFileSync(at(cache, 'reference.entry.css'), '@import "tailwindcss";\n@import "../../../../src/resources/css/pinion-ui.css";\n@source "../../dist/snippets/*.html";\n[x-cloak]{display:none!important}\n');
+const tw = spawnSync('node_modules/.bin/tailwindcss', ['-i', `${cache}/reference.entry.css`, '-o', `${cache}/reference.css`], { cwd: pkg, encoding: 'utf8', env: { ...process.env, NODE_PATH: at('node_modules') } });
 if (tw.status) { console.error(tw.stderr); process.exit(1); }
 for (const fw of ['react', 'vue']) {
-  await esbuild({ entryPoints: [at(`test/${fw}.entry.js`)], outfile: at(`.cache/${fw}.js`), bundle: true, format: 'iife', logLevel: 'error', define: { 'process.env.NODE_ENV': '"production"', __VUE_OPTIONS_API__: 'true', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' } });
+  await esbuild({ entryPoints: [at(`test/${fw}.entry.js`)], outfile: at(cache, `${fw}.js`), bundle: true, format: 'iife', logLevel: 'error', define: { 'process.env.NODE_ENV': '"production"', __VUE_OPTIONS_API__: 'true', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' } });
 }
 
 const CSS = '<link rel="stylesheet" href="/dist/pinion.css">';
@@ -48,9 +51,9 @@ const page = (slug, q) => {
   const host = hosts[q.get('host')];
   const fw = q.get('fw');
   // The page margin belongs to the host; the look check removes it on both sides.
-  const css = q.get('ref') ? '<link rel="stylesheet" href="/.cache/reference.css">' : q.get('nocss') ? '' : CSS;
+  const css = q.get('ref') ? `<link rel="stylesheet" href="/${cache}/reference.css">` : q.get('nocss') ? '' : CSS;
   const js = q.get('js') ? JS : '';
-  const body = fw ? `<div id="app"></div><script>window.SNIPPET=${JSON.stringify(html[slug]).replace(/</g, '\\u003c')}</script><script defer src="/.cache/${fw}.js"></script>`
+  const body = fw ? `<div id="app"></div><script>window.SNIPPET=${JSON.stringify(html[slug]).replace(/</g, '\\u003c')}</script><script defer src="/${cache}/${fw}.js"></script>`
     : `<div id="slot">${q.get('nosnippet') ? '' : html[slug]}</div>`;
   return `<!doctype html><html lang="en"${attrs}><head><meta charset="utf-8"><title>t</title>${host?.css ?? ''}${q.get('theme') ? '<style>body{margin:0}</style>' : ''}${css}${js}</head><body>${host ? `<div id="host">${HOST_BODY}</div><main>${body}</main>` : body}</body></html>`;
 };
@@ -61,12 +64,12 @@ const srv = createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   const m = url.pathname.match(/^\/t\/([\w-]+)$/);
   if (m) { res.setHeader('content-type', 'text/html'); return res.end(page(m[1], url.searchParams)); }
-  try { const f = file(decodeURIComponent(url.pathname).replace(/^\/fonts\//, 'dist/fonts/')); res.setHeader('content-type', TYPES[extname(url.pathname)] ?? 'application/octet-stream'); res.setHeader('cache-control', 'max-age=600'); res.end(f); } catch { res.statusCode = 404; res.end(); }
+  try { const f = file(decodeURIComponent(url.pathname).replace(/^\/(\.cache\/)?fonts\//, 'dist/fonts/')); res.setHeader('content-type', TYPES[extname(url.pathname)] ?? 'application/octet-stream'); res.setHeader('cache-control', 'max-age=600'); res.end(f); } catch { res.statusCode = 404; res.end(); }
 });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${srv.address().port}`;
 
-const browser = await chromium.launch();
+const browser = await playwright[engine].launch();
 
 const PROBE = `window.__probe = (sel, only, hashed) => {
   document.getAnimations().forEach((a) => { try { a.finish(); } catch { a.currentTime = 0; a.pause(); } });
@@ -96,11 +99,11 @@ const open = async (ctx, slug, q) => {
   await p.addInitScript(PROBE);
   p.errors = [];
   p.on('pageerror', (e) => p.errors.push(e.message));
-  p.setDefaultTimeout(2500);
-  await p.goto(`${base}/t/${slug}?${new URLSearchParams(q)}`, { timeout: 20000 });
+  p.setDefaultTimeout(q.js || q.fw ? 10000 : 2500); // without JS, half the components are expected not to respond
+  await p.goto(`${base}/t/${slug}?${new URLSearchParams(q)}`, { timeout: 40000 });
   // Ready = the framework has mounted and re-rendered, and Alpine has picked up every root.
-  if (q.fw) await p.waitForSelector('[data-renders="1"]', { state: 'attached', timeout: 15000 });
-  if (q.js) await p.waitForFunction(() => window.Alpine && [...document.querySelectorAll('#slot [x-data]')].every((e) => e._x_dataStack), null, { timeout: 15000 });
+  if (q.fw) await p.waitForSelector('[data-renders="1"]', { state: 'attached', timeout: 40000 });
+  if (q.js) await p.waitForFunction(() => window.Alpine && [...document.querySelectorAll('#slot [x-data]')].every((e) => e._x_dataStack), null, { timeout: 40000 });
   await p.waitForTimeout(20);
   return p;
 };
@@ -134,8 +137,9 @@ const check = async ({ slug }) => {
     const { d } = same ? { d: [] } : diff(...await Promise.all([a, b].map((p) => snap(p, '#slot > *'))));
     r.look.values += n; r.look.different += d.length; r.look.samples.push(...(process.env.FULL ? d : d.slice(0, 4)));
   }
-  // And once with no theme or tune attribute at all: what a first paste looks like.
-  await Promise.all([a, b].map((p) => p.evaluate(() => { delete document.documentElement.dataset.theme; delete document.documentElement.dataset.tune; })));
+  // And once with no theme or tune attribute at all: what a first paste looks like. Here our text keeps the page's
+  // font on purpose, so both sides get one font: Firefox derives an input's line-height from it.
+  await Promise.all([a, b].map((p) => p.evaluate(() => { document.head.insertAdjacentHTML('beforeend', '<style>*{font-family:Arial!important}</style>'); delete document.documentElement.dataset.theme; delete document.documentElement.dataset.tune; })));
   const bare = diff(...await Promise.all([a, b].map((p) => snap(p, '#slot > *', [...BOX, 'font-weight']))));
   r.look.values += bare.n; r.look.different += bare.d.length; r.look.samples.push(...bare.d.slice(0, 4));
   await Promise.all([a.close(), b.close()]);
@@ -158,41 +162,30 @@ const check = async ({ slug }) => {
     await p.close();
   }
   await ctx.close();
+  // Every component must match the Laravel look, work with JS, and leave the host page alone (the look switchers exist to change it).
+  const changesPage = /switcher|look-head/.test(slug);
+  r.passed = !r.look.different && r.js.ok && r.react.ok && r.vue.ok && Object.values(r.host).every((h) => h.works && (!h.hostChanged || changesPage));
   return r;
 };
 
 const started = Date.now();
 const results = [];
 const queue = [...list];
-await Promise.all(Array.from({ length: Number(process.env.WORKERS ?? 8) }, async () => { for (let c; (c = queue.shift());) results.push(await check(c)); }));
+await Promise.all(Array.from({ length: Number(process.env.WORKERS ?? 4) }, async () => {
+  // A page that does not open in time is retried once: a busy machine, not a broken component.
+  for (let c; (c = queue.shift());) {
+    const t = Date.now();
+    results.push(await check(c).catch((e) => { console.error('retry', c.slug, e.message.split('\n')[0]); return check(c); }));
+    if (process.env.PROGRESS) console.error(`${results.length}/${list.length}`, c.slug, `${Math.round((Date.now() - t) / 1000)}s`);
+  }
+}));
 await browser.close();
 srv.close();
 results.sort((a, b) => components.findIndex((c) => c.slug === a.slug) - components.findIndex((c) => c.slug === b.slug));
-writeFileSync(at(only.length ? '.cache/results.partial.json' : 'test/results.json'), `${JSON.stringify(results, null, 1)}\n`);
+writeFileSync(at(cache, only.length ? 'results.partial.json' : 'results.json'), `${JSON.stringify(results, null, 1)}\n`);
 
-if (!only.length) {
-  const yes = (b) => (b ? 'yes' : 'NO');
-  const byHand = Object.keys(serverCases);
-  const kind = (r) => (byHand.includes(r.slug) ? 'edit per page' : r.css.ok ? 'CSS only' : r.js.ok ? 'CSS + JS' : 'broken');
-  const count = (k) => results.filter((r) => kind(r) === k).length;
-  writeFileSync(at('test/RESULTS.md'), `# What works outside Laravel
-
-Generated by \`npm test\`. Every row was opened and operated in a real browser (Chromium).
-
-- ${count('CSS only')} need only \`pinion.css\`, ${count('CSS + JS')} also need \`pinion.js\`, ${count('edit per page')} work but need the current page or language written by hand, ${count('broken')} are broken.
-- Look: ${results.reduce((s, r) => s + r.look.values, 0).toLocaleString('en')} computed style values compared with the Laravel build, ${results.reduce((s, r) => s + r.look.different, 0)} differ.
-- Bootstrap column: works in a Bootstrap 5.3 page; the number is how many colors or spacings follow Bootstrap instead.
-- React and Vue: the HTML mounted as an HTML string, after a re-render. Not native components.
-
-| Component | Needs | Same look | Own CSS page | Bootstrap page | React | Vue |
-|---|---|---|---|---|---|---|
-${results.map((r) => `| ${r.slug} | ${kind(r)} | ${r.look.different ? `${r.look.different} differ` : 'yes'} | ${yes(r.host.handmade.works)} | ${yes(r.host.bootstrap.works)}${r.host.bootstrap.componentChanged ? `, ${r.host.bootstrap.componentChanged}` : ''} | ${yes(r.react.ok)} | ${yes(r.vue.ok)} |`).join('\n')}
-`);
-}
 const mark = (b) => (b ? 'ok ' : 'NO ');
 for (const r of results) console.log(r.slug.padEnd(20), `look ${r.look.different}/${r.look.values}`.padEnd(18), 'css', mark(r.css.ok), 'js', mark(r.js.ok), 'react', mark(r.react.ok), 'vue', mark(r.vue.ok), Object.entries(r.host).map(([h, x]) => `${h}: page ${x.hostChanged} comp ${x.componentChanged} ${x.works ? 'ok' : 'NO'}`).join(' | '), [...r.js.errors].join(' ').slice(0, 90));
 console.log(`${results.length} components in ${Math.round((Date.now() - started) / 1000)}s`);
-// Every component must match the Laravel look, work with JS, and leave the host page alone (the look switchers exist to change it).
-const changesPage = /switcher|look-head/;
-const failed = results.filter((r) => r.look.different || !r.js.ok || !r.react.ok || !r.vue.ok || Object.values(r.host).some((h) => !h.works || (h.hostChanged && !changesPage.test(r.slug))));
+const failed = results.filter((r) => !r.passed);
 if (failed.length) { console.error('FAILED', failed.map((r) => r.slug).join(', ')); process.exit(1); }

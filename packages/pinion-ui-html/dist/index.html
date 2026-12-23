@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pinion UI — copy a component into any page</title>
+<title>Copy-paste HTML components, no build step — Pinion UI</title>
+<meta name="description" content="57 components as plain HTML. Add two lines to your page, copy a component, paste it. No framework, no build step, no npm. MIT.">
+<link rel="canonical" href="https://pinion-ui.dev/html/">
+<meta property="og:title" content="Copy-paste HTML components, no build step — Pinion UI">
+<meta property="og:url" content="https://pinion-ui.dev/html/">
+<meta property="og:image" content="https://pinion-ui.dev/images/og.png">
+<link rel="icon" href="https://pinion-ui.dev/favicon.svg">
 <link rel="stylesheet" href="pinion.css">
 <script defer src="pinion.js"></script>
 <style>
@@ -16,7 +22,7 @@
   .g-steps b { display: block; margin-bottom: 6px; }
   .g-steps p { margin: 0 0 10px; font-size: 14px; }
   .g-wrap pre { margin: 0; padding: 12px; font: 12px/1.55 ui-monospace, Menlo, monospace; background: var(--color-base-200); border-radius: 6px; overflow: auto; max-height: 320px; }
-  .g-steps pre { white-space: pre-wrap; }
+  .g-steps pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .g-bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 10px 0; background: var(--color-base-200); border-bottom: 1px solid var(--color-base-300); }
   .g-bar nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-left: auto; font-size: 14px; }
   .g-bar nav a { color: inherit; }
@@ -27,10 +33,16 @@
   .g-wrap h2 { font-size: 22px; margin: 44px 0 14px; scroll-margin-top: 70px; }
   .g-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
   .g-card { background: var(--color-base-100); border: 1px solid var(--color-base-300); border-radius: 10px; min-width: 0; scroll-margin-top: 70px; }
-  .g-card > header { display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--color-base-300); }
+  .g-card > header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--color-base-300); }
   .g-card h3 { margin: 0; font: 600 14px/1.3 ui-monospace, Menlo, monospace; }
   .g-tag { font-size: 11px; opacity: .7; white-space: nowrap; }
-  .g-copy { margin-left: auto; background: var(--color-primary); color: var(--color-primary-content); border-color: transparent; white-space: nowrap; }
+  .g-actions { margin-left: auto; display: flex; gap: 6px; }
+  .g-copy { background: var(--color-primary); color: var(--color-primary-content); border-color: transparent; white-space: nowrap; }
+  .g-copy.g-quiet { background: var(--color-base-100); color: inherit; border-color: var(--color-base-300); }
+  .g-row { margin: 10px 0 0 !important; }
+  .g-top { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 28px; font-size: 14px; }
+  .g-top a { color: inherit; }
+  .g-top a:first-child { font-weight: 700; text-decoration: none; margin-right: auto; }
   .g-stage { padding: 22px 16px; }
   .g-note { margin: 0; padding: 0 16px 12px; font-size: 13px; }
   .g-card > .g-note:nth-child(2) { padding-top: 16px; }
@@ -42,21 +54,38 @@
 </head>
 <body>
 <div class="g-wrap">
+  <nav class="g-top"><a href="https://pinion-ui.dev/en">Pinion UI</a><a href="https://github.com/sparrowhawk-labs/pinion-ui/tree/main/packages/pinion-ui-html#readme">Guide and limits</a><a href="https://github.com/sparrowhawk-labs/pinion-ui">GitHub</a></nav>
   <h1>Copy a component. Paste it into any page.</h1>
-  <p class="g-lead">Pinion UI as plain HTML. No framework, no build step, no npm. One stylesheet, one script, 57 components.</p>
-  <ol class="g-steps">
-    <li><b>1. Add two lines to your &lt;head&gt;</b><p>Put <a href="pinion.css" download>pinion.css</a> and <a href="pinion.js" download>pinion.js</a> next to your page.</p><pre data-src="head">&lt;link rel="stylesheet" href="pinion.css"&gt;
-&lt;script defer src="pinion.js"&gt;&lt;/script&gt;</pre><p style="margin-top:10px"><button type="button" class="g-copy" data-copy="head">Copy two lines</button></p></li>
-    <li><b>2. Copy a component below</b><p>Press “Copy HTML”, paste it anywhere in your &lt;body&gt;, then change the words. Keep the <code>data-pinion</code> attribute: it is what turns the styles on.</p></li>
-    <li><b>3. Change the whole look (optional)</b><p>Two attributes restyle every component. Try the buttons below.</p><pre id="g-attrs">&lt;html&gt;</pre></li>
-  </ol>
+  <p class="g-lead">57 components as plain HTML. No framework, no build step, no npm. Free, MIT.</p>
+  <ul class="g-steps">
+    <li><b>New page</b><p>Copy a page with working tabs, paste it into an empty file named <code>index.html</code>, and open that file.</p><p><button type="button" class="g-copy" data-copy="tabs" data-page>Copy a starter page</button></p><p>For another component, press <strong>Whole page</strong> on it below.</p></li>
+    <li><b>Page you already have</b><p>Add these two lines to your <code>&lt;head&gt;</code>. Then press <strong>Copy HTML</strong> on any component and paste it into your <code>&lt;body&gt;</code>.</p><pre data-src="head">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.css"&gt;
+&lt;script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.js"&gt;&lt;/script&gt;</pre><p class="g-row"><button type="button" class="g-copy" data-copy="head">Copy two lines</button></p></li>
+    <li><b>Change the whole look (optional)</b><p>Two attributes restyle every component. Press the buttons below to see it.</p><pre id="g-attrs">&lt;html&gt;</pre></li>
+  </ul>
+  <pre data-src="page" hidden>&lt;!doctype html&gt;
+&lt;html lang="en" data-theme="pinion" data-tune="default"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My page&lt;/title&gt;
+  &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.css"&gt;
+  &lt;script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.0/packages/pinion-ui-html/dist/pinion.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem"&gt;
+
+  %COMPONENT%
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
   <div class="g-bar">
     <div class="g-look" role="group" aria-label="Look"><button type="button" data-theme-to="" data-tune-to="" aria-pressed="true">Default</button><button type="button" data-theme-to="pinion-dark" data-tune-to="default" aria-pressed="false">Dark</button><button type="button" data-theme-to="atelier" data-tune-to="editorial" aria-pressed="false">Editorial</button><button type="button" data-theme-to="pop" data-tune-to="brutal" aria-pressed="false">Brutal</button><button type="button" data-theme-to="macaron" data-tune-to="plush" aria-pressed="false">Soft</button><button type="button" data-theme-to="monokai-dark" data-tune-to="tech" aria-pressed="false">Terminal</button></div>
     <nav><a href="#g-form">Form</a><a href="#g-data-display">Data display</a><a href="#g-feedback">Feedback</a><a href="#g-navigation">Navigation</a><a href="#g-overlay">Overlay</a><a href="#g-look-page">Look &amp; page</a></nav>
   </div>
   <h2 id="g-form">Form</h2><div class="g-grid">
 <article class="g-card" id="button">
-  <header><h3>button</h3><button type="button" class="g-copy" data-copy="button">Copy HTML</button></header>
+  <header><h3>button</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="button" data-page aria-label="Copy button as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="button" aria-label="Copy button HTML">Copy HTML</button></span></header>
   <div class="g-stage"><button data-pinion class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-solid-primary text-solid-primary-content border-transparent hover:bg-solid-primary/90 focus-visible:ring-primary cursor-pointer"> Save changes </button>
 </div>
   
@@ -64,7 +93,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="button-group">
-  <header><h3>button-group</h3><button type="button" class="g-copy" data-copy="button-group">Copy HTML</button></header>
+  <header><h3>button-group</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="button-group" data-page aria-label="Copy button-group as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="button-group" aria-label="Copy button-group HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="inline-flex [&amp;&gt;*]:rounded-none [&amp;&gt;*:first-child]:rounded-l-[var(--radius-field)] [&amp;&gt;*:last-child]:rounded-r-[var(--radius-field)] [&amp;&gt;*:not(:last-child)]:border-r-0 [&amp;&gt;[aria-pressed=true]:not(:last-child)]:border-r-[length:var(--border)] [&amp;&gt;[aria-pressed=true]+*]:border-l-0 [&amp;&gt;*]:hover:bg-base-200 [&amp;&gt;*]:hover:text-base-content [&amp;&gt;*]:hover:border-base-300">
   <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-transparent text-base-content border-base-content/10 hover:bg-base-content hover:text-base-100 hover:border-transparent focus-visible:ring-base-content cursor-pointer"> Left </button>
   <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-transparent text-base-content border-base-content/10 hover:bg-base-content hover:text-base-100 hover:border-transparent focus-visible:ring-base-content cursor-pointer"> Center </button>
@@ -80,7 +109,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="segmented">
-  <header><h3>segmented</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="segmented">Copy HTML</button></header>
+  <header><h3>segmented</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="segmented" data-page aria-label="Copy segmented as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="segmented" aria-label="Copy segmented HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="inline-flex items-center gap-0.5 p-0.5 rounded-[var(--radius-field)] tune-border border-base-300 bg-base-200/70 h-[var(--h-field-md)] text-[length:var(--text-field-md)]" role="tablist" aria-label="View" x-data="{
         current: 'list',
         set(v) {
@@ -116,7 +145,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="input">
-  <header><h3>input</h3><button type="button" class="g-copy" data-copy="input">Copy HTML</button></header>
+  <header><h3>input</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="input" data-page aria-label="Copy input as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="input" aria-label="Copy input HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="w-full">
   <div class="flex items-baseline justify-between mb-1.5">
     <label for="email" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"> Email </label>
@@ -144,7 +173,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="textarea">
-  <header><h3>textarea</h3><button type="button" class="g-copy" data-copy="textarea">Copy HTML</button></header>
+  <header><h3>textarea</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="textarea" data-page aria-label="Copy textarea as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="textarea" aria-label="Copy textarea HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="w-full">
   <div class="flex items-baseline justify-between mb-1.5">
     <label for="message" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"> Message </label>
@@ -166,7 +195,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="select">
-  <header><h3>select</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="select">Copy HTML</button></header>
+  <header><h3>select</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="select" data-page aria-label="Copy select as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="select" aria-label="Copy select HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="w-full">
   <div class="flex items-baseline justify-between mb-1.5">
     <label for="plan" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"> Plan </label>
@@ -352,7 +381,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="checkbox">
-  <header><h3>checkbox</h3><button type="button" class="g-copy" data-copy="checkbox">Copy HTML</button></header>
+  <header><h3>checkbox</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="checkbox" data-page aria-label="Copy checkbox as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="checkbox" aria-label="Copy checkbox HTML">Copy HTML</button></span></header>
   <div class="g-stage"><label data-pinion for="agree" class="block cursor-pointer">
   <span class="flex items-center gap-2">
     <input type="checkbox" id="agree" class="peer sr-only" name="agree" value="1">
@@ -386,7 +415,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="radio">
-  <header><h3>radio</h3><button type="button" class="g-copy" data-copy="radio">Copy HTML</button></header>
+  <header><h3>radio</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="radio" data-page aria-label="Copy radio as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="radio" aria-label="Copy radio HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion>
   <label for="size-s" class="block cursor-pointer">
     <span class="flex items-center gap-2">
@@ -432,7 +461,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="radio-group">
-  <header><h3>radio-group</h3><button type="button" class="g-copy" data-copy="radio-group">Copy HTML</button></header>
+  <header><h3>radio-group</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="radio-group" data-page aria-label="Copy radio-group as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="radio-group" aria-label="Copy radio-group HTML">Copy HTML</button></span></header>
   <div class="g-stage"><fieldset data-pinion class="block">
   <legend id="tier_group_1" class="block text-[length:var(--text-field-sm)] font-medium text-base-content mb-1.5"> Tier </legend>
   <div class="flex flex-col gap-2" role="radiogroup" aria-labelledby="tier_group_1">
@@ -502,7 +531,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="toggle">
-  <header><h3>toggle</h3><button type="button" class="g-copy" data-copy="toggle">Copy HTML</button></header>
+  <header><h3>toggle</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="toggle" data-page aria-label="Copy toggle as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="toggle" aria-label="Copy toggle HTML">Copy HTML</button></span></header>
   <div class="g-stage"><label data-pinion for="alerts" class="block cursor-pointer">
   <span class="inline-flex items-center gap-3">
     <input type="checkbox" role="switch" id="alerts" class="peer sr-only" name="alerts" value="1">
@@ -526,7 +555,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="file-upload">
-  <header><h3>file-upload</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="file-upload">Copy HTML</button></header>
+  <header><h3>file-upload</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="file-upload" data-page aria-label="Copy file-upload as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="file-upload" aria-label="Copy file-upload HTML">Copy HTML</button></span></header>
   <div class="g-stage"><label data-pinion for="avatar" class="flex flex-col gap-1.5" x-data="{
         items: [],
         simulate: false,
@@ -696,7 +725,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="rating">
-  <header><h3>rating</h3><button type="button" class="g-copy" data-copy="rating">Copy HTML</button></header>
+  <header><h3>rating</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="rating" data-page aria-label="Copy rating as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="rating" aria-label="Copy rating HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="pn-rating inline-flex items-center">
   <input type="radio" name="score" class="pn-rating-hidden appearance-none cursor-pointer opacity-0 w-2 flex-none" aria-label="No rating">
   <input type="radio" name="score" class="pn-rating-input appearance-none cursor-pointer opacity-0 flex-none w-6 h-6" aria-label="1 star">
@@ -748,7 +777,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="range-slider">
-  <header><h3>range-slider</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="range-slider">Copy HTML</button></header>
+  <header><h3>range-slider</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="range-slider" data-page aria-label="Copy range-slider as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="range-slider" aria-label="Copy range-slider HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="w-full" x-data="{ pct: 40, v: '40' }">
   <div class="flex items-baseline justify-between mb-1.5">
     <label for="volume" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"> Volume </label>
@@ -768,7 +797,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="input-number">
-  <header><h3>input-number</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="input-number">Copy HTML</button></header>
+  <header><h3>input-number</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="input-number" data-page aria-label="Copy input-number as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="input-number" aria-label="Copy input-number HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="inline-flex flex-col" x-data="{
         v: '1',
         min: 0,
@@ -858,7 +887,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="input-group">
-  <header><h3>input-group</h3><button type="button" class="g-copy" data-copy="input-group">Copy HTML</button></header>
+  <header><h3>input-group</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="input-group" data-page aria-label="Copy input-group as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="input-group" aria-label="Copy input-group HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="w-full">
   <div class="inline-flex w-full [&amp;&gt;input]:flex-1 [&amp;&gt;input]:min-w-0 [&amp;&gt;select]:flex-1 [&amp;&gt;select]:min-w-0 [&amp;&gt;textarea]:flex-1 [&amp;&gt;textarea]:min-w-0 [&amp;&gt;div]:flex-1 [&amp;&gt;div]:min-w-0 [&amp;&gt;*]:rounded-none [&amp;&gt;div&gt;div]:rounded-none [&amp;&gt;div&gt;div&gt;button]:rounded-none [&amp;&gt;*:first-child]:rounded-l-[var(--radius-field)] [&amp;&gt;*:last-child]:rounded-r-[var(--radius-field)] [&amp;&gt;div:first-child&gt;div:has(input,select,textarea)]:rounded-l-[var(--radius-field)] [&amp;&gt;div:last-child&gt;div:has(input,select,textarea)]:rounded-r-[var(--radius-field)] [&amp;&gt;div:first-child&gt;div&gt;button]:rounded-l-[var(--radius-field)] [&amp;&gt;div:last-child&gt;div&gt;button]:rounded-r-[var(--radius-field)] [&amp;&gt;*:not(:last-child)]:border-r-0 [&amp;&gt;div:not(:last-child)&gt;div:has(input,select,textarea)]:border-r-0 [&amp;&gt;div:not(:last-child)&gt;div&gt;button]:border-r-0 [&amp;&gt;*:focus-within]:relative [&amp;&gt;*:focus-within]:z-10 [&amp;_*:focus-within]:[--tw-ring-shadow:0_0_transparent] [&amp;&gt;div:not(:last-child):focus-within&gt;div:has(input,select,textarea)]:[box-shadow:1px_0_0_0_var(--color-primary)] [&amp;&gt;div:not(:last-child):focus-within&gt;div&gt;button]:[box-shadow:1px_0_0_0_var(--color-primary)]">
     <div class="w-full">
@@ -888,7 +917,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="pin-input">
-  <header><h3>pin-input</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="pin-input">Copy HTML</button></header>
+  <header><h3>pin-input</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="pin-input" data-page aria-label="Copy pin-input as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="pin-input" aria-label="Copy pin-input HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="w-full" x-data="{
         digits: Array.from({ length: 4 }, (_, i) =&gt; ([])[i] ?? ''),
         get combined() { return this.digits.join(''); },
@@ -995,7 +1024,7 @@
 </article></div>
 <h2 id="g-data-display">Data display</h2><div class="g-grid">
 <article class="g-card" id="card">
-  <header><h3>card</h3><button type="button" class="g-copy" data-copy="card">Copy HTML</button></header>
+  <header><h3>card</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="card" data-page aria-label="Copy card as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="card" aria-label="Copy card HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="rounded-[var(--radius-box)] tune-border overflow-hidden bg-base-100 text-base-content border-base-content/10   flex flex-col">
   <div class="-mx-[var(--border)] py-lg px-[calc(var(--spacing-lg)+var(--border))] border-b-[length:var(--border)] border-base-content/10 ">
     <h3 class="font-bold">Starter</h3>
@@ -1023,7 +1052,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="badge">
-  <header><h3>badge</h3><button type="button" class="g-copy" data-copy="badge">Copy HTML</button></header>
+  <header><h3>badge</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="badge" data-page aria-label="Copy badge as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="badge" aria-label="Copy badge HTML">Copy HTML</button></span></header>
   <div class="g-stage"><span data-pinion class="inline-flex items-center font-medium tune-border whitespace-nowrap rounded-[var(--radius-selector)] text-xs leading-none px-2 py-1 gap-1 bg-success/15 text-success border-transparent"> Active </span>
 </div>
   
@@ -1031,7 +1060,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="avatar">
-  <header><h3>avatar</h3><button type="button" class="g-copy" data-copy="avatar">Copy HTML</button></header>
+  <header><h3>avatar</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="avatar" data-page aria-label="Copy avatar as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="avatar" aria-label="Copy avatar HTML">Copy HTML</button></span></header>
   <div class="g-stage"><span data-pinion class="relative inline-flex shrink-0 w-10 h-10 text-sm rounded-full">
   <span class="w-full h-full flex items-center justify-center font-semibold overflow-hidden rounded-full bg-primary text-primary-content">
     <span class="select-none leading-none tune-optical-center">AT</span>
@@ -1047,7 +1076,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="avatar-group">
-  <header><h3>avatar-group</h3><button type="button" class="g-copy" data-copy="avatar-group">Copy HTML</button></header>
+  <header><h3>avatar-group</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="avatar-group" data-page aria-label="Copy avatar-group as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="avatar-group" aria-label="Copy avatar-group HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="flex -space-x-4 [&amp;&gt;*]:ring-2 [&amp;&gt;*]:ring-base-100">
   <span class="relative inline-flex shrink-0 w-10 h-10 text-sm rounded-full">
     <span class="w-full h-full flex items-center justify-center font-semibold overflow-hidden rounded-full bg-primary text-primary-content">
@@ -1087,7 +1116,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="accordion">
-  <header><h3>accordion</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="accordion">Copy HTML</button></header>
+  <header><h3>accordion</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="accordion" data-page aria-label="Copy accordion as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="accordion" aria-label="Copy accordion HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion x-data="{ open: null }" class="w-full divide-y divide-base-300 radius-box tune-border border-base-300 overflow-hidden">
   <div x-data="{ item: 'ship' }">
     <button type="button" class="w-full flex items-center justify-between min-h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] py-0 font-medium text-base-content hover:bg-base-200/50 transition-colors cursor-pointer" x-on:click="open = (open === item) ? null : item" x-bind:aria-expanded="open === item">
@@ -1141,7 +1170,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="collapse">
-  <header><h3>collapse</h3><button type="button" class="g-copy" data-copy="collapse">Copy HTML</button></header>
+  <header><h3>collapse</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="collapse" data-page aria-label="Copy collapse as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="collapse" aria-label="Copy collapse HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="radius-box overflow-hidden border border-base-300 bg-base-100">
   <input type="checkbox" id="collapse_1" class="peer sr-only">
   <label for="collapse_1" class="flex w-full cursor-pointer select-none items-center justify-between gap-2 px-4 py-3 font-semibold">
@@ -1169,7 +1198,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="divider">
-  <header><h3>divider</h3><button type="button" class="g-copy" data-copy="divider">Copy HTML</button></header>
+  <header><h3>divider</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="divider" data-page aria-label="Copy divider as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="divider" aria-label="Copy divider HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="flex items-center w-full">
   <div class="flex-1 border-t border-base-content/10"></div>
   <span class="px-3 text-xs font-medium shrink-0 text-base-content/60">or</span>
@@ -1185,7 +1214,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="kbd">
-  <header><h3>kbd</h3><button type="button" class="g-copy" data-copy="kbd">Copy HTML</button></header>
+  <header><h3>kbd</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="kbd" data-page aria-label="Copy kbd as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="kbd" aria-label="Copy kbd HTML">Copy HTML</button></span></header>
   <div class="g-stage"><kbd data-pinion class="inline-flex items-center justify-center align-middle rounded-[var(--radius-field)] px-[.5em] h-6 min-w-6 text-sm bg-base-200 border border-base-content/20 border-b-2">Esc</kbd>
 </div>
   
@@ -1193,7 +1222,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="table">
-  <header><h3>table</h3><button type="button" class="g-copy" data-copy="table">Copy HTML</button></header>
+  <header><h3>table</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="table" data-page aria-label="Copy table as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="table" aria-label="Copy table HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="rounded-[var(--radius-box)] tune-border border-base-content/10 bg-base-100 text-base-content overflow-x-auto">
   <table class="w-full text-sm [&amp;_th:first-child]:pl-lg [&amp;_th:last-child]:pr-lg [&amp;_td:first-child]:pl-lg [&amp;_td:last-child]:pr-lg">
     <thead>
@@ -1239,7 +1268,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="table-scroll">
-  <header><h3>table-scroll</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="table-scroll">Copy HTML</button></header>
+  <header><h3>table-scroll</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="table-scroll" data-page aria-label="Copy table-scroll as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="table-scroll" aria-label="Copy table-scroll HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion x-data="{
         canScrollLeft: false,
         canScrollRight: false,
@@ -1359,7 +1388,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="terminal">
-  <header><h3>terminal</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="terminal">Copy HTML</button></header>
+  <header><h3>terminal</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="terminal" data-page aria-label="Copy terminal as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="terminal" aria-label="Copy terminal HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion x-data="{
         lines: [{&quot;prompt&quot;:&quot;$&quot;,&quot;text&quot;:&quot;npm run build&quot;,&quot;typed&quot;:true,&quot;display&quot;:&quot;&quot;},{&quot;prompt&quot;:&quot;&quot;,&quot;text&quot;:&quot;done&quot;,&quot;typed&quot;:false,&quot;display&quot;:&quot;&quot;}],
         lineIndex: -1,
@@ -1469,7 +1498,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="timeline">
-  <header><h3>timeline</h3><button type="button" class="g-copy" data-copy="timeline">Copy HTML</button></header>
+  <header><h3>timeline</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="timeline" data-page aria-label="Copy timeline as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="timeline" aria-label="Copy timeline HTML">Copy HTML</button></span></header>
   <div class="g-stage"><ul data-pinion class="flex flex-col relative gap-sm">
   <li class="grid grid-cols-[1fr_auto_1fr] grid-rows-[1fr_auto_1fr] items-center relative justify-items-center">
     <div class="row-start-1 row-end-4 col-start-1 col-end-2 self-center justify-self-end text-xs text-base-content/60">09:12</div>
@@ -1531,7 +1560,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="stat">
-  <header><h3>stat</h3><button type="button" class="g-copy" data-copy="stat">Copy HTML</button></header>
+  <header><h3>stat</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="stat" data-page aria-label="Copy stat as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="stat" aria-label="Copy stat HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="rounded-[var(--radius-box)] tune-border border-base-content/10 bg-base-100 shadow-[var(--shadow-box)] overflow-hidden">
   <div class="flex items-center justify-between gap-4 px-6 py-4">
     <div class="flex flex-col gap-1 min-w-0">
@@ -1553,7 +1582,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="stat-group">
-  <header><h3>stat-group</h3><button type="button" class="g-copy" data-copy="stat-group">Copy HTML</button></header>
+  <header><h3>stat-group</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="stat-group" data-page aria-label="Copy stat-group as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="stat-group" aria-label="Copy stat-group HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="rounded-[var(--radius-box)] tune-border border-base-content/10 bg-base-100 overflow-hidden shadow-[var(--shadow-box)] flex divide-x divide-base-content/10">
   <div class="flex items-center justify-between gap-4 px-6 py-4">
     <div class="flex flex-col gap-1 min-w-0">
@@ -1587,7 +1616,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="indicator">
-  <header><h3>indicator</h3><button type="button" class="g-copy" data-copy="indicator">Copy HTML</button></header>
+  <header><h3>indicator</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="indicator" data-page aria-label="Copy indicator as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="indicator" aria-label="Copy indicator HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="relative inline-flex w-fit">
   <span class="absolute z-10 top-0 end-0 -translate-y-1/2 translate-x-1/2 inline-flex items-center justify-center whitespace-nowrap text-xs leading-none font-medium h-5 w-5 p-0 rounded-full tune-border bg-error text-error-content border-transparent">
     <span class="inline-flex items-center font-medium tune-border whitespace-nowrap rounded-[var(--radius-selector)] text-[0.625rem] leading-none px-1.5 py-0.5 gap-1 bg-error/15 text-error border-transparent"> 3 </span>
@@ -1605,7 +1634,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="positioning-map">
-  <header><h3>positioning-map</h3><button type="button" class="g-copy" data-copy="positioning-map">Copy HTML</button></header>
+  <header><h3>positioning-map</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="positioning-map" data-page aria-label="Copy positioning-map as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="positioning-map" aria-label="Copy positioning-map HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="positioning-map relative w-full min-h-[22rem] bg-base-100 text-base-content tune-border border-base-content/15 rounded-[var(--radius-box)] overflow-hidden">
   <div class="absolute inset-[8%] pointer-events-none" style="background-image:linear-gradient(to right, transparent calc(50% - 0.5px), color-mix(in oklab, var(--color-base-content) 16%, transparent) calc(50% - 0.5px), color-mix(in oklab, var(--color-base-content) 16%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px)),linear-gradient(to bottom, transparent calc(50% - 0.5px), color-mix(in oklab, var(--color-base-content) 16%, transparent) calc(50% - 0.5px), color-mix(in oklab, var(--color-base-content) 16%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px)),linear-gradient(to right, color-mix(in oklab, var(--color-base-content) 6%, transparent) 1px, transparent 1px),linear-gradient(to bottom, color-mix(in oklab, var(--color-base-content) 6%, transparent) 1px, transparent 1px);background-size:100% 100%,100% 100%,12.5% 12.5%,12.5% 12.5%;background-position:center,center,0 0,0 0;"></div>
   <span class="absolute text-[10px] uppercase tracking-[0.14em] font-medium text-base-content/45 pointer-events-none select-none left-2.5 top-3 [writing-mode:vertical-rl] rotate-180">simple</span>
@@ -1674,7 +1703,7 @@
 </article></div>
 <h2 id="g-feedback">Feedback</h2><div class="g-grid">
 <article class="g-card" id="alert">
-  <header><h3>alert</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="alert">Copy HTML</button></header>
+  <header><h3>alert</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="alert" data-page aria-label="Copy alert as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="alert" aria-label="Copy alert HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-[var(--px-field-md)] text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition="">
   <div class="shrink-0 mt-0.5 text-success">
     <svg class="w-[1.25em] h-[1.25em]" viewBox="0 0 24 24">
@@ -1718,7 +1747,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="progress">
-  <header><h3>progress</h3><button type="button" class="g-copy" data-copy="progress">Copy HTML</button></header>
+  <header><h3>progress</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="progress" data-page aria-label="Copy progress as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="progress" aria-label="Copy progress HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="w-full flex flex-col gap-1" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
   <div class="w-full bg-base-300 rounded-full overflow-hidden h-3">
     <div class="h-full rounded-full bg-ink-neutral transition-[width] duration-300 ease-out" style="width: 60%"></div>
@@ -1734,7 +1763,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="skeleton">
-  <header><h3>skeleton</h3><button type="button" class="g-copy" data-copy="skeleton">Copy HTML</button></header>
+  <header><h3>skeleton</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="skeleton" data-page aria-label="Copy skeleton as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="skeleton" aria-label="Copy skeleton HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="animate-pulse bg-base-300 rounded w-full h-4 h-4 w-48" aria-hidden="true"></div>
 </div>
   
@@ -1742,7 +1771,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="spinner">
-  <header><h3>spinner</h3><button type="button" class="g-copy" data-copy="spinner">Copy HTML</button></header>
+  <header><h3>spinner</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="spinner" data-page aria-label="Copy spinner as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="spinner" aria-label="Copy spinner HTML">Copy HTML</button></span></header>
   <div class="g-stage"><span data-pinion class="spinner spinner-spinner spinner-md text-primary" aria-label="Loading..."></span>
 </div>
   
@@ -1750,7 +1779,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="notification-system">
-  <header><h3>notification-system</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="notification-system">Copy HTML</button></header>
+  <header><h3>notification-system</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="notification-system" data-page aria-label="Copy notification-system as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="notification-system" aria-label="Copy notification-system HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion>
   <div x-data="{
         notifications: [],
@@ -1915,7 +1944,7 @@
 </article></div>
 <h2 id="g-navigation">Navigation</h2><div class="g-grid">
 <article class="g-card" id="tabs">
-  <header><h3>tabs</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="tabs">Copy HTML</button></header>
+  <header><h3>tabs</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="tabs" data-page aria-label="Copy tabs as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="tabs" aria-label="Copy tabs HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion x-data="{ activeTab: null }" x-init="if (!activeTab) { activeTab = $el.querySelector('[data-pn-tab]')?.dataset.pnTab ?? null }" class="w-full flex flex-wrap items-stretch gap-0 after:content-[&quot;&quot;] after:order-0 after:flex-1 after:border-b after:border-base-300 after:self-stretch" role="tablist">
   <button type="button" role="tab" data-pn-tab="overview" x-bind:aria-selected="activeTab === $el.dataset.pnTab" x-bind:class="activeTab === $el.dataset.pnTab ? 'text-primary border-b-2 border-primary' : 'text-base-content/60 hover:text-base-content border-b-2 border-transparent'" class="order-0 relative inline-flex items-center font-medium transition-colors cursor-pointer whitespace-nowrap h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)]" x-on:click="activeTab = $el.dataset.pnTab"> Overview </button>
   <div data-pn-tab="overview" role="tabpanel" class="order-1 basis-full mt-sm" x-show="activeTab === $el.dataset.pnTab" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-cloak>
@@ -1941,7 +1970,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="menu-item">
-  <header><h3>menu-item</h3><button type="button" class="g-copy" data-copy="menu-item">Copy HTML</button></header>
+  <header><h3>menu-item</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="menu-item" data-page aria-label="Copy menu-item as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="menu-item" aria-label="Copy menu-item HTML">Copy HTML</button></span></header>
   <div class="g-stage"><a data-pinion class="w-full flex items-center gap-2 transition-colors min-h-[var(--h-field-sm)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] bg-primary/10 text-primary font-medium" href="#home"> Dashboard </a>
 </div>
   
@@ -1949,7 +1978,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="menu-divider">
-  <header><h3>menu-divider</h3><button type="button" class="g-copy" data-copy="menu-divider">Copy HTML</button></header>
+  <header><h3>menu-divider</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="menu-divider" data-page aria-label="Copy menu-divider as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="menu-divider" aria-label="Copy menu-divider HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion>
   <a class="w-full flex items-center gap-2 transition-colors min-h-[var(--h-field-sm)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] text-base-content hover:bg-base-200 cursor-pointer" href="#a"> Profile </a>
   <div role="separator" class="my-1 border-t border-base-content/10"></div>
@@ -1965,7 +1994,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="dropdown">
-  <header><h3>dropdown</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="dropdown">Copy HTML</button></header>
+  <header><h3>dropdown</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="dropdown" data-page aria-label="Copy dropdown as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="dropdown" aria-label="Copy dropdown HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion x-data="{ open: false }" @click.outside="open = false" @keydown.escape.window="open = false" class="relative inline-block w-fit">
   <button type="button" @click="open = !open" class="inline-flex items-center justify-center gap-1.5 font-medium whitespace-nowrap transition-colors rounded-[var(--radius-field)] border-[length:var(--border)] border-base-300 bg-base-100 text-base-content hover:bg-base-200 cursor-pointer h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)]"> Account <svg class="w-4 h-4 transition-transform" :class="open &amp;&amp; 'rotate-180'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
@@ -1991,7 +2020,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="breadcrumb">
-  <header><h3>breadcrumb</h3><button type="button" class="g-copy" data-copy="breadcrumb">Copy HTML</button></header>
+  <header><h3>breadcrumb</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="breadcrumb" data-page aria-label="Copy breadcrumb as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="breadcrumb" aria-label="Copy breadcrumb HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="overflow-x-auto">
   <ul class="flex items-center flex-nowrap list-none [&amp;_li&gt;a]:inline-flex [&amp;_li&gt;a]:items-center [&amp;_li&gt;a]:gap-1 [&amp;_li&gt;span]:inline-flex [&amp;_li&gt;span]:items-center [&amp;_li&gt;span]:gap-1 [&amp;_li+li]:before:content-['›'] [&amp;_li+li]:before:mx-2 [&amp;_li+li]:before:opacity-40">
     <li>
@@ -2023,7 +2052,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="sidebar">
-  <header><h3>sidebar</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="sidebar">Copy HTML</button></header>
+  <header><h3>sidebar</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="sidebar" data-page aria-label="Copy sidebar as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="sidebar" aria-label="Copy sidebar HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion x-data="{ open: false }" x-on:open-sidebar-menu.window="open = true" x-on:close-sidebar-menu.window="open = false">
   <div @click="open = true" class="cursor-pointer">
     <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-transparent text-base-content border-base-content/10 hover:bg-base-content hover:text-base-100 hover:border-transparent focus-visible:ring-base-content cursor-pointer"> Open menu </button>
@@ -2067,7 +2096,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="stepper">
-  <header><h3>stepper</h3><button type="button" class="g-copy" data-copy="stepper">Copy HTML</button></header>
+  <header><h3>stepper</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="stepper" data-page aria-label="Copy stepper as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="stepper" aria-label="Copy stepper HTML">Copy HTML</button></span></header>
   <div class="g-stage"><ol data-pinion class="flex items-start gap-2 w-full">
   <li class="flex flex-col items-center shrink-0">
     <div class="w-9 h-9 rounded-full border-2 shrink-0 flex items-center justify-center text-sm font-semibold transition-colors bg-primary border-transparent text-primary-content">
@@ -2125,7 +2154,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="pagination">
-  <header><h3>pagination</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="pagination">Copy HTML</button></header>
+  <header><h3>pagination</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="pagination" data-page aria-label="Copy pagination as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="pagination" aria-label="Copy pagination HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion x-data="{
         current: 2,
         last: 9,
@@ -2203,7 +2232,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="pagination-simple">
-  <header><h3>pagination-simple</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="pagination-simple">Copy HTML</button></header>
+  <header><h3>pagination-simple</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="pagination-simple" data-page aria-label="Copy pagination-simple as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="pagination-simple" aria-label="Copy pagination-simple HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion x-data="{
         current: 2,
         last: 9,
@@ -2281,7 +2310,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="lang-switcher">
-  <header><h3>lang-switcher</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="lang-switcher">Copy HTML</button></header>
+  <header><h3>lang-switcher</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="lang-switcher" data-page aria-label="Copy lang-switcher as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="lang-switcher" aria-label="Copy lang-switcher HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="flex justify-end">
   <div class="tune-exempt relative inline-flex items-center gap-2" x-data="{ open: false }" x-on:click.outside="open = false" x-on:keydown.escape.window="open = false">
     <label class="text-xs font-medium text-base-content/60">Lang</label>
@@ -2344,7 +2373,7 @@
 </article></div>
 <h2 id="g-overlay">Overlay</h2><div class="g-grid">
 <article class="g-card" id="modal">
-  <header><h3>modal</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="modal">Copy HTML</button></header>
+  <header><h3>modal</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="modal" data-page aria-label="Copy modal as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="modal" aria-label="Copy modal HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion x-data="{ open: false }" x-on:open-modal-confirm.window="open = true" x-on:close-modal-confirm.window="open = false">
   <div @click="open = true" class="cursor-pointer">
     <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-error text-error-content border-transparent hover:bg-error/90 focus-visible:ring-error cursor-pointer"> Delete </button>
@@ -2404,7 +2433,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="tooltip">
-  <header><h3>tooltip</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="tooltip">Copy HTML</button></header>
+  <header><h3>tooltip</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="tooltip" data-page aria-label="Copy tooltip as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="tooltip" aria-label="Copy tooltip HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion x-data="{ open: false }" x-on:mouseenter="open = true" x-on:mouseleave="open = false" x-on:focusin="open = true" x-on:focusout="open = false" class="relative inline-block w-fit">
   <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-transparent text-base-content border-base-content/10 hover:bg-base-content hover:text-base-100 hover:border-transparent focus-visible:ring-base-content cursor-pointer"> Hover me </button>
   <div x-show="open" x-cloak role="tooltip" x-transition.opacity.duration.100ms="" class="absolute z-50 pointer-events-none whitespace-nowrap max-w-xs px-2 py-1 text-xs rounded-[var(--radius-field)] tune-border bottom-full left-1/2 -translate-x-1/2 mb-2 bg-base-100 text-base-content border-base-300">
@@ -2422,7 +2451,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="popover">
-  <header><h3>popover</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="popover">Copy HTML</button></header>
+  <header><h3>popover</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="popover" data-page aria-label="Copy popover as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="popover" aria-label="Copy popover HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion x-data="{ open: false }" @keydown.escape.window="open = false" class="relative inline-block w-fit">
   <div x-on:click="open = !open" x-on:click.outside="open = false" class="inline-block cursor-pointer">
     <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-transparent text-base-content border-base-content/10 hover:bg-base-content hover:text-base-100 hover:border-transparent focus-visible:ring-base-content cursor-pointer"> Help </button>
@@ -2447,7 +2476,7 @@
 </article></div>
 <h2 id="g-look-page">Look &amp; page</h2><div class="g-grid">
 <article class="g-card" id="theme-switcher">
-  <header><h3>theme-switcher</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="theme-switcher">Copy HTML</button></header>
+  <header><h3>theme-switcher</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="theme-switcher" data-page aria-label="Copy theme-switcher as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="theme-switcher" aria-label="Copy theme-switcher HTML">Copy HTML</button></span></header>
   <div class="g-stage"><button data-pinion x-data="{
         theme: document.documentElement.getAttribute('data-theme') || 'pinion',
         themes: JSON.parse('[\u0022pinion\u0022,\u0022pinion-dark\u0022]'),
@@ -2501,7 +2530,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="theme-tune-switcher">
-  <header><h3>theme-tune-switcher</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="theme-tune-switcher">Copy HTML</button></header>
+  <header><h3>theme-tune-switcher</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="theme-tune-switcher" data-page aria-label="Copy theme-tune-switcher as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="theme-tune-switcher" aria-label="Copy theme-tune-switcher HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="flex justify-end">
   <div class="tune-exempt relative inline-flex items-center gap-3" x-data="{
         theme: false ? (localStorage.getItem('pn-theme') || document.documentElement.dataset.theme || 'pinion') : (document.documentElement.dataset.theme || 'pinion'),
@@ -2815,7 +2844,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="settings-switcher">
-  <header><h3>settings-switcher</h3><span class="g-tag">uses pinion.js</span><button type="button" class="g-copy" data-copy="settings-switcher">Copy HTML</button></header>
+  <header><h3>settings-switcher</h3><span class="g-tag">uses pinion.js</span><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="settings-switcher" data-page aria-label="Copy settings-switcher as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="settings-switcher" aria-label="Copy settings-switcher HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="flex justify-end">
   <div class="tune-exempt relative" x-data="{
         theme: false ? (localStorage.getItem('pn-theme') || document.documentElement.dataset.theme || 'pinion') : (document.documentElement.dataset.theme || 'pinion'),
@@ -3087,7 +3116,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="backdrop">
-  <header><h3>backdrop</h3><button type="button" class="g-copy" data-copy="backdrop">Copy HTML</button></header>
+  <header><h3>backdrop</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="backdrop" data-page aria-label="Copy backdrop as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="backdrop" aria-label="Copy backdrop HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="relative isolate overflow-hidden h-40">
   <div class="pn-backdrop" data-pattern="grid" data-size="s" data-local="" aria-hidden="true"><i></i><i></i></div>
 </div>
@@ -3099,7 +3128,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="section-hero">
-  <header><h3>section-hero</h3><button type="button" class="g-copy" data-copy="section-hero">Copy HTML</button></header>
+  <header><h3>section-hero</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="section-hero" data-page aria-label="Copy section-hero as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="section-hero" aria-label="Copy section-hero HTML">Copy HTML</button></span></header>
   <div class="g-stage"><section data-pinion class="bg-base-100 py-4xl">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-3xl mx-auto flex flex-col items-center gap-2xl">
@@ -3121,7 +3150,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="skin-wall">
-  <header><h3>skin-wall</h3><button type="button" class="g-copy" data-copy="skin-wall">Copy HTML</button></header>
+  <header><h3>skin-wall</h3><span class="g-actions"><button type="button" class="g-copy g-quiet" data-copy="skin-wall" data-page aria-label="Copy skin-wall as a whole page">Whole page</button><button type="button" class="g-copy" data-copy="skin-wall" aria-label="Copy skin-wall HTML">Copy HTML</button></span></header>
   <div class="g-stage"><div data-pinion class="sw" aria-hidden="true" style="--sw-h:280px; --sw-card-w:320px; --sw-card-h:480px; --sw-gap:26px; --sw-angle:-12deg; --sw-cover:1.14; --sw-design-w:960px; --sw-scale:0.3333;">
   <div class="sw__wall">
     <div class="sw__col">
@@ -3739,7 +3768,7 @@
 </pre></details>
 </article>
 <article class="g-card" id="look-head">
-  <header><h3>look-head</h3><button type="button" class="g-copy" data-copy="look-head">Copy HTML</button></header>
+  <header><h3>look-head</h3><span class="g-actions"><button type="button" class="g-copy" data-copy="look-head" aria-label="Copy look-head HTML">Copy HTML</button></span></header>
   <p class="g-note">Goes in &lt;head&gt;. Remembers the visitor’s theme between visits.</p>
   <p class="g-note">Reads its defaults from Laravel config at render time.</p>
   <details><summary>Show HTML</summary><pre data-src="look-head">&lt;script&gt;
@@ -3784,7 +3813,9 @@
   document.addEventListener('click', async (e) => {
     const copy = e.target.closest('[data-copy]');
     if (copy) {
-      const text = document.querySelector('[data-src="' + copy.dataset.copy + '"]').textContent;
+      const source = (name) => document.querySelector('[data-src="' + name + '"]').textContent;
+      const html = source(copy.dataset.copy);
+      const text = 'page' in copy.dataset ? source('page').replace('  %COMPONENT%', () => html.trimEnd().replace(/^(?=.)/gm, '  ')) : html;
       try { await navigator.clipboard.writeText(text); } catch {
         const t = Object.assign(document.createElement('textarea'), { value: text }); // file:// has no clipboard API in some browsers
         document.body.append(t); t.select(); document.execCommand('copy'); t.remove();

@@ -1,8 +1,8 @@
 // dist/index.html — the page a developer opens first. Its own chrome is plain hand-written CSS
 // (g-*), on purpose: it is itself a non-Laravel, non-Tailwind page with components pasted in.
+import { HEAD, SITE, wholePage } from './release.mjs';
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const HEAD = `<link rel="stylesheet" href="pinion.css">
-<script defer src="pinion.js"></script>`;
 const LOOKS = [
   ['Default', '', ''], ['Dark', 'pinion-dark', 'default'], ['Editorial', 'atelier', 'editorial'],
   ['Brutal', 'pop', 'brutal'], ['Soft', 'macaron', 'plush'], ['Terminal', 'monokai-dark', 'tech'],
@@ -10,7 +10,7 @@ const LOOKS = [
 
 const card = ({ slug, note }, html, needsJs) => `
 <article class="g-card" id="${slug}">
-  <header><h3>${slug}</h3>${needsJs ? '<span class="g-tag">uses pinion.js</span>' : ''}<button type="button" class="g-copy" data-copy="${slug}">Copy HTML</button></header>
+  <header><h3>${slug}</h3>${needsJs ? '<span class="g-tag">uses pinion.js</span>' : ''}<span class="g-actions">${slug === 'look-head' ? '' : `<button type="button" class="g-copy g-quiet" data-copy="${slug}" data-page aria-label="Copy ${slug} as a whole page">Whole page</button>`}<button type="button" class="g-copy" data-copy="${slug}" aria-label="Copy ${slug} HTML">Copy HTML</button></span></header>
   ${slug === 'look-head' ? '<p class="g-note">Goes in &lt;head&gt;. Remembers the visitor’s theme between visits.</p>' : `<div class="g-stage">${html}</div>`}
   ${note ? `<p class="g-note">${esc(note)}</p>` : ''}
   <details><summary>Show HTML</summary><pre data-src="${slug}">${esc(html)}</pre></details>
@@ -25,8 +25,15 @@ export function gallery(components, snippets) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pinion UI — copy a component into any page</title>
-${HEAD}
+<title>Copy-paste HTML components, no build step — Pinion UI</title>
+<meta name="description" content="${components.length} components as plain HTML. Add two lines to your page, copy a component, paste it. No framework, no build step, no npm. MIT.">
+<link rel="canonical" href="${SITE}">
+<meta property="og:title" content="Copy-paste HTML components, no build step — Pinion UI">
+<meta property="og:url" content="${SITE}">
+<meta property="og:image" content="https://pinion-ui.dev/images/og.png">
+<link rel="icon" href="https://pinion-ui.dev/favicon.svg">
+<link rel="stylesheet" href="pinion.css">
+<script defer src="pinion.js"></script>
 <style>
   body { margin: 0; font: 16px/1.6 system-ui, sans-serif; background: var(--color-base-200); color: var(--color-base-content); }
   .g-wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 80px; }
@@ -37,7 +44,7 @@ ${HEAD}
   .g-steps b { display: block; margin-bottom: 6px; }
   .g-steps p { margin: 0 0 10px; font-size: 14px; }
   .g-wrap pre { margin: 0; padding: 12px; font: 12px/1.55 ui-monospace, Menlo, monospace; background: var(--color-base-200); border-radius: 6px; overflow: auto; max-height: 320px; }
-  .g-steps pre { white-space: pre-wrap; }
+  .g-steps pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .g-bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 10px 0; background: var(--color-base-200); border-bottom: 1px solid var(--color-base-300); }
   .g-bar nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-left: auto; font-size: 14px; }
   .g-bar nav a { color: inherit; }
@@ -48,10 +55,16 @@ ${HEAD}
   .g-wrap h2 { font-size: 22px; margin: 44px 0 14px; scroll-margin-top: 70px; }
   .g-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
   .g-card { background: var(--color-base-100); border: 1px solid var(--color-base-300); border-radius: 10px; min-width: 0; scroll-margin-top: 70px; }
-  .g-card > header { display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--color-base-300); }
+  .g-card > header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--color-base-300); }
   .g-card h3 { margin: 0; font: 600 14px/1.3 ui-monospace, Menlo, monospace; }
   .g-tag { font-size: 11px; opacity: .7; white-space: nowrap; }
-  .g-copy { margin-left: auto; background: var(--color-primary); color: var(--color-primary-content); border-color: transparent; white-space: nowrap; }
+  .g-actions { margin-left: auto; display: flex; gap: 6px; }
+  .g-copy { background: var(--color-primary); color: var(--color-primary-content); border-color: transparent; white-space: nowrap; }
+  .g-copy.g-quiet { background: var(--color-base-100); color: inherit; border-color: var(--color-base-300); }
+  .g-row { margin: 10px 0 0 !important; }
+  .g-top { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 28px; font-size: 14px; }
+  .g-top a { color: inherit; }
+  .g-top a:first-child { font-weight: 700; text-decoration: none; margin-right: auto; }
   .g-stage { padding: 22px 16px; }
   .g-note { margin: 0; padding: 0 16px 12px; font-size: 13px; }
   .g-card > .g-note:nth-child(2) { padding-top: 16px; }
@@ -63,13 +76,15 @@ ${HEAD}
 </head>
 <body>
 <div class="g-wrap">
+  <nav class="g-top"><a href="https://pinion-ui.dev/en">Pinion UI</a><a href="https://github.com/sparrowhawk-labs/pinion-ui/tree/main/packages/pinion-ui-html#readme">Guide and limits</a><a href="https://github.com/sparrowhawk-labs/pinion-ui">GitHub</a></nav>
   <h1>Copy a component. Paste it into any page.</h1>
-  <p class="g-lead">Pinion UI as plain HTML. No framework, no build step, no npm. One stylesheet, one script, ${components.length} components.</p>
-  <ol class="g-steps">
-    <li><b>1. Add two lines to your &lt;head&gt;</b><p>Put <a href="pinion.css" download>pinion.css</a> and <a href="pinion.js" download>pinion.js</a> next to your page.</p><pre data-src="head">${esc(HEAD)}</pre><p style="margin-top:10px"><button type="button" class="g-copy" data-copy="head">Copy two lines</button></p></li>
-    <li><b>2. Copy a component below</b><p>Press “Copy HTML”, paste it anywhere in your &lt;body&gt;, then change the words. Keep the <code>data-pinion</code> attribute: it is what turns the styles on.</p></li>
-    <li><b>3. Change the whole look (optional)</b><p>Two attributes restyle every component. Try the buttons below.</p><pre id="g-attrs">&lt;html&gt;</pre></li>
-  </ol>
+  <p class="g-lead">${components.length} components as plain HTML. No framework, no build step, no npm. Free, MIT.</p>
+  <ul class="g-steps">
+    <li><b>New page</b><p>Copy a page with working tabs, paste it into an empty file named <code>index.html</code>, and open that file.</p><p><button type="button" class="g-copy" data-copy="tabs" data-page>Copy a starter page</button></p><p>For another component, press <strong>Whole page</strong> on it below.</p></li>
+    <li><b>Page you already have</b><p>Add these two lines to your <code>&lt;head&gt;</code>. Then press <strong>Copy HTML</strong> on any component and paste it into your <code>&lt;body&gt;</code>.</p><pre data-src="head">${esc(HEAD)}</pre><p class="g-row"><button type="button" class="g-copy" data-copy="head">Copy two lines</button></p></li>
+    <li><b>Change the whole look (optional)</b><p>Two attributes restyle every component. Press the buttons below to see it.</p><pre id="g-attrs">&lt;html&gt;</pre></li>
+  </ul>
+  <pre data-src="page" hidden>${esc(wholePage('%COMPONENT%'))}</pre>
   <div class="g-bar">
     <div class="g-look" role="group" aria-label="Look">${LOOKS.map(([n, th, tu], i) => `<button type="button" data-theme-to="${th}" data-tune-to="${tu}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>
     <nav>${groups.map((g) => `<a href="#g-${anchor(g)}">${g.replace('&', '&amp;')}</a>`).join('')}</nav>
@@ -80,7 +95,9 @@ ${HEAD}
   document.addEventListener('click', async (e) => {
     const copy = e.target.closest('[data-copy]');
     if (copy) {
-      const text = document.querySelector('[data-src="' + copy.dataset.copy + '"]').textContent;
+      const source = (name) => document.querySelector('[data-src="' + name + '"]').textContent;
+      const html = source(copy.dataset.copy);
+      const text = 'page' in copy.dataset ? source('page').replace('  %COMPONENT%', () => html.trimEnd().replace(/^(?=.)/gm, '  ')) : html;
       try { await navigator.clipboard.writeText(text); } catch {
         const t = Object.assign(document.createElement('textarea'), { value: text }); // file:// has no clipboard API in some browsers
         document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
@@ -103,20 +120,4 @@ ${HEAD}
 `;
 }
 
-export const starter = (snippets) => `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My page</title>
-  <link rel="stylesheet" href="pinion.css">
-  <script defer src="pinion.js"></script>
-</head>
-<body>
-  <h1>My page</h1>
-
-  <!-- Pasted from index.html. Change the words, keep data-pinion. -->
-${snippets.tabs.trimEnd().split('\n').map((l) => `  ${l}`).join('\n')}
-</body>
-</html>
-`;
+export const starter = (snippets) => wholePage(snippets.tabs);
