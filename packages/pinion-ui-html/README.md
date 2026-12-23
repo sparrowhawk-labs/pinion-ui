@@ -84,7 +84,7 @@ Buttons, tabs, checkboxes and everything else that says `primary` in its HTML fo
 }
 ```
 
-**One component.** Replace the color word everywhere in its HTML: `success` → `primary` turns the green alert into your brand color,
+**One component.** Replace the color word everywhere in its HTML, also inside longer names such as `bg-solid-primary`: `success` → `primary` turns the green alert into your brand color,
 `primary` → `error` makes a button red. The words are `primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning` and `error`.
 
 **Text, lines and backgrounds** are `--color-base-content`, `--color-base-300` and `--color-base-100`. Set them the same way.
@@ -98,6 +98,7 @@ The questions of an accordion are plain text, so they use `--color-base-content`
   Alpine.js is already inside it, so do not add Alpine yourself. If JavaScript is off or the script fails to load, accordion and tab content is shown in full.
 - **Size:** 50 KB CSS and 29 KB JS, gzipped, for everything.
 - **FAQ:** `accordion` keeps one answer open at a time and needs `pinion.js`. `collapse` (one per question) needs no JS. Both are fine.
+- **A notice or a banner** is `alert`. A message that appears and goes away is `notification-system`.
 - **Space around a component** is yours to add, for example `style="margin-top: 24px"`.
 - **Font:** components use your page's font.
 - **Change the look** with two attributes on `<html>`, for example `data-theme="atelier" data-tune="editorial"`.
@@ -122,11 +123,12 @@ The questions of an accordion are plain text, so they use `--color-base-content`
 
 `confirm` is the name of the modal in the snippet. For a second modal on the page, paste it again and replace every `confirm` in it
 with another word, for example `logout`. Its events are then `open-modal-logout` and `logout-yes`.
+Then change the title, the text and the two button labels. To make its red button your brand color, replace `error` with `primary`.
 
 ### Ask before deleting a table row
 
 1. Paste the `modal` snippet at the end of your `<body>`, outside the table.
-   Delete its first inner block, `<div @click="open = true"> … </div>`: that is the demo button, and you have your own.
+   Delete its first inner block, `<div @click="open = true" class="cursor-pointer"> … </div>`: that is the demo button, and you have your own.
 2. Your table and script. One modal serves every row; the title takes the name from the first cell.
 
    ```html
@@ -146,6 +148,7 @@ with another word, for example `logout`. Its events are then `open-modal-logout`
    ```
 
 The table and buttons here are yours, so they keep your page's look. Use the `table` and `button` snippets if you want them to match.
+The `table` snippet has two columns. For a third, copy one `<th>` and one `<td>` per row, and put the button in that `<td>`.
 
 ## Limits
 
