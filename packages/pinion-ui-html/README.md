@@ -96,4 +96,4 @@ Most tunes name a Google Font. Load it yourself if you want it; without it the p
 
 `npm run build` expands the Blade components (needs a Laravel app with pinion-ui; set `PINION_APP`).
 `npm test` opens every component in a browser: look against the Laravel build, behavior with and without JS,
-inside a Bootstrap page and a hand-styled page, in React and in Vue. Results: `test/results.json`.
+inside a Bootstrap page and a hand-styled page, in React and in Vue. Results: `test/RESULTS.md`.
