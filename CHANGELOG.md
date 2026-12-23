@@ -16,6 +16,7 @@ For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.m
   - Not affected: lines you wrote yourself, `prompt`, `title`, and text you had already passed through `e()`.
   - A side effect of the same bug is fixed too: `cat <file>` used to lose its `<file>`.
   - If you passed text through `e()` to work around this, remove it: `&lt;` is now shown as `&lt;`.
+  - Plain HTML: the fix is in the HTML you pasted, not in `pinion.js`. Copy the component again.
   - Until you update: `'text' => e($text)` in Laravel.
 
 ### Fixed
