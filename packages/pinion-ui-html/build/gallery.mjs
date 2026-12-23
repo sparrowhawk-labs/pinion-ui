@@ -1,0 +1,122 @@
+// dist/index.html — the page a developer opens first. Its own chrome is plain hand-written CSS
+// (g-*), on purpose: it is itself a non-Laravel, non-Tailwind page with components pasted in.
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const HEAD = `<link rel="stylesheet" href="pinion.css">
+<script defer src="pinion.js"></script>`;
+const LOOKS = [
+  ['Default', '', ''], ['Dark', 'pinion-dark', 'default'], ['Editorial', 'atelier', 'editorial'],
+  ['Brutal', 'pop', 'brutal'], ['Soft', 'macaron', 'plush'], ['Terminal', 'monokai-dark', 'tech'],
+];
+
+const card = ({ slug, note }, html, needsJs) => `
+<article class="g-card" id="${slug}">
+  <header><h3>${slug}</h3>${needsJs ? '<span class="g-tag">uses pinion.js</span>' : ''}<button type="button" class="g-copy" data-copy="${slug}">Copy HTML</button></header>
+  ${slug === 'look-head' ? '<p class="g-note">Goes in &lt;head&gt;. Remembers the visitor’s theme between visits.</p>' : `<div class="g-stage">${html}</div>`}
+  ${note ? `<p class="g-note">${esc(note)}</p>` : ''}
+  <details><summary>Show HTML</summary><pre data-src="${slug}">${esc(html)}</pre></details>
+</article>`;
+
+export function gallery(components, snippets) {
+  const groups = [...new Set(components.map((c) => c.group))];
+  const needsJs = (slug) => /\sx-data/.test(snippets[slug]);
+  const anchor = (g) => g.toLowerCase().replace(/[^a-z]+/g, '-');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinion UI — copy a component into any page</title>
+${HEAD}
+<style>
+  body { margin: 0; font: 16px/1.6 system-ui, sans-serif; background: var(--color-base-200); color: var(--color-base-content); }
+  .g-wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 80px; }
+  .g-wrap > h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 8px; text-wrap: balance; }
+  .g-lead { margin: 0 0 32px; max-width: 60ch; opacity: .75; }
+  .g-steps { list-style: none; padding: 0; margin: 0 0 40px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .g-steps li { background: var(--color-base-100); border: 1px solid var(--color-base-300); border-radius: 10px; padding: 18px; min-width: 0; }
+  .g-steps b { display: block; margin-bottom: 6px; }
+  .g-steps p { margin: 0 0 10px; font-size: 14px; }
+  .g-wrap pre { margin: 0; padding: 12px; font: 12px/1.55 ui-monospace, Menlo, monospace; background: var(--color-base-200); border-radius: 6px; overflow: auto; max-height: 320px; }
+  .g-steps pre { white-space: pre-wrap; }
+  .g-bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 10px 0; background: var(--color-base-200); border-bottom: 1px solid var(--color-base-300); }
+  .g-bar nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-left: auto; font-size: 14px; }
+  .g-bar nav a { color: inherit; }
+  @media (max-width: 600px) { .g-bar { position: static; } }
+  .g-look { display: flex; flex-wrap: wrap; gap: 6px; }
+  .g-look button, .g-copy { font: 600 13px/1 system-ui, sans-serif; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--color-base-300); background: var(--color-base-100); color: inherit; cursor: pointer; }
+  .g-look button[aria-pressed=true] { background: var(--color-base-content); color: var(--color-base-100); }
+  .g-wrap h2 { font-size: 22px; margin: 44px 0 14px; scroll-margin-top: 70px; }
+  .g-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
+  .g-card { background: var(--color-base-100); border: 1px solid var(--color-base-300); border-radius: 10px; min-width: 0; scroll-margin-top: 70px; }
+  .g-card > header { display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--color-base-300); }
+  .g-card h3 { margin: 0; font: 600 14px/1.3 ui-monospace, Menlo, monospace; }
+  .g-tag { font-size: 11px; opacity: .7; white-space: nowrap; }
+  .g-copy { margin-left: auto; background: var(--color-primary); color: var(--color-primary-content); border-color: transparent; white-space: nowrap; }
+  .g-stage { padding: 22px 16px; }
+  .g-note { margin: 0; padding: 0 16px 12px; font-size: 13px; }
+  .g-card > .g-note:nth-child(2) { padding-top: 16px; }
+  .g-card details { border-top: 1px solid var(--color-base-300); padding: 8px 16px 12px; font-size: 13px; }
+  .g-card summary { cursor: pointer; }
+  .g-card pre { margin-top: 8px; }
+  [id="skin-wall"], [id="section-hero"], [id="theme-tune-switcher"], [id="pagination"] { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<div class="g-wrap">
+  <h1>Copy a component. Paste it into any page.</h1>
+  <p class="g-lead">Pinion UI as plain HTML. No framework, no build step, no npm. One stylesheet, one script, ${components.length} components.</p>
+  <ol class="g-steps">
+    <li><b>1. Add two lines to your &lt;head&gt;</b><p>Put <a href="pinion.css" download>pinion.css</a> and <a href="pinion.js" download>pinion.js</a> next to your page.</p><pre data-src="head">${esc(HEAD)}</pre><p style="margin-top:10px"><button type="button" class="g-copy" data-copy="head">Copy two lines</button></p></li>
+    <li><b>2. Copy a component below</b><p>Press “Copy HTML”, paste it anywhere in your &lt;body&gt;, then change the words. Keep the <code>data-pinion</code> attribute: it is what turns the styles on.</p></li>
+    <li><b>3. Change the whole look (optional)</b><p>Two attributes restyle every component. Try the buttons below.</p><pre id="g-attrs">&lt;html&gt;</pre></li>
+  </ol>
+  <div class="g-bar">
+    <div class="g-look" role="group" aria-label="Look">${LOOKS.map(([n, th, tu], i) => `<button type="button" data-theme-to="${th}" data-tune-to="${tu}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>
+    <nav>${groups.map((g) => `<a href="#g-${anchor(g)}">${g.replace('&', '&amp;')}</a>`).join('')}</nav>
+  </div>
+  ${groups.map((g) => `<h2 id="g-${anchor(g)}">${g.replace('&', '&amp;')}</h2><div class="g-grid">${components.filter((c) => c.group === g).map((c) => card(c, snippets[c.slug], needsJs(c.slug))).join('')}</div>`).join('\n')}
+</div>
+<script>
+  document.addEventListener('click', async (e) => {
+    const copy = e.target.closest('[data-copy]');
+    if (copy) {
+      const text = document.querySelector('[data-src="' + copy.dataset.copy + '"]').textContent;
+      try { await navigator.clipboard.writeText(text); } catch {
+        const t = Object.assign(document.createElement('textarea'), { value: text }); // file:// has no clipboard API in some browsers
+        document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      const before = copy.dataset.label ??= copy.textContent;
+      copy.textContent = 'Copied';
+      setTimeout(() => { copy.textContent = before; }, 1200);
+    }
+    const look = e.target.closest('[data-theme-to]');
+    if (look) {
+      const { themeTo, tuneTo } = look.dataset, root = document.documentElement;
+      if (themeTo) { root.dataset.theme = themeTo; root.dataset.tune = tuneTo; } else { delete root.dataset.theme; delete root.dataset.tune; }
+      document.querySelectorAll('[data-theme-to]').forEach((b) => b.setAttribute('aria-pressed', b === look));
+      document.getElementById('g-attrs').textContent = themeTo ? '<html data-theme="' + themeTo + '" data-tune="' + tuneTo + '">' : '<html>';
+    }
+  });
+</script>
+</body>
+</html>
+`;
+}
+
+export const starter = (snippets) => `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My page</title>
+  <link rel="stylesheet" href="pinion.css">
+  <script defer src="pinion.js"></script>
+</head>
+<body>
+  <h1>My page</h1>
+
+  <!-- Pasted from index.html. Change the words, keep data-pinion. -->
+${snippets.tabs.trimEnd().split('\n').map((l) => `  ${l}`).join('\n')}
+</body>
+</html>
+`;

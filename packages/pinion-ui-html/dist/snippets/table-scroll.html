@@ -1,0 +1,57 @@
+<div data-pinion x-data="{
+        canScrollLeft: false,
+        canScrollRight: false,
+        container: null,
+        observer: null,
+        init() {
+            this.container = this.$refs.scrollContainer;
+            this.checkScroll();
+            this.container.addEventListener('scroll', () =&gt; this.checkScroll(), { passive: true });
+            this.observer = new ResizeObserver(() =&gt; this.checkScroll());
+            this.observer.observe(this.container);
+            for (const child of this.container.children) this.observer.observe(child);
+        },
+        destroy() { this.observer?.disconnect(); },
+        checkScroll() {
+            if (!this.container) return;
+            const { scrollLeft, scrollWidth, clientWidth } = this.container;
+            this.canScrollLeft = scrollLeft &gt; 1;
+            this.canScrollRight = scrollLeft &lt; scrollWidth - clientWidth - 1;
+        },
+        scrollTo(direction) {
+            const amount = this.container.clientWidth * 0.6;
+            this.container.scrollBy({
+                left: direction === 'left' ? -amount : amount,
+                behavior: 'smooth',
+            });
+        },
+    }" class="relative">
+  <div x-show="canScrollLeft" x-cloak class="absolute top-0 bottom-0 w-10 pointer-events-none bg-gradient-to-r from-base-100 via-base-100/90 to-transparent left-0" x-transition.opacity.duration.150ms=""></div>
+  <button type="button" x-show="canScrollLeft" x-cloak x-transition.opacity.duration.150ms="" @click="scrollTo('left')" class="absolute top-0 bottom-0 left-0 z-10 flex items-center justify-center w-10 cursor-pointer focus:outline-none" aria-label="Scroll previous">
+    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-base-100 hover:bg-base-200 transition-colors shadow-[var(--shadow-box)] border border-base-content/10">
+      <svg class="w-4 h-4 text-base-content/70" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m15 5l-6 7l6 7"></path>
+      </svg>
+    </span>
+  </button>
+  <div x-show="canScrollRight" x-cloak class="absolute top-0 bottom-0 w-10 pointer-events-none bg-gradient-to-l from-base-100 via-base-100/90 to-transparent right-0" x-transition.opacity.duration.150ms=""></div>
+  <button type="button" x-show="canScrollRight" x-cloak x-transition.opacity.duration.150ms="" @click="scrollTo('right')" class="absolute top-0 bottom-0 right-0 z-10 flex items-center justify-center w-10 cursor-pointer focus:outline-none" aria-label="Scroll next">
+    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-base-100 hover:bg-base-200 transition-colors shadow-[var(--shadow-box)] border border-base-content/10">
+      <svg class="w-4 h-4 text-base-content/70" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m9 5l6 7l-6 7"></path>
+      </svg>
+    </span>
+  </button>
+  <div x-ref="scrollContainer" class="overflow-x-auto">
+    <table class="w-[900px] text-sm">
+      <tbody>
+        <tr>
+          <td>One</td>
+          <td>Two</td>
+          <td>Three</td>
+          <td>Four</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

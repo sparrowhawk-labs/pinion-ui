@@ -1,0 +1,19 @@
+<div data-pinion class="flex gap-xs rounded-[var(--radius-box)] min-h-[var(--h-field-md)] px-[var(--px-field-md)] py-[var(--px-field-md)] text-[length:var(--text-field-md)] bg-base-100 text-base-content tune-border border-base-content/10 border-l-4 border-l-success" role="alert" x-data="{ show: true }" x-show="show" x-transition="">
+  <div class="shrink-0 mt-0.5 text-success">
+    <svg class="w-[1.25em] h-[1.25em]" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path stroke-linecap="round" stroke-linejoin="round" d="m8.5 12.5l2 2l5-5"></path>
+      </g>
+    </svg>
+  </div>
+  <div class="flex-1">
+    <p class="font-semibold ">Saved</p>
+    <div class="mt-1 "> Your changes are live. </div>
+  </div>
+  <button type="button" class="shrink-0 opacity-60 hover:opacity-100 transition-opacity cursor-pointer" @click="show = false" aria-label="Close">
+    <svg class="w-[1em] h-[1em]" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m18 6l-12 12M6 6l12 12"></path>
+    </svg>
+  </button>
+</div>

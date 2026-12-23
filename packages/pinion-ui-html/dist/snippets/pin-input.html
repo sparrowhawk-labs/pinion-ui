@@ -1,0 +1,50 @@
+<div data-pinion class="w-full" x-data="{
+        digits: Array.from({ length: 4 }, (_, i) =&gt; ([])[i] ?? ''),
+        get combined() { return this.digits.join(''); },
+        normalize(c) {
+            if (!c) return '';
+            const ch = c.slice(-1);
+            return /[0-9]/.test(ch) ? ch : '';
+        },
+        onInput(idx, e) {
+            const ch = this.normalize(e.target.value);
+            this.digits[idx] = ch;
+            if (ch &amp;&amp; idx &lt; this.digits.length - 1) {
+                this.$nextTick(() =&gt; this.$refs['pin' + (idx + 1)]?.focus());
+            }
+        },
+        onKeydown(idx, e) {
+            if (e.key === 'Backspace' &amp;&amp; !this.digits[idx] &amp;&amp; idx &gt; 0) {
+                this.$refs['pin' + (idx - 1)]?.focus();
+            } else if (e.key === 'ArrowLeft' &amp;&amp; idx &gt; 0) {
+                e.preventDefault();
+                this.$refs['pin' + (idx - 1)]?.focus();
+            } else if (e.key === 'ArrowRight' &amp;&amp; idx &lt; this.digits.length - 1) {
+                e.preventDefault();
+                this.$refs['pin' + (idx + 1)]?.focus();
+            }
+        },
+        onPaste(e) {
+            e.preventDefault();
+            const txt = (e.clipboardData?.getData('text') || '').trim();
+            const chars = Array.from(txt).map(c =&gt; this.normalize(c)).filter(c =&gt; c);
+            for (let i = 0; i &lt; this.digits.length; i++) {
+                this.digits[i] = chars[i] ?? '';
+            }
+            let lastFilled = -1;
+            for (let i = 0; i &lt; this.digits.length; i++) {
+                if (this.digits[i]) lastFilled = i;
+            }
+            const target = lastFilled === this.digits.length - 1 ? lastFilled : Math.min(lastFilled + 1, this.digits.length - 1);
+            if (target &gt;= 0) this.$nextTick(() =&gt; this.$refs['pin' + target]?.focus());
+        },
+    }">
+  <label class="block mb-1.5 text-[length:var(--text-field-sm)] font-medium text-base-content"> Code </label>
+  <div class="flex items-center gap-2">
+    <input type="text" x-model="digits[0]" x-ref="pin0" pattern="[0-9]" inputmode="numeric" maxlength="1" autocomplete="one-time-code" x-on:input="onInput(0, $event)" x-on:keydown="onKeydown(0, $event)" x-on:paste="onPaste($event)" aria-label="Digit 1" class="rounded-[var(--radius-field)] bg-base-100 text-center font-semibold tabular-nums focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed w-12 h-[var(--h-field-md)] text-xl tune-border border-base-300 focus:border-primary focus:ring-2 focus:ring-primary/30">
+    <input type="text" x-model="digits[1]" x-ref="pin1" pattern="[0-9]" inputmode="numeric" maxlength="1" autocomplete="off" x-on:input="onInput(1, $event)" x-on:keydown="onKeydown(1, $event)" aria-label="Digit 2" class="rounded-[var(--radius-field)] bg-base-100 text-center font-semibold tabular-nums focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed w-12 h-[var(--h-field-md)] text-xl tune-border border-base-300 focus:border-primary focus:ring-2 focus:ring-primary/30">
+    <input type="text" x-model="digits[2]" x-ref="pin2" pattern="[0-9]" inputmode="numeric" maxlength="1" autocomplete="off" x-on:input="onInput(2, $event)" x-on:keydown="onKeydown(2, $event)" aria-label="Digit 3" class="rounded-[var(--radius-field)] bg-base-100 text-center font-semibold tabular-nums focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed w-12 h-[var(--h-field-md)] text-xl tune-border border-base-300 focus:border-primary focus:ring-2 focus:ring-primary/30">
+    <input type="text" x-model="digits[3]" x-ref="pin3" pattern="[0-9]" inputmode="numeric" maxlength="1" autocomplete="off" x-on:input="onInput(3, $event)" x-on:keydown="onKeydown(3, $event)" aria-label="Digit 4" class="rounded-[var(--radius-field)] bg-base-100 text-center font-semibold tabular-nums focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed w-12 h-[var(--h-field-md)] text-xl tune-border border-base-300 focus:border-primary focus:ring-2 focus:ring-primary/30">
+  </div>
+  <input type="hidden" name="otp" x-bind:value="combined">
+</div>

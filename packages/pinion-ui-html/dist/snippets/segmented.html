@@ -1,0 +1,15 @@
+<div data-pinion class="inline-flex items-center gap-0.5 p-0.5 rounded-[var(--radius-field)] tune-border border-base-300 bg-base-200/70 h-[var(--h-field-md)] text-[length:var(--text-field-md)]" role="tablist" aria-label="View" x-data="{
+        current: 'list',
+        set(v) {
+            this.current = v;
+            if (this.$refs.model) { this.$refs.model.value = v; this.$refs.model.dispatchEvent(new Event('input', { bubbles: true })); }
+            this.$dispatch('segmented-change', { value: v });
+        },
+    }">
+  <button type="button" role="tab" class="inline-flex items-center justify-center gap-1.5 h-full px-3 rounded-[calc(var(--radius-field)*0.8)] font-medium cursor-pointer select-none transition-colors duration-150 [&amp;_svg]:w-4 [&amp;_svg]:h-4" x-bind:class="current === 'list' ? 'bg-base-100 text-base-content shadow-[var(--shadow-field)]' : 'text-base-content/55 hover:text-base-content'" x-bind:aria-selected="current === 'list'" x-on:click="set('list')">
+    <span>List</span>
+  </button>
+  <button type="button" role="tab" class="inline-flex items-center justify-center gap-1.5 h-full px-3 rounded-[calc(var(--radius-field)*0.8)] font-medium cursor-pointer select-none transition-colors duration-150 [&amp;_svg]:w-4 [&amp;_svg]:h-4" x-bind:class="current === 'grid' ? 'bg-base-100 text-base-content shadow-[var(--shadow-field)]' : 'text-base-content/55 hover:text-base-content'" x-bind:aria-selected="current === 'grid'" x-on:click="set('grid')">
+    <span>Grid</span>
+  </button>
+</div>

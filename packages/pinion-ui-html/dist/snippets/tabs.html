@@ -1,0 +1,10 @@
+<div data-pinion x-data="{ activeTab: null }" x-init="if (!activeTab) { activeTab = $el.querySelector('[data-pn-tab]')?.dataset.pnTab ?? null }" class="w-full flex flex-wrap items-stretch gap-0 after:content-[&quot;&quot;] after:order-0 after:flex-1 after:border-b after:border-base-300 after:self-stretch" role="tablist">
+  <button type="button" role="tab" data-pn-tab="overview" x-bind:aria-selected="activeTab === $el.dataset.pnTab" x-bind:class="activeTab === $el.dataset.pnTab ? 'text-primary border-b-2 border-primary' : 'text-base-content/60 hover:text-base-content border-b-2 border-transparent'" class="order-0 relative inline-flex items-center font-medium transition-colors cursor-pointer whitespace-nowrap h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)]" x-on:click="activeTab = $el.dataset.pnTab"> Overview </button>
+  <div data-pn-tab="overview" role="tabpanel" class="order-1 basis-full mt-sm" x-show="activeTab === $el.dataset.pnTab" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-cloak>
+    <p class="text-sm">Overview panel.</p>
+  </div>
+  <button type="button" role="tab" data-pn-tab="specs" x-bind:aria-selected="activeTab === $el.dataset.pnTab" x-bind:class="activeTab === $el.dataset.pnTab ? 'text-primary border-b-2 border-primary' : 'text-base-content/60 hover:text-base-content border-b-2 border-transparent'" class="order-0 relative inline-flex items-center font-medium transition-colors cursor-pointer whitespace-nowrap h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)]" x-on:click="activeTab = $el.dataset.pnTab"> Specs </button>
+  <div data-pn-tab="specs" role="tabpanel" class="order-1 basis-full mt-sm" x-show="activeTab === $el.dataset.pnTab" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-cloak>
+    <p class="text-sm">Specs panel.</p>
+  </div>
+</div>

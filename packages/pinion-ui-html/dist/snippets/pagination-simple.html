@@ -1,0 +1,36 @@
+<div data-pinion x-data="{
+        current: 2,
+        last: 9,
+        baseUrl: '\/list',
+        pageParam: 'page',
+        goToPage(page) {
+            if (page &lt; 1 || page &gt; this.last || page === this.current) return;
+            this.$dispatch('page-change', { page });
+            if (this.baseUrl) {
+                const url = new URL(this.baseUrl, window.location.origin);
+                url.searchParams.set(this.pageParam, page);
+                window.location.href = url.toString();
+            }
+        }
+    }" class="inline-flex flex-col items-center gap-3">
+  <nav aria-label="Pagination" class="flex shadow-[var(--shadow-box)]">
+    <a href="/list?page=1" class="rounded-none first:rounded-l-[var(--radius-field)] last:rounded-r-[var(--radius-field)] inline-flex items-center justify-center font-medium transition-colors border-[length:var(--border)] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 h-[var(--h-field-md)] min-w-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 border-l-0 first:border-l has-[+[aria-current=page]]:border-r-0 bg-base-100 text-base-content border-base-content/10 hover:bg-base-200 focus-visible:ring-base-content cursor-pointer" aria-label="Previous">
+      <svg class="w-4 h-4" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m15 5l-6 7l6 7"></path>
+      </svg>
+    </a>
+    <span class="rounded-none first:rounded-l-[var(--radius-field)] last:rounded-r-[var(--radius-field)] inline-flex items-center justify-center font-medium transition-colors border-[length:var(--border)] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 h-[var(--h-field-md)] min-w-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 border-l-0 first:border-l has-[+[aria-current=page]]:border-r-0 bg-base-100 text-base-content/50 border-base-content/10 cursor-default pointer-events-none font-normal">
+      <span class="font-medium">2</span>
+      <span class="text-base-content/50 mx-1">/</span>
+      <span>9</span>
+    </span>
+    <a href="/list?page=3" class="rounded-none first:rounded-l-[var(--radius-field)] last:rounded-r-[var(--radius-field)] inline-flex items-center justify-center font-medium transition-colors border-[length:var(--border)] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 h-[var(--h-field-md)] min-w-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 border-l-0 first:border-l has-[+[aria-current=page]]:border-r-0 bg-base-100 text-base-content border-base-content/10 hover:bg-base-200 focus-visible:ring-base-content cursor-pointer" aria-label="Next">
+      <svg class="w-4 h-4" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m9 5l6 7l-6 7"></path>
+      </svg>
+    </a>
+  </nav>
+  <p class="text-sm text-base-content/60">
+    <span class="font-medium text-base-content">11</span>–<span class="font-medium text-base-content">20</span> of <span class="font-medium text-base-content">90</span>
+  </p>
+</div>

@@ -1,0 +1,6 @@
+<div data-pinion x-data="{ open: false }" x-on:mouseenter="open = true" x-on:mouseleave="open = false" x-on:focusin="open = true" x-on:focusout="open = false" class="relative inline-block w-fit">
+  <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-transparent text-base-content border-base-content/10 hover:bg-base-content hover:text-base-100 hover:border-transparent focus-visible:ring-base-content cursor-pointer"> Hover me </button>
+  <div x-show="open" x-cloak role="tooltip" x-transition.opacity.duration.100ms="" class="absolute z-50 pointer-events-none whitespace-nowrap max-w-xs px-2 py-1 text-xs rounded-[var(--radius-field)] tune-border bottom-full left-1/2 -translate-x-1/2 mb-2 bg-base-100 text-base-content border-base-300">
+    <div class="absolute w-2 h-2 rotate-45 bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 border-r border-b bg-base-100 border-base-300"></div> Copied to clipboard
+  </div>
+</div>

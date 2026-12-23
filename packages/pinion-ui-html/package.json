@@ -1,0 +1,29 @@
+{
+  "name": "@sparrowhawk-labs/pinion-ui-html",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Prototype: pinion-ui components as copy-paste HTML. One stylesheet, one script, no build step.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test": "node test/run.mjs && node test/extras.mjs"
+  },
+  "devDependencies": {
+    "@alpinejs/collapse": "^3.17.6",
+    "@alpinejs/focus": "^3.17.6",
+    "@tailwindcss/cli": "4.3.1",
+    "alpinejs": "^3.17.6",
+    "bootstrap": "5.3.3",
+    "daisyui": "5.6.0",
+    "esbuild": "^0.28.2",
+    "js-beautify": "^2.0.3",
+    "parse5": "^8.1.1",
+    "playwright": "1.61.1",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "4.3.1",
+    "vue": "^3.5.48"
+  }
+}

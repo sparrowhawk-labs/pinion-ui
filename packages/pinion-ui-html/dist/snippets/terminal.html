@@ -1,0 +1,52 @@
+<div data-pinion x-data="{
+        lines: [{&quot;prompt&quot;:&quot;$&quot;,&quot;text&quot;:&quot;npm run build&quot;,&quot;typed&quot;:true,&quot;display&quot;:&quot;&quot;},{&quot;prompt&quot;:&quot;&quot;,&quot;text&quot;:&quot;done&quot;,&quot;typed&quot;:false,&quot;display&quot;:&quot;&quot;}],
+        lineIndex: -1,
+        done: false,
+        highlight(text) {
+            const esc = s =&gt; s.replace(/&amp;/g, '&amp;').replace(/&lt;/g, '&lt;').replace(/&gt;/g, '&gt;');
+            return esc(text).replace(
+                /('[^']*')|(::[A-Za-z_]\w*)|(\\[A-Za-z_]\w*)|(\b\d+\b)|\b(php|artisan|tinker|exit)\b/g,
+                (m, str, method, ns, num, kw) =&gt; {
+                    if (str) return `&lt;span style=&quot;color:#ce9178&quot;&gt;${str}&lt;/span&gt;`;
+                    if (method) return `&lt;span style=&quot;color:#dcdcaa&quot;&gt;${method}&lt;/span&gt;`;
+                    if (ns) return `&lt;span style=&quot;color:#4ec9b0&quot;&gt;${ns}&lt;/span&gt;`;
+                    if (num) return `&lt;span style=&quot;color:#b5cea8&quot;&gt;${num}&lt;/span&gt;`;
+                    if (kw) return `&lt;span style=&quot;color:#c586c0&quot;&gt;${kw}&lt;/span&gt;`;
+                    return m;
+                }
+            );
+        },
+        async run() {
+            for (this.lineIndex = 0; this.lineIndex &lt; this.lines.length; this.lineIndex++) {
+                const line = this.lines[this.lineIndex];
+                if (!line.typed) {
+                    line.display = line.text;
+                    await new Promise(r =&gt; setTimeout(r, 350));
+                    continue;
+                }
+                for (let i = 0; i &lt; line.text.length; i++) {
+                    line.display = line.text.slice(0, i + 1);
+                    await new Promise(r =&gt; setTimeout(r, 28));
+                }
+                await new Promise(r =&gt; setTimeout(r, 350));
+            }
+            this.done = true;
+            $dispatch('terminal-done');
+        },
+    }" x-init="run()" class="pn-terminal">
+  <div class="overflow-hidden rounded-md" style="background:#000000">
+    <div class="flex items-center gap-1.5 px-4 py-2.5" style="background:#1a1a1a">
+      <span class="h-3 w-3 rounded-full bg-error/70"></span>
+      <span class="h-3 w-3 rounded-full bg-warning/70"></span>
+      <span class="h-3 w-3 rounded-full bg-success/70"></span>
+    </div>
+    <div class="p-4 font-mono text-sm leading-relaxed" style="color:#f0f0f0">
+      <template x-for="(line, i) in lines" :key="i">
+        <div x-show="i &lt;= lineIndex" class="whitespace-pre-wrap break-all">
+          <span class="text-primary" x-text="line.prompt"></span>
+          <span x-html="' ' + highlight(line.display)"></span>
+        </div>
+      </template>
+    </div>
+  </div>
+</div>

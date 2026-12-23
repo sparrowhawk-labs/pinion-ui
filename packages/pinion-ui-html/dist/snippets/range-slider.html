@@ -1,0 +1,7 @@
+<div data-pinion class="w-full" x-data="{ pct: 40, v: '40' }">
+  <div class="flex items-baseline justify-between mb-1.5">
+    <label for="volume" class="block text-[length:var(--text-field-sm)] font-medium text-base-content"> Volume </label>
+    <span class="text-[length:var(--text-field-xs)] text-base-content/70 tabular-nums" x-text="v">40</span>
+  </div>
+  <input type="range" id="volume" min="0" max="100" step="1" value="40" style="--range-fill: 40%" x-bind:style="'--range-fill: ' + pct + '%'" name="volume" x-on:input="pct = Math.max(0, Math.min(100, (($event.target.value - 0) / 100) * 100)); v = $event.target.value " class="pn-range w-full pn-range-primary">
+</div>

@@ -1,0 +1,19 @@
+/* Everything the components need, WITHOUT Tailwind's global reset (preflight).
+   build.mjs adds the reset back, scoped to [data-pinion], so the host page keeps
+   its own headings, lists and buttons. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "../../../src/resources/css/pinion-ui.css";
+@source "../dist/snippets/*.html";
+[x-cloak] { display: none !important; }
+/* Accordion and tab content must not vanish when the script never arrives. Alpine removes x-cloak
+   as soon as it starts, so anything still cloaked after 3s has no script coming. */
+[x-cloak]:is([x-collapse], [role=tabpanel]) {
+  display: revert !important; max-height: 0; overflow: hidden; visibility: hidden;
+  animation: pn-uncloak 1ms 3s forwards;
+}
+@keyframes pn-uncloak { to { max-height: none; visibility: visible; } }
+@media (scripting: none) {
+  [x-cloak]:is([x-collapse], [role=tabpanel]) { animation-delay: 0s; }
+}

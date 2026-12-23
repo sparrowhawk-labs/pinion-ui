@@ -1,0 +1,35 @@
+<script>
+  (function() {
+    var FAM = JSON.parse('[\u0022pinion\u0022,\u0022monokai\u0022,\u0022neotokyo\u0022,\u0022frost\u0022,\u0022ember\u0022,\u0022vapor\u0022,\u0022botanical\u0022,\u0022solar\u0022,\u0022zen\u0022,\u0022pop\u0022,\u0022verdigris\u0022,\u0022bigblue\u0022,\u0022led\u0022,\u0022synth\u0022,\u0022phosphor\u0022,\u0022nixie\u0022,\u0022macaron\u0022,\u0022payments\u0022,\u0022docs\u0022,\u0022mono\u0022,\u0022ops\u0022,\u0022finance\u0022,\u0022people\u0022,\u0022health\u0022,\u0022analytics\u0022,\u0022devtool\u0022,\u0022comms\u0022,\u0022growth\u0022,\u0022commerce\u0022,\u0022education\u0022,\u0022legal\u0022,\u0022logistics\u0022,\u0022media\u0022,\u0022security\u0022,\u0022kids\u0022,\u0022wellness\u0022,\u0022civic\u0022,\u0022atelier\u0022,\u0022estate\u0022,\u0022food\u0022,\u0022travel\u0022,\u0022creative\u0022,\u0022agri\u0022,\u0022factory\u0022,\u0022carbon\u0022,\u0022glyph\u0022,\u0022noir\u0022,\u0022tide\u0022,\u0022nocturne\u0022,\u0022clay\u0022,\u0022moss\u0022,\u0022quartz\u0022,\u0022midnight\u0022,\u0022glacier\u0022,\u0022signal\u0022]'),
+      TUNES = JSON.parse('[\u0022default\u0022,\u0022minimal\u0022,\u0022sharp\u0022,\u0022corporate\u0022,\u0022tech\u0022,\u0022brutal\u0022,\u0022editorial\u0022,\u0022luxury\u0022,\u0022soft\u0022,\u0022plush\u0022,\u0022pixel\u0022,\u0022draft\u0022,\u0022proto\u0022]');
+    var KEY = 'pn',
+      Q = true;
+    var root = document.documentElement;
+    var q = Q ? new URLSearchParams(location.search) : null;
+
+    function ok(kind, v) {
+      if (!v) return false;
+      return kind === 'theme' ? FAM.indexOf(v.replace(/-dark$/, '')) >= 0 : TUNES.indexOf(v) >= 0;
+    }
+
+    function pick(kind) {
+      var v = q && q.get(kind);
+      if (ok(kind, v)) {
+        try {
+          localStorage.setItem(KEY + '-' + kind, v);
+        } catch (e) {}
+        return v;
+      }
+      try {
+        v = localStorage.getItem(KEY + '-' + kind);
+      } catch (e) {
+        v = null;
+      }
+      return ok(kind, v) ? v : null;
+    }
+    var theme = pick('theme'),
+      tune = pick('tune');
+    if (theme) root.setAttribute('data-theme', theme);
+    if (tune) root.setAttribute('data-tune', tune);
+  })();
+</script>
