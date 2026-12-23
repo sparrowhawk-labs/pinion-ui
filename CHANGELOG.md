@@ -7,6 +7,12 @@ carries the authoritative audit trail of intentional default flips during `0.x`)
 
 For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.md`.
 
+## [Unreleased]
+
+### Security
+- `<x-terminal>`: text in `lines` is now shown as text. Before, HTML in it was run, so an app that put user input in a line
+  could run a visitor's script. The plain HTML version has the same fix.
+
 ## [html-v0.1.1] — 2026-12-23
 
 Plain HTML version only ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README.md)). Nothing changes for the Laravel package.

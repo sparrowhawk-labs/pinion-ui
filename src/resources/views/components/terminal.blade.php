@@ -46,13 +46,14 @@
     near-black-on-near-white-on-black regardless of the hosting page's
     `data-theme`, the same reasoning code blocks/syntax themes use.
 --}}
+{{-- `esc` below is escaped twice: the browser decodes the attribute once before Alpine runs it. --}}
 <div
     x-data="{
         lines: {{ json_encode($normalized) }},
         lineIndex: -1,
         done: false,
         highlight(text) {
-            const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const esc = s => s.replace(/&amp;/g, '&amp;amp;').replace(/</g, '&amp;lt;').replace(/>/g, '&amp;gt;');
             return esc(text).replace(
                 /('[^']*')|(::[A-Za-z_]\w*)|(\\[A-Za-z_]\w*)|(\b\d+\b)|\b(php|artisan|tinker|exit)\b/g,
                 (m, str, method, ns, num, kw) => {

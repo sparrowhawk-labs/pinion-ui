@@ -3,7 +3,7 @@
         lineIndex: -1,
         done: false,
         highlight(text) {
-            const esc = s =&gt; s.replace(/&amp;/g, '&amp;').replace(/&lt;/g, '&lt;').replace(/&gt;/g, '&gt;');
+            const esc = s =&gt; s.replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');
             return esc(text).replace(
                 /('[^']*')|(::[A-Za-z_]\w*)|(\\[A-Za-z_]\w*)|(\b\d+\b)|\b(php|artisan|tinker|exit)\b/g,
                 (m, str, method, ns, num, kw) =&gt; {
