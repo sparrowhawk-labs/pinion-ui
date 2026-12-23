@@ -10,8 +10,13 @@ For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.m
 ## [Unreleased]
 
 ### Security
-- `<x-terminal>`: text in `lines` is now shown as text. Before, HTML in it was run, so an app that put user input in a line
-  could run a visitor's script. The plain HTML version has the same fix.
+- `<x-terminal>` and the plain HTML `terminal`: the `text` of a line is now shown as text. Before, HTML in it became part of
+  the page, so an app that put someone else's text in a line (a name, a comment, a log) let that text run a script in the
+  browser of whoever opened the page. Affected: v0.5.0 to v0.26.5, html-v0.1.0 and html-v0.1.1.
+  - Not affected: lines you wrote yourself, `prompt`, `title`, and text you had already passed through `e()`.
+  - A side effect of the same bug is fixed too: `cat <file>` used to lose its `<file>`.
+  - If you passed text through `e()` to work around this, remove it: `&lt;` is now shown as `&lt;`.
+  - Until you update: `'text' => e($text)` in Laravel.
 
 ## [html-v0.1.1] — 2026-12-23
 

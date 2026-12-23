@@ -30,6 +30,12 @@ const page = async (path, options) => { const ctx = await browser.newContext(opt
   p.missing = []; p.on('response', (r) => r.status() >= 400 && p.missing.push(r.url())); await p.goto(base + path); await p.waitForTimeout(200); return p; };
 
 const tests = {
+  'terminal shows the HTML in a line as text and runs none of it': async () => {
+    const lines = JSON.stringify([{ prompt: '$', text: 'cat <file> &lt; <img src=x onerror=window.ran=true>', typed: false, display: '' }]).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+    const html = snippet('terminal'); body['/terminal'] = html.replace(/lines: \[.*\],/, () => `lines: ${lines},`); const p = await page('/terminal');
+    await p.waitForTimeout(600);
+    return body['/terminal'] !== html && !(await p.evaluate(() => window.ran)) && (await p.locator('body').innerText()).includes('cat <file> &lt; <img src=x onerror=window.ran=true>');
+  },
   'modal opens from host code and reports the answer': async () => {
     body['/modal'] = snippet('modal'); const p = await page('/modal');
     await p.evaluate(() => { window.addEventListener('confirm-yes', () => { window.answer = 'yes'; }); window.dispatchEvent(new CustomEvent('open-modal-confirm')); });
