@@ -117,12 +117,15 @@ The questions of an accordion are plain text, so they use `--color-base-content`
 1. Change the version in your two `<head>` lines to `@html-v0.2.1`.
 2. Copy these components from the [gallery](https://pinion-ui.dev/html/) and paste them again, if your page has them. The changes are in their HTML, so step 1 alone does not bring them.
 
-| Paste again, if your page has it | If your two lines said | Until you do |
+Go by the version you copied each component from. If you once changed your two lines to `html-v0.2.0` without pasting anything
+again, as the notes for that version first told you to, your components are still from the version you had before.
+
+| Paste again, if your page has it | If you copied it from | Until you do |
 |---|---|---|
 | `terminal` | `html-v0.1.0` or `html-v0.1.1` | **a security hole stays open** ([details](../../CHANGELOG.md#html-v012--2026-12-24)) |
-| `alert`, `collapse`, `input`, `menu-divider` | any `html-v0.1` | part of their spacing is missing |
-| `card`, `dropdown`, `input-number`, `pin-input`, `radio-group`, `range-slider`, `select`, `stat`, `stat-group`, `textarea`, `timeline` | any `html-v0.1`, and your page sets `data-tune` to something other than `default` | their heights and gaps are off |
-| `pagination`, `popover`, `settings-switcher`, `sidebar`, `theme-tune-switcher`, `tooltip` | any older version | they can stick out of a phone screen, as before |
+| `alert`, `collapse`, `input`, `menu-divider` | any `html-v0.1.x` | part of their spacing is missing |
+| `card`, `dropdown`, `input-number`, `pin-input`, `radio-group`, `range-slider`, `select`, `stat`, `stat-group`, `textarea`, `timeline` | any `html-v0.1.x`, and your page sets `data-tune` to something other than `default` | their heights and gaps are off |
+| `pagination`, `popover`, `settings-switcher`, `sidebar`, `theme-tune-switcher`, `tooltip` | any version before `html-v0.2.1` | they can stick out of a phone screen, as before |
 
 Every other component can stay as it is.
 
