@@ -69,7 +69,6 @@ const srv = createServer((req, res) => {
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${srv.address().port}`;
 
-const browser = await playwright[engine].launch();
 
 const PROBE = `window.__probe = (sel, only, hashed) => {
   document.getAnimations().forEach((a) => { try { a.finish(); } catch { a.currentTime = 0; a.pause(); } });
@@ -121,7 +120,11 @@ const BOX = ['display', 'position', 'background-color', 'border-top-width', 'bor
 
 const check = async ({ slug }) => {
   // A context per component: the switchers write to localStorage.
-  const ctx = await browser.newContext({ viewport: { width: 900, height: 700 } });
+  // And a browser per component: WebKit stops answering after some sixty pages.
+  const browser = await playwright[engine].launch();
+  try { return await checkIn(await browser.newContext({ viewport: { width: 900, height: 700 } }), slug); } finally { await browser.close(); }
+};
+const checkIn = async (ctx, slug) => {
   const r = { slug, look: { values: 0, different: 0, samples: [] } };
   const [theme0, tune0] = LOOKS[0];
   const [a, b] = await Promise.all([open(ctx, slug, { ref: 1, js: 1, theme: theme0, tune: tune0 }), open(ctx, slug, { js: 1, theme: theme0, tune: tune0 })]);
@@ -181,7 +184,6 @@ await Promise.all(Array.from({ length: Number(process.env.WORKERS ?? 4) }, async
     if (process.env.PROGRESS) console.error(`${results.length}/${list.length}`, c.slug, `${Math.round((Date.now() - t) / 1000)}s`);
   }
 }));
-await browser.close();
 srv.close();
 results.sort((a, b) => components.findIndex((c) => c.slug === a.slug) - components.findIndex((c) => c.slug === b.slug));
 writeFileSync(at(cache, only.length ? 'results.partial.json' : 'results.json'), `${JSON.stringify(results, null, 1)}\n`);

@@ -31,15 +31,16 @@ Plain HTML version ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README
 
 ### How to update
 1. Change the version in your two `<head>` lines to `@html-v0.2.1`.
-2. Paste these components again, if your page has them. The changes are in their HTML, so step 1 alone does not bring them.
+2. Copy these components from the [gallery](https://pinion-ui.dev/html/) and paste them again, if your page has them. The changes are in their HTML, so step 1 alone does not bring them.
 
-| The version in your two lines | Paste these again |
-|---|---|
-| `html-v0.1.0`, `html-v0.1.1` | `terminal` (**security fix**), and everything in the next row |
-| `html-v0.1.2` | `alert`, `collapse`, `input`, `menu-divider`: part of their spacing disappears in every look.<br>`card`, `dropdown`, `input-number`, `pagination`, `pin-input`, `radio-group`, `range-slider`, `select`, `stat`, `stat-group`, `textarea`, `timeline`: only if you set `data-tune` to something other than `default`; their heights and gaps are off.<br>And everything in the next row |
-| `html-v0.2.0` | For phones: `pagination`, `popover`, `settings-switcher`, `sidebar`, `theme-tune-switcher`, `tooltip`. The HTML you have keeps working as before, without the phone fix |
+| Paste again, if your page has it | If your two lines said | Until you do |
+|---|---|---|
+| `terminal` | `html-v0.1.0` or `html-v0.1.1` | **a security hole stays open** ([details](#html-v012--2026-12-24)) |
+| `alert`, `collapse`, `input`, `menu-divider` | any `html-v0.1` | part of their spacing is missing |
+| `card`, `dropdown`, `input-number`, `pin-input`, `radio-group`, `range-slider`, `select`, `stat`, `stat-group`, `textarea`, `timeline` | any `html-v0.1`, and your page sets `data-tune` to something other than `default` | their heights and gaps are off |
+| `pagination`, `popover`, `settings-switcher`, `sidebar`, `theme-tune-switcher`, `tooltip` | any older version | they can stick out of a phone screen, as before |
 
-A component that is not in the table does not need to be pasted again.
+Every other component can stay as it is.
 
 ### Fixed
 - `pagination`, `popover`, `settings-switcher`, `sidebar`, `theme-tune-switcher` and `tooltip` no longer stick out of a 320–430px screen. Details: Laravel [`0.27.1`](#0271--2026-12-24).
@@ -76,11 +77,11 @@ Plain HTML version ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README
 ### Changed
 - **Default flip — same vertical-only tune spacing and 32–48px control heights as Laravel `0.27.0`.** Horizontal spacing stays the same across tunes.
 - **To upgrade from an older version, change the two `<head>` lines and paste some components again.** With only the two lines changed,
-  `alert`, `collapse`, `input` and `menu-divider` lose part of their spacing (an `alert` shrinks from 80 to 48px), and twelve more have
+  `alert`, `collapse`, `input` and `menu-divider` lose part of their spacing (an `alert` shrinks from 80 to 48px), and others have
   the wrong height in tunes other than `default`. Go straight to `html-v0.2.1`: its [How to update](#html-v021--2026-12-24) lists every component.
   - Coming from `html-v0.1.0` or `html-v0.1.1`? Paste `terminal` again too, for the [security fix](#html-v012--2026-12-24).
   - *Corrected on 2026-12-24. This entry first said that pasted component HTML continues to work, which was wrong.*
-- To keep the previous look, override `--ovr-h-field-md` / `--ovr-space-lg`, set `data-tune-density="normal"`, or stay on `@html-v0.1.2`.
+- To keep the previous heights and spacing after pasting again, override `--ovr-h-field-md` / `--ovr-space-lg`, set `data-tune-density="normal"`, or stay on `@html-v0.1.2` and change nothing.
 
 ### Fixed
 - **Control heights in `pixel` and `minimal` tunes now match Laravel.** Before, the `:root[data-tune="pixel"]` / `:root[data-tune="minimal"]` overrides were dropped when scoping utilities to `[data-pinion]`, which made `pixel` controls taller (49.5px instead of 44px) and `minimal` controls shorter (37.5px instead of 44px).
