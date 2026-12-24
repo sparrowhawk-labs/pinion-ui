@@ -12,7 +12,7 @@ For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.m
 ### Changed
 - **Tunes now differ in height and vertical spacing, and no longer sideways.** `p-lg`, `gap-md` and the other t-shirt
   utilities follow the tune on the vertical axis and stay the same on the horizontal one, so columns and edges keep
-  their place when the tune changes. Control heights spread from 32 to 48px (md) instead of 36 to 42px. The `default` tune
+  their place when the tune changes. Control heights spread from 32 to 48px (md) instead of 36 to 42px (`pixel` was 49.5px, now 44px). The `default` tune
   looks the same as before with a mouse. See SEMVER.md for the numbers.
 - On touch screens, md controls are at least 44px and lg at least 48px tall, in every tune.
 - `data-tune-density` has five steps (`compact` `snug` `normal` `relaxed` `airy`) and moves control heights as well. It can
