@@ -52,7 +52,7 @@ If you depend on this package in a production app, pin to a specific patch (`^0.
 
 A non-exhaustive audit trail of intentional breaking changes during `0.x`. Defaults flipped quietly (without a release-note callout) do not appear here; they don't exist.
 
-### Unreleased — spacing by axis
+### v0.27.0 (and html-v0.2.0) — 2026-12-24 — spacing by axis
 
 - **Default flip — tune spacing moves on the vertical axis only.** Horizontal t-shirt spacing (`px-*`, `mx-*`, `gap-x-*`,
   the sides of `p-*`, the columns of `gap-*`) and `--spacing-*` are now the same in every tune and at every strength.
@@ -71,10 +71,14 @@ A non-exhaustive audit trail of intentional breaking changes during `0.x`. Defau
   | luxury | 40 → 48 | 32 → 24 | 32 → 29 | 12 |
 
   `default` renders the same as before, except on touch screens, where md controls grow from 40 to 44px (all tunes).
-  To keep a height, set `--ovr-h-field-md`; to keep the old card sides, set `--ovr-space-lg` (it applies to both axes).
+- **How to opt back / keep closer to the previous look:**
+  - Keep a control height: set `--ovr-h-field-md` (and `--ovr-h-field-sm` / `--ovr-h-field-lg` if needed).
+  - Keep the old card sides: set `--ovr-space-<size>` (for example `--ovr-space-lg`). It applies to **both** vertical and horizontal axes, so vertical spacing will follow that value too.
+  - Keep `default` vertical density on any tune without changing font, radius, or shadow: set `data-tune-density="normal"` on `<html>` or a section.
+  - Keep the exact previous release: pin `sparrowhawk-labs/pinion-ui:^0.26` (Laravel, includes `v0.26.6` security fix) or `@html-v0.1.2` (plain HTML, includes the same fix).
 - **Own CSS that reads `var(--spacing-*)` for vertical space stops following the tune.** Use `var(--rhythm-*)` there.
-- **`data-tune-density` `compact` / `airy` now also change control heights** and no longer change horizontal spacing.
-- Composer strings: fixed vertical paddings in 8 composers became the t-shirt class of the same value (`py-2` → `py-xs`), and
+- **`data-tune-density` now has five steps (`compact`, `snug`, `normal`, `relaxed`, `airy`) that all move control heights** and no longer change horizontal spacing.
+- Composer strings: fixed vertical paddings in 8 composers became the t-shirt class with the same value in `default` (`py-2` → `py-xs`, now tune-reactive), and
   floating inputs / selects gained `min-h-10` (`min-h-8` sm input, `min-h-12` lg).
 
 ### v0.26.4 — 2026-11-07

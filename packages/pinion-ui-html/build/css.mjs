@@ -35,7 +35,7 @@ export function scopedReset(preflight) {
     }
     :is(p, h1, h2, h3, h4, h5, h6, label, li, th, td)${IN}${BUMP} { text-transform: none; letter-spacing: inherit; line-height: inherit; color: inherit; }
     a${IN}${BUMP} { text-decoration-line: none; }
-    ${ROOT} { line-height: 1.5; tab-size: 4; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; color: var(--color-base-content); }
+    ${ROOT} { line-height: 1.5; tab-size: 4; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; color: var(--color-base-content); --default-mono-font-family: var(--font-mono); }
   `).nodes);
   return root.toString();
 }
@@ -86,7 +86,7 @@ export function scopeUtilities(root) {
     for (const s of rule.selectors) {
       if (/theme-controller|^:root:not\((\[data-theme\]|span)\)/.test(s)) continue;
       if (/^(:where\()?(:root|:host|html|body)\)?(:not\(\[data-tune\]\))?$/.test(s)) variablesOnly.push(s);
-      else if (/^(\[data-[^\]]+\])+$/.test(s) || s === '[x-cloak]') keep.push(s);
+      else if (/^(:root)?(\[data-[^\]]+\])+$/.test(s) || s === '[x-cloak]') keep.push(s); // `:root[data-tune="pixel"]` is a look too
       else {
         // `:not(._)` stands in for the class-level weight that `:root ` carried.
         const [base, pseudo] = split(s.replace(/^:root\s+(.*)$/, '$1:not(._)'));

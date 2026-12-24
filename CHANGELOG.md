@@ -7,22 +7,43 @@ carries the authoritative audit trail of intentional default flips during `0.x`)
 
 For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.md`.
 
-## [Unreleased]
+## [0.27.0] — 2026-12-24
+
+**Default look changes** for every tune except `default` (with a mouse). Also released for the plain HTML version as [`html-v0.2.0`](#html-v020--2026-12-24).
 
 ### Changed
-- **Tunes now differ in height and vertical spacing, and no longer sideways.** `p-lg`, `gap-md` and the other t-shirt
+- **Default flip — tunes now differ in control height and vertical spacing, and no longer sideways.** `p-lg`, `gap-md` and the other t-shirt
   utilities follow the tune on the vertical axis and stay the same on the horizontal one, so columns and edges keep
-  their place when the tune changes. Control heights spread from 32 to 48px (md) instead of 36 to 42px (`pixel` was 49.5px, now 44px). The `default` tune
-  looks the same as before with a mouse. See SEMVER.md for the numbers.
-- On touch screens, md controls are at least 44px and lg at least 48px tall, in every tune.
-- `data-tune-density` has five steps (`compact` `snug` `normal` `relaxed` `airy`) and moves control heights as well. It can
-  be set on a single section.
-- `<x-input floating>` and `<x-select floating>` never shrink below their default height, so dense tunes no longer cut
-  the text off.
+  their place when the tune changes. Control heights spread from 32 to 48px (md) instead of 36 to 42px (`pixel` was 49.5px, now 44px; `minimal` was 37.5px, now 44px). The `default` tune
+  looks the same as before with a mouse. See [`SEMVER.md`](./SEMVER.md#v0270-and-html-v020--2026-12-24--spacing-by-axis) for the full table of old → new numbers.
+- **Touch screens:** md controls are at least 44px and lg at least 48px tall, in every tune (including `default`, which grows from 40 to 44px on touch).
+- **`data-tune-density`** now has five steps (`compact`, `snug`, `normal`, `relaxed`, `airy`), moves control heights as well, and no longer changes horizontal spacing. It can be set on a single section.
+- **`<x-input floating>` and `<x-select floating>`** never shrink below their default height, so dense tunes no longer cut the text off.
+- **Own CSS:** reading `var(--spacing-*)` for vertical space no longer follows the tune; use `var(--rhythm-*)` there instead.
+
+### How to keep the previous look
+- **Keep a control height:** override `--ovr-h-field-md` (or `--ovr-h-field-sm` / `--ovr-h-field-lg`), e.g. `:root { --ovr-h-field-md: 40px; }`.
+- **Keep the old card sides / spacing:** override `--ovr-space-<size>` (for example `--ovr-space-lg`). It applies to **both** vertical and horizontal axes, so vertical spacing will follow that value too.
+- **Reset only vertical density without changing font/radius/shadow:** set `data-tune-density="normal"` on `<html>` or on a section.
+- **Keep the exact previous release:** stay on `sparrowhawk-labs/pinion-ui:^0.26` (Laravel) or `@html-v0.1.2` (plain HTML). Note that the `<x-terminal>` security fix is included in `v0.26.6` and `html-v0.1.2`.
 
 ### Added
 - `--rhythm-3xs` … `--rhythm-7xl`: the vertical counterpart of `--spacing-*`, for your own CSS.
 - `ui:eject` writes `py-* px-*` pairs when a tune's vertical and horizontal values differ.
+
+## [html-v0.2.0] — 2026-12-24
+
+Plain HTML version ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README.md)). Same tune spacing and height change as Laravel [`0.27.0`](#0270--2026-12-24).
+
+### Changed
+- **Default flip — same vertical-only tune spacing and 32–48px control heights as Laravel `0.27.0`.** Horizontal spacing stays the same across tunes.
+- To upgrade, change the jsDelivr tag in your two `<head>` lines from `@html-v0.1.2` to `@html-v0.2.0`. Pasted component HTML continues to work; re-paste only if you want the updated t-shirt vertical classes (`py-md`, etc.).
+  - Coming from `html-v0.1.0` or `html-v0.1.1`? Also re-paste the `terminal` snippet for the security fix introduced in [`html-v0.1.2`](#html-v012--2026-12-24). (`dist/snippets/terminal.html` in `html-v0.2.0` includes the fix.)
+- To keep the previous look, override `--ovr-h-field-md` / `--ovr-space-lg`, set `data-tune-density="normal"`, or stay on `@html-v0.1.2`.
+
+### Fixed
+- **Control heights in `pixel` and `minimal` tunes now match Laravel.** Before, the `:root[data-tune="pixel"]` / `:root[data-tune="minimal"]` overrides were dropped when scoping utilities to `[data-pinion]`, which made `pixel` controls taller (49.5px instead of 44px) and `minimal` controls shorter (37.5px instead of 44px).
+- **`kbd` uses the tune's monospace font** (`--default-mono-font-family: var(--font-mono)` is now set on `[data-pinion]`).
 
 ## [0.26.6] — 2026-12-24
 
