@@ -57,6 +57,8 @@ class TooltipComposer
         return FieldVariants::join(
             'absolute z-50 pointer-events-none',
             'whitespace-nowrap max-w-xs',
+            // A phone is narrower than a long label: let it wrap instead of running off the screen.
+            'max-sm:w-max max-sm:whitespace-normal max-sm:max-w-[min(20rem,calc(100vw-1rem))]',
             'px-2 py-1 text-xs',
             'rounded-[var(--radius-field)] tune-border',
             $placement,
@@ -94,9 +96,9 @@ class TooltipComposer
         // matches the bubble border colour (transparent for semantic colours).
         [$pos, $borders] = match ($position) {
             'right'  => ['left-0 top-1/2 -translate-x-1/2 -translate-y-1/2', 'border-l border-b'],
-            'bottom' => ['top-0 left-1/2 -translate-x-1/2 -translate-y-1/2',  'border-l border-t'],
+            'bottom' => ['top-0 left-1/2 ml-[calc(var(--pn-shift,0px)*-1)] -translate-x-1/2 -translate-y-1/2',  'border-l border-t'],
             'left'   => ['right-0 top-1/2 translate-x-1/2 -translate-y-1/2',  'border-r border-t'],
-            default  => ['bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2','border-r border-b'], // top
+            default  => ['bottom-0 left-1/2 ml-[calc(var(--pn-shift,0px)*-1)] -translate-x-1/2 translate-y-1/2','border-r border-b'], // top
         };
 
         return FieldVariants::join(

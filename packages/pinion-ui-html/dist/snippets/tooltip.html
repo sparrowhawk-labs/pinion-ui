@@ -1,6 +1,14 @@
-<div data-pinion x-data="{ open: false }" x-on:mouseenter="open = true" x-on:mouseleave="open = false" x-on:focusin="open = true" x-on:focusout="open = false" class="relative inline-block w-fit">
+<div data-pinion x-data="{ open: false, keepOnScreen(el) {
+            ['margin-left', 'margin-right', '--pn-shift'].forEach((p) =&gt; el.style.removeProperty(p));
+            const half = el.offsetWidth / 2, box = el.getBoundingClientRect(), mid = box.left + box.width / 2, screen = document.documentElement.clientWidth;
+            if (!half || (mid - half &gt;= 0 &amp;&amp; mid + half &lt;= screen)) return;
+            const by = Math.max(8 - mid + half, Math.min(0, screen - 8 - mid - half)), css = getComputedStyle(el), left = parseFloat(css.marginLeft), right = parseFloat(css.marginRight);
+            el.style.marginLeft = `${left + by}px`;
+            el.style.marginRight = `${right - by}px`;
+            el.style.setProperty('--pn-shift', `${by}px`);
+        } }" x-on:mouseenter="open = true" x-on:mouseleave="open = false" x-on:focusin="open = true" x-on:focusout="open = false" class="relative inline-block w-fit">
   <button class="inline-flex items-center justify-center whitespace-nowrap font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-[var(--radius-field)] border-[length:var(--border)] h-[var(--h-field-md)] px-[var(--px-field-md)] text-[length:var(--text-field-md)] gap-2 bg-transparent text-base-content border-base-content/10 hover:bg-base-content hover:text-base-100 hover:border-transparent focus-visible:ring-base-content cursor-pointer"> Hover me </button>
-  <div x-show="open" x-cloak role="tooltip" x-transition.opacity.duration.100ms="" class="absolute z-50 pointer-events-none whitespace-nowrap max-w-xs px-2 py-1 text-xs rounded-[var(--radius-field)] tune-border bottom-full left-1/2 -translate-x-1/2 mb-2 bg-base-100 text-base-content border-base-300">
-    <div class="absolute w-2 h-2 rotate-45 bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 border-r border-b bg-base-100 border-base-300"></div> Copied to clipboard
+  <div x-show="open" x-init="new ResizeObserver(() =&gt; keepOnScreen($el)).observe($el)" x-on:resize.window="keepOnScreen($el)" x-cloak role="tooltip" x-transition.opacity.duration.100ms="" class="absolute z-50 pointer-events-none whitespace-nowrap max-w-xs max-sm:w-max max-sm:whitespace-normal max-sm:max-w-[min(20rem,calc(100vw-1rem))] px-2 py-1 text-xs rounded-[var(--radius-field)] tune-border bottom-full left-1/2 -translate-x-1/2 mb-2 bg-base-100 text-base-content border-base-300">
+    <div class="absolute w-2 h-2 rotate-45 bottom-0 left-1/2 ml-[calc(var(--pn-shift,0px)*-1)] -translate-x-1/2 translate-y-1/2 border-r border-b bg-base-100 border-base-300"></div> Copied to clipboard
   </div>
 </div>

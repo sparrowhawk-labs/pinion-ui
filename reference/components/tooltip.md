@@ -17,7 +17,7 @@ No-JS hover/focus tooltip built on daisyUI 5's `tooltip` class. Trigger goes in 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `text` | `string` | `''` | Tooltip label rendered inside the bubble. Plain text only (escaped by Blade). |
-| `position` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | Where the bubble appears relative to the trigger. CSS-positioned; no auto-flip on viewport collision. |
+| `position` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | Where the bubble appears relative to the trigger. Moves sideways when it would leave the screen; no auto-flip. |
 | `color` | `'base-100' \| 'base-200' \| 'base-300' \| 'neutral' \| 'primary' \| 'secondary' \| 'accent' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'base-100'` | Bubble background and content tone. Default `'base-100'` (since v0.3.14) renders as a page-surface card with subtle `base-300` border — the lightest, most readable variant. `'base-200'` / `'base-300'` step the surface darker; `'neutral'` is daisyUI's stock dark bubble for the classic look. Eight semantic colours map to `bg-{color} text-{color}-content border-{color}` on both bubble and arrow. |
 | `open` | `bool` | `false` | When `true`, the tooltip stays open regardless of hover / focus — useful for onboarding tours and highlighting. |
 
@@ -112,6 +112,6 @@ The blade wires Alpine `x-on:mouseenter` / `mouseleave` / `focusin` / `focusout`
 - The default (`color="base-100"`) is a page-surface `bg-base-100` bubble with a subtle `base-300` border — the package's house style. All three `base-*` surface variants now ship a visible arrow (v0.3.11 fix).
 - **`color="neutral"`** uses daisyUI's `bg-neutral` semantic colour (typically dark on light themes, near-black) — the classic dark-tooltip look.
 - **Alpine required**: the rewrite swapped daisyUI's CSS-only hover for Alpine handlers. Pinion-ui already requires Alpine (`ui:install` wires it), so this is essentially free.
-- **No viewport collision detection**: same trade-off as [`<x-popover>`](./popover.md) — pick the placement that fits where the trigger lives. For auto-flip, integrate Floating UI separately.
+- **Left and right edges only**: same as [`<x-popover>`](./popover.md) — the bubble moves sideways to stay on the screen, and a long text wraps on a phone. For auto-flip, integrate Floating UI separately.
 - Tooltips are decorative — **always** keep an `aria-label` (or visible text) on the trigger for assistive tech. The bubble has `role="tooltip"` but a screen reader only picks it up reliably when the trigger has `aria-describedby` pointing at the bubble's ID (not done automatically — wire it yourself for critical labels).
 - The wrapper is `inline-block` so it doesn't break inline flow. If you need block layout for the trigger, override with `class="block"` on the tooltip.

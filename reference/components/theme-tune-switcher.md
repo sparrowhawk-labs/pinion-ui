@@ -24,6 +24,10 @@ A self-contained **`data-theme` × `data-tune` switcher** — two dropdowns (the
 
 On select it sets `document.documentElement.dataset.theme` / `.tune` (and persists if `storage`). The mode toggle re-resolves the current selection to its light/dark counterpart (`payments` ↔ `payments-dark`); initial mode is inferred from the `-dark` suffix of the active theme. A host that needs to react to the change (e.g. mirror it into an iframe `src`) can watch the `<html>` attributes with a `MutationObserver`. Needs Alpine on the page.
 
+## On a phone
+
+Below 640px the bar uses a second line when it does not fit, and the category label in the theme button is left out. An open list moves sideways when part of it would be off the screen, so `align` is a preference, not something a phone depends on. Touch screens get 44px touch areas and list rows. For one short line, use `compact`. (v0.27.1)
+
 ## Example
 
 ```blade

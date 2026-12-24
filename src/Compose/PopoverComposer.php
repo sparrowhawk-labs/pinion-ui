@@ -8,11 +8,11 @@ namespace SparrowhawkLabs\PinionUi\Compose;
  * text only): popover hosts arbitrary content — info card, mini form,
  * action confirmation, etc.
  *
- * Positioning is CSS-based (no JS calculation) — choose one of four
- * placements and the composer emits the absolute-position class along with
- * arrow translation utilities. This trades freedom for simplicity:
- * panels are placed relative to the trigger, never auto-flipped on
- * viewport collision. For collision-aware placement reach for the
+ * Positioning is CSS-based — choose one of four placements and the composer
+ * emits the absolute-position class along with arrow translation utilities.
+ * A panel that would stick out of the screen is moved sideways to stay
+ * readable (pn_keep_on_screen(), v0.27.1), but never flipped to another
+ * placement. For full collision-aware placement reach for the
  * Floating UI / @alpinejs/anchor plugin and wire your own popover.
  */
 class PopoverComposer
@@ -57,6 +57,7 @@ class PopoverComposer
             'absolute z-50',
             $position,
             $width,
+            'max-w-[calc(100vw-1rem)]',
             'rounded-[var(--radius-box)] bg-base-100 tune-border border-base-300 shadow-[var(--shadow-box)]',
             $padding,
         );
@@ -68,10 +69,10 @@ class PopoverComposer
         // edge of the panel that faces the trigger, then nudge half its own
         // width / height into the trigger so it visually 'pierces' the border.
         $position = match (self::normalisedPlacement($placement)) {
-            'top'    => 'bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 border-r border-b',
+            'top'    => 'bottom-0 left-1/2 ml-[calc(var(--pn-shift,0px)*-1)] -translate-x-1/2 translate-y-1/2 border-r border-b',
             'right'  => 'left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 border-l border-b',
             'left'   => 'right-0 top-1/2 translate-x-1/2 -translate-y-1/2 border-r border-t',
-            default  => 'top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 border-l border-t', // bottom
+            default  => 'top-0 left-1/2 ml-[calc(var(--pn-shift,0px)*-1)] -translate-x-1/2 -translate-y-1/2 border-l border-t', // bottom
         };
 
         return FieldVariants::join(

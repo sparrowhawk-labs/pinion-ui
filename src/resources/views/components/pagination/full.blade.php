@@ -55,6 +55,11 @@
     ]);
     $window = \SparrowhawkLabs\PinionUi\Compose\PaginationComposer::windowPages((int) $current, (int) $last, (int) $onEachSide);
 
+    $narrow = \SparrowhawkLabs\PinionUi\Compose\PaginationComposer::narrowPages((int) $current, (int) $last, (int) $onEachSide);
+    $item   = $c['itemBase'].' '.$c['narrowItem'];
+    $dots   = $c['itemBase'].' '.$c['itemStatic'].' '.$c['narrowDots'];
+    $seam   = $narrow['seam'] ? ' '.$c['narrowSeam'] : '';
+
     $existingQuery = request()->query();
     $buildUrl = fn ($page) => \SparrowhawkLabs\PinionUi\Compose\PaginationComposer::buildUrl(
         $baseUrl, (int) $page, $pageParam, $preserveQuery, $existingQuery
@@ -105,15 +110,15 @@
     <nav aria-label="{{ pn_trans('pagination.aria', 'ページネーション') }}" class="{{ $c['nav'] }} order-1 sm:order-2">
         {{-- Prev --}}
         @if($onFirstPage)
-            <button type="button" class="{{ $c['itemBase'] }} {{ $c['itemDisabled'] }}" disabled aria-label="{{ $prevLabel }}">
+            <button type="button" class="{{ $item }} {{ $c['itemDisabled'] }}" disabled aria-label="{{ $prevLabel }}">
                 <x-i type="alt-arrow-left" variant="linear" class="{{ $iconSize }}" />
             </button>
         @elseif($baseUrl)
-            <a href="{{ $buildUrl($current - 1) }}" class="{{ $c['itemBase'] }} {{ $c['itemIdle'] }}" aria-label="{{ $prevLabel }}">
+            <a href="{{ $buildUrl($current - 1) }}" class="{{ $item }} {{ $c['itemIdle'] }}" aria-label="{{ $prevLabel }}">
                 <x-i type="alt-arrow-left" variant="linear" class="{{ $iconSize }}" />
             </a>
         @else
-            <button type="button" @click="goToPage(current - 1)" class="{{ $c['itemBase'] }} {{ $c['itemIdle'] }}" aria-label="{{ $prevLabel }}">
+            <button type="button" @click="goToPage(current - 1)" class="{{ $item }} {{ $c['itemIdle'] }}" aria-label="{{ $prevLabel }}">
                 <x-i type="alt-arrow-left" variant="linear" class="{{ $iconSize }}" />
             </button>
         @endif
@@ -121,49 +126,60 @@
         {{-- First page + dots --}}
         @if($window['showFirst'])
             @if($baseUrl)
-                <a href="{{ $buildUrl(1) }}" class="{{ $c['itemBase'] }} {{ $c['itemIdle'] }}">1</a>
+                <a href="{{ $buildUrl(1) }}" class="{{ $item }} {{ $c['itemIdle'] }}">1</a>
             @else
-                <button type="button" @click="goToPage(1)" class="{{ $c['itemBase'] }} {{ $c['itemIdle'] }}">1</button>
+                <button type="button" @click="goToPage(1)" class="{{ $item }} {{ $c['itemIdle'] }}">1</button>
             @endif
         @endif
         @if($window['showDotsLeft'])
-            <span class="{{ $c['itemBase'] }} {{ $c['itemStatic'] }}">…</span>
+            <span class="{{ $dots.$seam }}">…</span>
+        @elseif($narrow['dotsLeft'] && $window['showFirst'])
+            <span class="{{ $dots.$seam }} {{ $c['narrowOnly'] }}">…</span>
         @endif
 
         {{-- Pages --}}
         @foreach($window['pages'] as $page)
+            @php $hide = in_array($page, $narrow['hide'], true) ? ' '.$c['narrowHide'] : ''; @endphp
+            @if($page === (int) $last && $narrow['dotsRight'])
+                <span class="{{ $dots }} {{ $c['narrowOnly'] }}">…</span>
+            @endif
             @if($page === (int) $current)
-                <button type="button" class="{{ $c['itemBase'] }} {{ $c['itemActive'] }}" aria-current="page">{{ $page }}</button>
+                <button type="button" class="{{ $item }} {{ $c['itemActive'] }}" aria-current="page">{{ $page }}</button>
             @elseif($baseUrl)
-                <a href="{{ $buildUrl($page) }}" class="{{ $c['itemBase'] }} {{ $c['itemIdle'] }}">{{ $page }}</a>
+                <a href="{{ $buildUrl($page) }}" class="{{ $item }} {{ $c['itemIdle'].$hide }}">{{ $page }}</a>
             @else
-                <button type="button" @click="goToPage({{ $page }})" class="{{ $c['itemBase'] }} {{ $c['itemIdle'] }}">{{ $page }}</button>
+                <button type="button" @click="goToPage({{ $page }})" class="{{ $item }} {{ $c['itemIdle'].$hide }}">{{ $page }}</button>
+            @endif
+            @if($page === 1 && $narrow['dotsLeft'])
+                <span class="{{ $dots.$seam }} {{ $c['narrowOnly'] }}">…</span>
             @endif
         @endforeach
 
         {{-- Dots + last page --}}
         @if($window['showDotsRight'])
-            <span class="{{ $c['itemBase'] }} {{ $c['itemStatic'] }}">…</span>
+            <span class="{{ $dots }}">…</span>
+        @elseif($narrow['dotsRight'] && $window['showLast'])
+            <span class="{{ $dots }} {{ $c['narrowOnly'] }}">…</span>
         @endif
         @if($window['showLast'])
             @if($baseUrl)
-                <a href="{{ $buildUrl($last) }}" class="{{ $c['itemBase'] }} {{ $c['itemIdle'] }}">{{ $last }}</a>
+                <a href="{{ $buildUrl($last) }}" class="{{ $item }} {{ $c['itemIdle'] }}">{{ $last }}</a>
             @else
-                <button type="button" @click="goToPage({{ (int) $last }})" class="{{ $c['itemBase'] }} {{ $c['itemIdle'] }}">{{ $last }}</button>
+                <button type="button" @click="goToPage({{ (int) $last }})" class="{{ $item }} {{ $c['itemIdle'] }}">{{ $last }}</button>
             @endif
         @endif
 
         {{-- Next --}}
         @if(!$hasMorePages)
-            <button type="button" class="{{ $c['itemBase'] }} {{ $c['itemDisabled'] }}" disabled aria-label="{{ $nextLabel }}">
+            <button type="button" class="{{ $item }} {{ $c['itemDisabled'] }}" disabled aria-label="{{ $nextLabel }}">
                 <x-i type="alt-arrow-right" variant="linear" class="{{ $iconSize }}" />
             </button>
         @elseif($baseUrl)
-            <a href="{{ $buildUrl($current + 1) }}" class="{{ $c['itemBase'] }} {{ $c['itemIdle'] }}" aria-label="{{ $nextLabel }}">
+            <a href="{{ $buildUrl($current + 1) }}" class="{{ $item }} {{ $c['itemIdle'] }}" aria-label="{{ $nextLabel }}">
                 <x-i type="alt-arrow-right" variant="linear" class="{{ $iconSize }}" />
             </a>
         @else
-            <button type="button" @click="goToPage(current + 1)" class="{{ $c['itemBase'] }} {{ $c['itemIdle'] }}" aria-label="{{ $nextLabel }}">
+            <button type="button" @click="goToPage(current + 1)" class="{{ $item }} {{ $c['itemIdle'] }}" aria-label="{{ $nextLabel }}">
                 <x-i type="alt-arrow-right" variant="linear" class="{{ $iconSize }}" />
             </button>
         @endif

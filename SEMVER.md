@@ -52,6 +52,12 @@ If you depend on this package in a production app, pin to a specific patch (`^0.
 
 A non-exhaustive audit trail of intentional breaking changes during `0.x`. Defaults flipped quietly (without a release-note callout) do not appear here; they don't exist.
 
+### v0.27.1 (and html-v0.2.1) — 2026-12-24 — phone widths
+
+Not a default flip, but visible below 640px: `<x-pagination.full>` hides the neighbours of the current page when the row would not fit, and
+`<x-theme-tune-switcher>` leaves the category label out of its button and may use two lines. `<x-popover>`, `<x-tooltip>` and the two
+switchers move a panel sideways when part of it would be off the screen, at any width. A panel that fits stays where it was.
+
 ### v0.27.0 (and html-v0.2.0) — 2026-12-24 — spacing by axis
 
 - **Default flip — tune spacing moves on the vertical axis only.** Horizontal t-shirt spacing (`px-*`, `mx-*`, `gap-x-*`,

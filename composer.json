@@ -33,6 +33,7 @@
     "scripts": {
         "test": [
             "@php tests/Compose/run.php",
+            "@php tests/Compose/narrow-pages.php",
             "@php tests/Look/run.php",
             "@php tests/Id/run.php",
             "@php tests/Lint/run.php",

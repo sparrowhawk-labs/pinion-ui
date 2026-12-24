@@ -77,6 +77,7 @@
         tunes: @js(array_values($tuneList)),
         mode: 'light',
         open: false,
+        {!! pn_keep_on_screen() !!},
         pairOf(id) {
             for (const g of this.groups) for (const t of g.items) {
                 if (t.light === id || t.dark === id) return t;
@@ -119,7 +120,8 @@
     </button>
 
     <div x-show="open" x-cloak x-transition.opacity.duration.100ms
-        class="absolute {{ $dropPos }} z-50 {{ $width }} rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
+        x-init="new ResizeObserver(() => keepOnScreen($el)).observe($el)" x-on:resize.window="keepOnScreen($el)"
+        class="absolute {{ $dropPos }} z-50 {{ $width }} max-w-[calc(100vw-1rem)] rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
         @if ($attribution)
         {{-- Attribution link — pinned OUTSIDE the scrollable body at the panel's
              top-right, so it stays visible while the sections scroll. --}}

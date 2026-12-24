@@ -91,7 +91,7 @@ export const components = [
     note: 'The highlighted language is computed on the server. Move the highlight by hand on each language’s page.' },
   // ── Overlay ────────────────────────────────────────────────────────────
   { slug: 'modal', group: 'Overlay', blade: `<x-modal id="confirm" title="Delete project?"><x-slot:trigger><x-button color="error">Delete</x-button></x-slot:trigger><p class="text-sm">This cannot be undone.</p><x-slot:actions><x-button appearance="outline" color="neutral" x-on:click="open = false">Cancel</x-button><x-button color="error" x-on:click="open = false; $dispatch('confirm-yes')">Delete</x-button></x-slot:actions></x-modal>`,
-    note: 'Open it from your own code: window.dispatchEvent(new CustomEvent("open-modal-confirm")). The red button closes it and sends “confirm-yes” to window.', guide: ['Ask before deleting a table row', 'ask-before-deleting-a-table-row'] },
+    note: 'To open it from your own button: onclick="window.dispatchEvent(new CustomEvent(\'open-modal-confirm\'))". To run your code when a visitor presses the red button: window.addEventListener("confirm-yes", () => { … }).', guide: ['Ask before deleting a table row', 'ask-before-deleting-a-table-row'] },
   { slug: 'tooltip', group: 'Overlay', blade: `<x-tooltip text="Copied to clipboard"><x-button appearance="outline" color="neutral">Hover me</x-button></x-tooltip>` },
   { slug: 'popover', group: 'Overlay', blade: `<x-popover><x-slot:triggerSlot><x-button appearance="outline" color="neutral">Help</x-button></x-slot:triggerSlot><p class="text-sm">Use the email you signed up with.</p></x-popover>` },
   // ── Look & page ────────────────────────────────────────────────────────

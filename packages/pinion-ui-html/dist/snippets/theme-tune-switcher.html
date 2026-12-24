@@ -1,5 +1,5 @@
 <div data-pinion class="flex justify-end">
-  <div class="tune-exempt relative inline-flex items-center gap-3" x-data="{
+  <div class="tune-exempt relative inline-flex items-center gap-3 [@media(pointer:coarse)]:gap-y-[18px] max-sm:flex-wrap max-sm:justify-end max-sm:max-w-full" x-data="{
         theme: false ? (localStorage.getItem('pn-theme') || document.documentElement.dataset.theme || 'pinion') : (document.documentElement.dataset.theme || 'pinion'),
         tune: false ? (localStorage.getItem('pn-tune') || document.documentElement.dataset.tune || 'default') : (document.documentElement.dataset.tune || 'default'),
         groups: JSON.parse('[{\u0022label\u0022:\u0022Brand\u0022,\u0022items\u0022:[{\u0022name\u0022:\u0022pinion\u0022,\u0022light\u0022:\u0022pinion\u0022,\u0022dark\u0022:\u0022pinion-dark\u0022,\u0022cat\u0022:\u0022Brand\u0022}]},{\u0022label\u0022:\u0022Mood\u0022,\u0022items\u0022:[{\u0022name\u0022:\u0022monokai\u0022,\u0022light\u0022:\u0022monokai\u0022,\u0022dark\u0022:\u0022monokai-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022neotokyo\u0022,\u0022light\u0022:\u0022neotokyo\u0022,\u0022dark\u0022:\u0022neotokyo-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022frost\u0022,\u0022light\u0022:\u0022frost\u0022,\u0022dark\u0022:\u0022frost-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022ember\u0022,\u0022light\u0022:\u0022ember\u0022,\u0022dark\u0022:\u0022ember-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022vapor\u0022,\u0022light\u0022:\u0022vapor\u0022,\u0022dark\u0022:\u0022vapor-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022botanical\u0022,\u0022light\u0022:\u0022botanical\u0022,\u0022dark\u0022:\u0022botanical-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022solar\u0022,\u0022light\u0022:\u0022solar\u0022,\u0022dark\u0022:\u0022solar-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022zen\u0022,\u0022light\u0022:\u0022zen\u0022,\u0022dark\u0022:\u0022zen-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022pop\u0022,\u0022light\u0022:\u0022pop\u0022,\u0022dark\u0022:\u0022pop-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022verdigris\u0022,\u0022light\u0022:\u0022verdigris\u0022,\u0022dark\u0022:\u0022verdigris-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022bigblue\u0022,\u0022light\u0022:\u0022bigblue\u0022,\u0022dark\u0022:\u0022bigblue-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022led\u0022,\u0022light\u0022:\u0022led\u0022,\u0022dark\u0022:\u0022led-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022synth\u0022,\u0022light\u0022:\u0022synth\u0022,\u0022dark\u0022:\u0022synth-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022phosphor\u0022,\u0022light\u0022:\u0022phosphor\u0022,\u0022dark\u0022:\u0022phosphor-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022nixie\u0022,\u0022light\u0022:\u0022nixie\u0022,\u0022dark\u0022:\u0022nixie-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022},{\u0022name\u0022:\u0022macaron\u0022,\u0022light\u0022:\u0022macaron\u0022,\u0022dark\u0022:\u0022macaron-dark\u0022,\u0022cat\u0022:\u0022Mood\u0022}]},{\u0022label\u0022:\u0022SaaS\u0022,\u0022items\u0022:[{\u0022name\u0022:\u0022payments\u0022,\u0022light\u0022:\u0022payments\u0022,\u0022dark\u0022:\u0022payments-dark\u0022,\u0022cat\u0022:\u0022SaaS\u0022},{\u0022name\u0022:\u0022docs\u0022,\u0022light\u0022:\u0022docs\u0022,\u0022dark\u0022:\u0022docs-dark\u0022,\u0022cat\u0022:\u0022SaaS\u0022},{\u0022name\u0022:\u0022mono\u0022,\u0022light\u0022:\u0022mono\u0022,\u0022dark\u0022:\u0022mono-dark\u0022,\u0022cat\u0022:\u0022SaaS\u0022},{\u0022name\u0022:\u0022ops\u0022,\u0022light\u0022:\u0022ops\u0022,\u0022dark\u0022:\u0022ops-dark\u0022,\u0022cat\u0022:\u0022SaaS\u0022},{\u0022name\u0022:\u0022finance\u0022,\u0022light\u0022:\u0022finance\u0022,\u0022dark\u0022:\u0022finance-dark\u0022,\u0022cat\u0022:\u0022SaaS\u0022},{\u0022name\u0022:\u0022people\u0022,\u0022light\u0022:\u0022people\u0022,\u0022dark\u0022:\u0022people-dark\u0022,\u0022cat\u0022:\u0022SaaS\u0022},{\u0022name\u0022:\u0022health\u0022,\u0022light\u0022:\u0022health\u0022,\u0022dark\u0022:\u0022health-dark\u0022,\u0022cat\u0022:\u0022SaaS\u0022},{\u0022name\u0022:\u0022analytics\u0022,\u0022light\u0022:\u0022analytics\u0022,\u0022dark\u0022:\u0022analytics-dark\u0022,\u0022cat\u0022:\u0022SaaS\u0022},{\u0022name\u0022:\u0022devtool\u0022,\u0022light\u0022:\u0022devtool\u0022,\u0022dark\u0022:\u0022devtool-dark\u0022,\u0022cat\u0022:\u0022SaaS\u0022},{\u0022name\u0022:\u0022comms\u0022,\u0022light\u0022:\u0022comms\u0022,\u0022dark\u0022:\u0022comms-dark\u0022,\u0022cat\u0022:\u0022SaaS\u0022},{\u0022name\u0022:\u0022growth\u0022,\u0022light\u0022:\u0022growth\u0022,\u0022dark\u0022:\u0022growth-dark\u0022,\u0022cat\u0022:\u0022SaaS\u0022}]},{\u0022label\u0022:\u0022Industry\u0022,\u0022items\u0022:[{\u0022name\u0022:\u0022commerce\u0022,\u0022light\u0022:\u0022commerce\u0022,\u0022dark\u0022:\u0022commerce-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022education\u0022,\u0022light\u0022:\u0022education\u0022,\u0022dark\u0022:\u0022education-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022legal\u0022,\u0022light\u0022:\u0022legal\u0022,\u0022dark\u0022:\u0022legal-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022logistics\u0022,\u0022light\u0022:\u0022logistics\u0022,\u0022dark\u0022:\u0022logistics-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022media\u0022,\u0022light\u0022:\u0022media\u0022,\u0022dark\u0022:\u0022media-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022security\u0022,\u0022light\u0022:\u0022security\u0022,\u0022dark\u0022:\u0022security-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022kids\u0022,\u0022light\u0022:\u0022kids\u0022,\u0022dark\u0022:\u0022kids-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022wellness\u0022,\u0022light\u0022:\u0022wellness\u0022,\u0022dark\u0022:\u0022wellness-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022civic\u0022,\u0022light\u0022:\u0022civic\u0022,\u0022dark\u0022:\u0022civic-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022atelier\u0022,\u0022light\u0022:\u0022atelier\u0022,\u0022dark\u0022:\u0022atelier-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022estate\u0022,\u0022light\u0022:\u0022estate\u0022,\u0022dark\u0022:\u0022estate-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022food\u0022,\u0022light\u0022:\u0022food\u0022,\u0022dark\u0022:\u0022food-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022travel\u0022,\u0022light\u0022:\u0022travel\u0022,\u0022dark\u0022:\u0022travel-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022creative\u0022,\u0022light\u0022:\u0022creative\u0022,\u0022dark\u0022:\u0022creative-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022agri\u0022,\u0022light\u0022:\u0022agri\u0022,\u0022dark\u0022:\u0022agri-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022},{\u0022name\u0022:\u0022factory\u0022,\u0022light\u0022:\u0022factory\u0022,\u0022dark\u0022:\u0022factory-dark\u0022,\u0022cat\u0022:\u0022Industry\u0022}]},{\u0022label\u0022:\u0022Tonal\u0022,\u0022items\u0022:[{\u0022name\u0022:\u0022carbon\u0022,\u0022light\u0022:\u0022carbon\u0022,\u0022dark\u0022:\u0022carbon-dark\u0022,\u0022cat\u0022:\u0022Tonal\u0022},{\u0022name\u0022:\u0022glyph\u0022,\u0022light\u0022:\u0022glyph\u0022,\u0022dark\u0022:\u0022glyph-dark\u0022,\u0022cat\u0022:\u0022Tonal\u0022},{\u0022name\u0022:\u0022noir\u0022,\u0022light\u0022:\u0022noir\u0022,\u0022dark\u0022:\u0022noir-dark\u0022,\u0022cat\u0022:\u0022Tonal\u0022},{\u0022name\u0022:\u0022tide\u0022,\u0022light\u0022:\u0022tide\u0022,\u0022dark\u0022:\u0022tide-dark\u0022,\u0022cat\u0022:\u0022Tonal\u0022},{\u0022name\u0022:\u0022nocturne\u0022,\u0022light\u0022:\u0022nocturne\u0022,\u0022dark\u0022:\u0022nocturne-dark\u0022,\u0022cat\u0022:\u0022Tonal\u0022},{\u0022name\u0022:\u0022clay\u0022,\u0022light\u0022:\u0022clay\u0022,\u0022dark\u0022:\u0022clay-dark\u0022,\u0022cat\u0022:\u0022Tonal\u0022},{\u0022name\u0022:\u0022moss\u0022,\u0022light\u0022:\u0022moss\u0022,\u0022dark\u0022:\u0022moss-dark\u0022,\u0022cat\u0022:\u0022Tonal\u0022},{\u0022name\u0022:\u0022quartz\u0022,\u0022light\u0022:\u0022quartz\u0022,\u0022dark\u0022:\u0022quartz-dark\u0022,\u0022cat\u0022:\u0022Tonal\u0022},{\u0022name\u0022:\u0022midnight\u0022,\u0022light\u0022:\u0022midnight\u0022,\u0022dark\u0022:\u0022midnight-dark\u0022,\u0022cat\u0022:\u0022Tonal\u0022},{\u0022name\u0022:\u0022glacier\u0022,\u0022light\u0022:\u0022glacier\u0022,\u0022dark\u0022:\u0022glacier-dark\u0022,\u0022cat\u0022:\u0022Tonal\u0022},{\u0022name\u0022:\u0022signal\u0022,\u0022light\u0022:\u0022signal\u0022,\u0022dark\u0022:\u0022signal-dark\u0022,\u0022cat\u0022:\u0022Tonal\u0022}]}]'),
@@ -7,6 +7,15 @@
         tunes: JSON.parse('[\u0022default\u0022,\u0022minimal\u0022,\u0022sharp\u0022,\u0022corporate\u0022,\u0022tech\u0022,\u0022brutal\u0022,\u0022editorial\u0022,\u0022luxury\u0022,\u0022soft\u0022,\u0022plush\u0022,\u0022pixel\u0022,\u0022draft\u0022,\u0022proto\u0022]'),
         mode: 'light',
         themeOpen: false, tuneOpen: false,
+        keepOnScreen(el) {
+            ['margin-left', 'margin-right', '--pn-shift'].forEach((p) =&gt; el.style.removeProperty(p));
+            const half = el.offsetWidth / 2, box = el.getBoundingClientRect(), mid = box.left + box.width / 2, screen = document.documentElement.clientWidth;
+            if (!half || (mid - half &gt;= 0 &amp;&amp; mid + half &lt;= screen)) return;
+            const by = Math.max(8 - mid + half, Math.min(0, screen - 8 - mid - half)), css = getComputedStyle(el), left = parseFloat(css.marginLeft), right = parseFloat(css.marginRight);
+            el.style.marginLeft = `${left + by}px`;
+            el.style.marginRight = `${right - by}px`;
+            el.style.setProperty('--pn-shift', `${by}px`);
+        },
         pairOf(id) {
             for (const g of this.groups) for (const t of g.items) {
                 if (t.light === id || t.dark === id) return t;
@@ -36,7 +45,7 @@
             document.documentElement.dataset.tune = this.tune;
         },
     }">
-    <button type="button" x-on:click="setMode(mode === 'dark' ? 'light' : 'dark')" class="p-1 rounded text-base-content/60 hover:bg-base-200 transition-colors cursor-pointer" x-bind:aria-label="mode === 'dark' ? 'Switch to light themes' : 'Switch to dark themes'" x-bind:title="mode === 'dark' ? 'Light themes' : 'Dark themes'">
+    <button type="button" x-on:click="setMode(mode === 'dark' ? 'light' : 'dark')" class="relative before:absolute before:left-1/2 before:top-1/2 before:hidden before:h-full before:min-h-[44px] before:w-full before:min-w-[44px] before:-translate-x-1/2 before:-translate-y-1/2 before:content-[''] [@media(pointer:coarse)]:before:block p-1 rounded text-base-content/60 hover:bg-base-200 transition-colors cursor-pointer" x-bind:aria-label="mode === 'dark' ? 'Switch to light themes' : 'Switch to dark themes'" x-bind:title="mode === 'dark' ? 'Light themes' : 'Dark themes'">
       <span x-show="mode === 'dark'" x-cloak>
         <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"></path>
@@ -48,17 +57,17 @@
         </svg>
       </span>
     </button>
-    <div class="flex items-center gap-2 relative" x-on:click.outside="themeOpen = false" x-on:keydown.escape.window="themeOpen = false">
+    <div class="flex items-center gap-2 relative max-sm:min-w-0" x-on:click.outside="themeOpen = false" x-on:keydown.escape.window="themeOpen = false">
       <label class="text-xs font-medium text-base-content/60">Theme</label>
-      <button type="button" x-on:click="themeOpen = !themeOpen" x-bind:aria-expanded="themeOpen" x-bind:title="theme" aria-label="Theme" class="text-xs px-2 py-1 rounded border border-base-300 bg-base-100 hover:bg-base-200 transition-colors flex items-center gap-1.5 cursor-pointer">
+      <button type="button" x-on:click="themeOpen = !themeOpen" x-bind:aria-expanded="themeOpen" x-bind:title="theme" aria-label="Theme" class="relative before:absolute before:left-1/2 before:top-1/2 before:hidden before:h-full before:min-h-[44px] before:w-full before:min-w-[44px] before:-translate-x-1/2 before:-translate-y-1/2 before:content-[''] [@media(pointer:coarse)]:before:block max-sm:min-w-0 text-xs px-2 py-1 rounded border border-base-300 bg-base-100 hover:bg-base-200 transition-colors flex items-center gap-1.5 cursor-pointer">
         <span x-bind:data-theme="theme" class="inline-flex shrink-0 items-center gap-1 px-1.5 py-0.5 rounded bg-base-100 border border-base-content/20">
           <span class="size-2 rounded-full bg-primary"></span>
           <span class="size-2 rounded-full bg-secondary"></span>
           <span class="size-2 rounded-full bg-accent"></span>
         </span>
-        <span x-text="theme"></span>
+        <span class="max-sm:truncate" x-text="theme"></span>
         <template x-if="grouped &amp;&amp; catOf(theme)">
-          <span class="inline-flex items-center gap-1 text-[9px] font-semibold uppercase tracking-wide text-base-content/45">
+          <span class="inline-flex max-sm:hidden items-center gap-1 text-[9px] font-semibold uppercase tracking-wide text-base-content/45">
             <span class="size-1.5 rounded-full" x-bind:class="catColor[catOf(theme)]"></span>
             <span x-text="catOf(theme)"></span>
           </span>
@@ -69,7 +78,7 @@
           </svg>
         </span>
       </button>
-      <div x-show="themeOpen" x-cloak x-transition.opacity.duration.100ms="" class="absolute top-full right-0 mt-1 z-50 w-64 rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
+      <div x-show="themeOpen" x-cloak x-transition.opacity.duration.100ms="" x-init="new ResizeObserver(() =&gt; keepOnScreen($el)).observe($el)" x-on:resize.window="keepOnScreen($el)" class="absolute top-full right-0 mt-1 z-50 w-64 max-w-[calc(100vw-1rem)] rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
         <div class="flex justify-end px-2.5 pt-1.5 -mb-0.5">
           <a href="https://github.com/sparrowhawk-labs/pinion-ui" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[9px] leading-none text-base-content/25 hover:text-base-content/60 transition-colors" title="Built with pinion-ui" aria-label="Built with pinion-ui">
             <span class="size-2">
@@ -92,7 +101,7 @@
               <ul>
                 <template x-for="t in g.items" x-bind:key="t.name">
                   <li>
-                    <button type="button" x-on:click="setTheme(t)" role="option" x-bind:aria-selected="isActive(t)" class="flex items-center gap-2.5 w-full px-3 py-1.5 text-xs hover:bg-base-200 transition-colors text-left" x-bind:class="isActive(t) ? 'bg-base-200 font-semibold' : ''">
+                    <button type="button" x-on:click="setTheme(t)" role="option" x-bind:aria-selected="isActive(t)" class="flex items-center gap-2.5 w-full px-3 py-1.5 [@media(pointer:coarse)]:min-h-[44px] text-xs hover:bg-base-200 transition-colors text-left" x-bind:class="isActive(t) ? 'bg-base-200 font-semibold' : ''">
                       <span x-bind:data-theme="idFor(t)" class="inline-flex shrink-0 items-center gap-1 px-2 py-1.5 rounded-md bg-base-100 border border-base-content/20">
                         <span class="size-2 rounded-full bg-primary"></span>
                         <span class="size-2 rounded-full bg-secondary"></span>
@@ -113,9 +122,9 @@
         </ul>
       </div>
     </div>
-    <div class="flex items-center gap-2 relative" x-on:click.outside="tuneOpen = false" x-on:keydown.escape.window="tuneOpen = false">
+    <div class="flex items-center gap-2 relative max-sm:min-w-0" x-on:click.outside="tuneOpen = false" x-on:keydown.escape.window="tuneOpen = false">
       <label class="text-xs font-medium text-base-content/60">Tune</label>
-      <button type="button" x-on:click="tuneOpen = !tuneOpen" x-bind:aria-expanded="tuneOpen" x-bind:title="tune" aria-label="Tune" class="text-xs px-2 py-1 rounded border border-base-300 bg-base-100 hover:bg-base-200 transition-colors flex items-center gap-1.5 cursor-pointer">
+      <button type="button" x-on:click="tuneOpen = !tuneOpen" x-bind:aria-expanded="tuneOpen" x-bind:title="tune" aria-label="Tune" class="relative before:absolute before:left-1/2 before:top-1/2 before:hidden before:h-full before:min-h-[44px] before:w-full before:min-w-[44px] before:-translate-x-1/2 before:-translate-y-1/2 before:content-[''] [@media(pointer:coarse)]:before:block max-sm:min-w-0 text-xs px-2 py-1 rounded border border-base-300 bg-base-100 hover:bg-base-200 transition-colors flex items-center gap-1.5 cursor-pointer">
         <span class="leading-none" x-text="tune"></span>
         <span x-bind:class="tuneOpen ? 'rotate-180' : ''" class="inline-flex transition-transform">
           <svg class="size-3 text-base-content/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -123,7 +132,7 @@
           </svg>
         </span>
       </button>
-      <div x-show="tuneOpen" x-cloak x-transition.opacity.duration.100ms="" class="absolute top-full right-0 mt-1 z-50 w-60 rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
+      <div x-show="tuneOpen" x-cloak x-transition.opacity.duration.100ms="" x-init="new ResizeObserver(() =&gt; keepOnScreen($el)).observe($el)" x-on:resize.window="keepOnScreen($el)" class="absolute top-full right-0 mt-1 z-50 w-60 max-w-[calc(100vw-1rem)] rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
         <div class="flex justify-end px-2.5 pt-1.5 -mb-0.5">
           <a href="https://github.com/sparrowhawk-labs/pinion-ui" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[9px] leading-none text-base-content/25 hover:text-base-content/60 transition-colors" title="Built with pinion-ui" aria-label="Built with pinion-ui">
             <span class="size-2">
@@ -137,7 +146,7 @@
         <ul role="listbox" class="max-h-96 overflow-y-auto py-1">
           <template x-for="t in tunes" x-bind:key="t">
             <li>
-              <button type="button" x-on:click="setTune(t)" role="option" x-bind:aria-selected="tune === t" class="flex items-center gap-2 w-full px-3 py-2 hover:bg-base-200 transition-colors text-left" x-bind:class="tune === t ? 'bg-base-200' : ''">
+              <button type="button" x-on:click="setTune(t)" role="option" x-bind:aria-selected="tune === t" class="flex items-center gap-2 w-full px-3 py-2 [@media(pointer:coarse)]:min-h-[44px] hover:bg-base-200 transition-colors text-left" x-bind:class="tune === t ? 'bg-base-200' : ''">
                 <span x-bind:data-tune="t" class="text-sm leading-none" x-text="'Aa ' + t"></span>
                 <span x-show="tune === t">
                   <svg class="ml-auto size-3 text-primary" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

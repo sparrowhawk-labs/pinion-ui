@@ -325,3 +325,32 @@ if (!function_exists('pn_id_store')) {
         return $fallback ??= new \ArrayObject();
     }
 }
+
+if (! function_exists('pn_keep_on_screen')) {
+    /**
+     * Source of an Alpine method, `keepOnScreen(el)`, for the x-data of a component with a floating panel.
+     * CSS places the panel next to its trigger; on a phone that can put part of it off the screen, where it
+     * cannot be scrolled to. This moves the panel sideways, only when it would stick out, to 8px from the edge.
+     *
+     * Use it on the panel:
+     *   x-init="new ResizeObserver(() => keepOnScreen($el)).observe($el)" x-on:resize.window="keepOnScreen($el)"
+     * A ResizeObserver runs each time x-show makes the panel visible, before it is painted.
+     *
+     * It moves with margins because Tailwind's `transition` would animate a transform. `--pn-shift` tells an arrow
+     * inside the panel how far to move back. No double quotes: the result sits inside an HTML attribute.
+     */
+    function pn_keep_on_screen(): string
+    {
+        return <<<'JS'
+keepOnScreen(el) {
+            ['margin-left', 'margin-right', '--pn-shift'].forEach((p) => el.style.removeProperty(p));
+            const half = el.offsetWidth / 2, box = el.getBoundingClientRect(), mid = box.left + box.width / 2, screen = document.documentElement.clientWidth;
+            if (!half || (mid - half >= 0 && mid + half <= screen)) return;
+            const by = Math.max(8 - mid + half, Math.min(0, screen - 8 - mid - half)), css = getComputedStyle(el), left = parseFloat(css.marginLeft), right = parseFloat(css.marginRight);
+            el.style.marginLeft = `${left + by}px`;
+            el.style.marginRight = `${right - by}px`;
+            el.style.setProperty('--pn-shift', `${by}px`);
+        }
+JS;
+    }
+}

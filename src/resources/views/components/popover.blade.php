@@ -22,7 +22,7 @@
 @endphp
 
 <div
-    x-data="{ open: false }"
+    x-data="{ open: false, {!! pn_keep_on_screen() !!} }"
     @keydown.escape.window="open = false"
     {{ $attributes->merge(['class' => $c['root']]) }}
 >
@@ -36,6 +36,7 @@
     {{-- Panel --}}
     <div
         x-show="open"
+        x-init="new ResizeObserver(() => keepOnScreen($el)).observe($el)" x-on:resize.window="keepOnScreen($el)"
         x-cloak
         x-transition:enter="transition ease-out duration-150"
         x-transition:enter-start="opacity-0 scale-95"

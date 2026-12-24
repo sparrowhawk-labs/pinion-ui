@@ -24,6 +24,11 @@ class PaginationComposer
             'itemIdle'     => self::itemIdle(),
             'itemDisabled' => self::itemDisabled(),
             'itemStatic'   => self::itemStatic(),
+            'narrowItem'   => $size === 'sm' ? 'max-sm:px-[4px]' : 'max-sm:min-w-[44px] max-sm:px-[4px]',
+            'narrowDots'   => 'max-sm:min-w-[16px] max-sm:px-0',
+            'narrowHide'   => 'max-sm:hidden',
+            'narrowOnly'   => 'sm:hidden',
+            'narrowSeam'   => 'max-sm:border-r-0',
             'infoText'     => 'text-sm text-base-content/60',
             'pages'        => implode(',', $window['pages']),
             'showFirst'    => $window['showFirst'] ? '1' : '0',
@@ -50,6 +55,34 @@ class PaginationComposer
             'showLast'      => $end < $last,
             'showDotsLeft'  => $start > 2,
             'showDotsRight' => $end < $last - 1,
+        ];
+    }
+
+    /**
+     * What <x-pagination.full> shows below `sm`, where the whole window does not fit: seven to nine items of 44px
+     * need 308 to 396px and a phone leaves about 288. The neighbours of the current page go, because the arrows
+     * beside them do the same; the first, current and last page stay, with a "…" wherever pages are now skipped.
+     * A window that fits as it is stays as it is.
+     *
+     * @return array{hide: list<int>, dotsLeft: bool, dotsRight: bool, seam: bool} `dots*`: a "…" only a phone needs, right after
+     *         page 1 or right before the last page.
+     *         `seam`: the "…" before the current page drops its right border (see fusedBorder; the item that does so on
+     *         a wide screen is hidden).
+     */
+    public static function narrowPages(int $current, int $last, int $onEachSide = 1): array
+    {
+        $w       = self::windowPages($current, $last, $onEachSide);
+        $numbers = count($w['pages']) + (int) $w['showFirst'] + (int) $w['showLast'];
+        $dots    = (int) $w['showDotsLeft'] + (int) $w['showDotsRight'];
+        if ($numbers <= 3 || ($numbers === 4 && $dots === 0)) {
+            return ['hide' => [], 'dotsLeft' => false, 'dotsRight' => false, 'seam' => false];
+        }
+
+        return [
+            'hide'      => array_values(array_diff($w['pages'], [1, $current, $last])),
+            'dotsLeft'  => $current > 2 && ! $w['showDotsLeft'],
+            'dotsRight' => $current < $last - 1 && ! $w['showDotsRight'],
+            'seam'      => $current > 2,
         ];
     }
 

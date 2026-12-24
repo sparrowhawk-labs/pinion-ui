@@ -16,8 +16,8 @@ It is the same file as **Copy a starter page** in the gallery.
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.0/packages/pinion-ui-html/dist/pinion.css">
-  <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.0/packages/pinion-ui-html/dist/pinion.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.1/packages/pinion-ui-html/dist/pinion.css">
+  <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.1/packages/pinion-ui-html/dist/pinion.js"></script>
 </head>
 <body style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem">
 
@@ -58,8 +58,8 @@ For any other component, press **Whole page** in the [gallery](https://pinion-ui
 1. Add two lines to your `<head>`:
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.0/packages/pinion-ui-html/dist/pinion.css">
-   <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.0/packages/pinion-ui-html/dist/pinion.js"></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.1/packages/pinion-ui-html/dist/pinion.css">
+   <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.1/packages/pinion-ui-html/dist/pinion.js"></script>
    ```
 
 2. In the [gallery](https://pinion-ui.dev/html/), press **Copy HTML** on a component and paste it into your `<body>`.
@@ -96,7 +96,7 @@ The questions of an accordion are plain text, so they use `--color-base-content`
   The other way round too: your `button { … }` or `p { … }` rules do not reach the components. Your class rules (`.content p`) do.
 - **37 of the 57 components need only the CSS.** The gallery marks the ones that use `pinion.js`.
   Alpine.js is already inside it, so do not add Alpine yourself. If JavaScript is off or the script fails to load, accordion and tab content is shown in full.
-- **Size:** 50 KB CSS and 29 KB JS, gzipped, for everything.
+- **Size:** 51 KB CSS and 29 KB JS, gzipped, for everything.
 - **FAQ:** `accordion` keeps one answer open at a time and needs `pinion.js`. `collapse` (one per question) needs no JS. Both are fine.
 - **A notice or a banner** is `alert`. A message that appears and goes away is `notification-system`.
 - **Space around a component** is yours to add, for example `style="margin-top: 24px"`.
@@ -111,6 +111,19 @@ The questions of an accordion are plain text, so they use `--color-base-content`
 - **Adding an accordion item:** copy one whole `<div x-data="{ item: 'ship' }"> … </div>`, change `ship` to any new word, then change the question and the answer.
   **Adding a tab:** copy a button and the panel after it, and change `data-pn-tab` on both.
 - **Pasting the same component twice?** Give the second one new `id`, `for` and `name` values.
+
+## Update a page you made earlier
+
+1. Change the version in your two `<head>` lines to `@html-v0.2.1`.
+2. Copy these components from the [gallery](https://pinion-ui.dev/html/) and paste them again, if your page has them. The changes are in their HTML, so step 1 alone does not bring them.
+
+| The version in your two lines | Paste these again |
+|---|---|
+| `html-v0.1.0`, `html-v0.1.1` | `terminal` (**security fix**), and everything in the next row |
+| `html-v0.1.2` | `alert`, `collapse`, `input`, `menu-divider`: part of their spacing disappears in every look.<br>`card`, `dropdown`, `input-number`, `pagination`, `pin-input`, `radio-group`, `range-slider`, `select`, `stat`, `stat-group`, `textarea`, `timeline`: only if you set `data-tune` to something other than `default`; their heights and gaps are off.<br>And everything in the next row |
+| `html-v0.2.0` | For phones: `pagination`, `popover`, `settings-switcher`, `sidebar`, `theme-tune-switcher`, `tooltip`. The HTML you have keeps working as before, without the phone fix |
+
+A component that is not in the table does not need to be pasted again.
 
 ## Talk to your own code
 
@@ -155,7 +168,7 @@ The `table` snippet has two columns. For a third, copy one `<th>` and one `<td>`
 | Where | What happens |
 |---|---|
 | Version 0.1 | The HTML of a component may still change between versions. The address above names one version, so a page you made keeps working. |
-| Browsers | Every component is tested in the engines of Chrome, Safari and Firefox on a Mac. Not tested on a real phone yet. The CSS is built with Tailwind v4, which needs Chrome 111, Safari 16.4 or Firefox 128, or newer. |
+| Browsers | Every component is tested in the engines of Chrome, Safari and Firefox on a Mac, also at phone widths (320 to 430px) with touch. Not tested on a real phone yet. The CSS is built with Tailwind v4, which needs Chrome 111, Safari 16.4 or Firefox 128, or newer. |
 | `pagination`, `pagination-simple`, `lang-switcher` | Work, but the current page or language is fixed in the HTML. Write it for each page yourself. |
 | A page that uses Bootstrap | Everything works. Some colors and paddings follow Bootstrap, because both use names like `text-primary`. |
 | A page that already uses Tailwind | Use the Tailwind preset in [`pinion-ui-css`](../pinion-ui-css) instead. |
@@ -172,7 +185,7 @@ Most tunes name a Google Font. Load it yourself if you want it; without it the p
 
 `npm run build` expands the Blade components (needs a Laravel app with pinion-ui; set `PINION_APP`).
 `npm test` opens every component in the engines of Chrome, Safari and Firefox: look against the Laravel build,
-behavior with and without JS, inside a Bootstrap page and a hand-styled page, in React and in Vue. Results: [`test/RESULTS.md`](test/RESULTS.md).
+behavior with and without JS, nothing sticking out of a phone screen, inside a Bootstrap page and a hand-styled page, in React and in Vue. Results: [`test/RESULTS.md`](test/RESULTS.md).
 After a release, `node test/live.mjs` and `CDN=live node test/extras.mjs` run against the published files.
 
 Release: raise `version` in `package.json` and the addresses in this file, `npm run build`, `npm test`, commit, push the tag `html-v<version>`.

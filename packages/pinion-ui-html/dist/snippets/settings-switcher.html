@@ -7,6 +7,15 @@
         tunes: JSON.parse('[\u0022default\u0022,\u0022minimal\u0022,\u0022sharp\u0022,\u0022corporate\u0022,\u0022tech\u0022,\u0022brutal\u0022,\u0022editorial\u0022,\u0022luxury\u0022,\u0022soft\u0022,\u0022plush\u0022,\u0022pixel\u0022,\u0022draft\u0022,\u0022proto\u0022]'),
         mode: 'light',
         open: false,
+        keepOnScreen(el) {
+            ['margin-left', 'margin-right', '--pn-shift'].forEach((p) =&gt; el.style.removeProperty(p));
+            const half = el.offsetWidth / 2, box = el.getBoundingClientRect(), mid = box.left + box.width / 2, screen = document.documentElement.clientWidth;
+            if (!half || (mid - half &gt;= 0 &amp;&amp; mid + half &lt;= screen)) return;
+            const by = Math.max(8 - mid + half, Math.min(0, screen - 8 - mid - half)), css = getComputedStyle(el), left = parseFloat(css.marginLeft), right = parseFloat(css.marginRight);
+            el.style.marginLeft = `${left + by}px`;
+            el.style.marginRight = `${right - by}px`;
+            el.style.setProperty('--pn-shift', `${by}px`);
+        },
         pairOf(id) {
             for (const g of this.groups) for (const t of g.items) {
                 if (t.light === id || t.dark === id) return t;
@@ -50,7 +59,7 @@
         <span class="size-1.5 rounded-full bg-accent"></span>
       </span>
     </button>
-    <div x-show="open" x-cloak x-transition.opacity.duration.100ms="" class="absolute top-full right-0 mt-1 z-50 w-72 rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
+    <div x-show="open" x-cloak x-transition.opacity.duration.100ms="" x-init="new ResizeObserver(() =&gt; keepOnScreen($el)).observe($el)" x-on:resize.window="keepOnScreen($el)" class="absolute top-full right-0 mt-1 z-50 w-72 max-w-[calc(100vw-1rem)] rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
       <div class="flex justify-end px-2.5 pt-1.5 -mb-0.5">
         <a href="https://github.com/sparrowhawk-labs/pinion-ui" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[9px] leading-none text-base-content/25 hover:text-base-content/60 transition-colors" title="Built with pinion-ui" aria-label="Built with pinion-ui">
           <span class="size-2">

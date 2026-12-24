@@ -2,7 +2,7 @@
 
 Click-driven (or hover) panel that floats next to a trigger element. Sits between [`<x-dropdown>`](./dropdown.md) (menu-item semantics) and [`<x-tooltip>`](./tooltip.md) (hover-only, text-only) on the overlay spectrum: popover hosts **arbitrary content** — info card, mini form, confirmation prompt, etc.
 
-Positioning is **CSS-based** (no JS computation): pick one of four placements (`top` / `right` / `bottom` / `left`), the panel sits relative to the trigger. Trades layout freedom for predictability — for collision-aware placement, reach for Floating UI / `@alpinejs/anchor` and roll your own.
+Positioning is **CSS-based**: pick one of four placements (`top` / `right` / `bottom` / `left`), the panel sits relative to the trigger. A panel that would stick out of the screen moves sideways to 8px from the edge (v0.27.1), but never flips to another placement — for full collision-aware placement, reach for Floating UI / `@alpinejs/anchor` and roll your own.
 
 **Playground page**: [`pinion-ui-playground/resources/views/pages/popover.blade.php`](https://github.com/sparrowhawk-labs/pinion-ui-playground/blob/main/resources/views/pages/popover.blade.php) — full variant matrix and live demos.
 
@@ -150,6 +150,6 @@ Arrow positions mirror the panel's edge facing the trigger.
 
 - **Closing from inside**: panel content can close the popover with `x-on:click="open = false"` — the Alpine scope is shared with the wrapper, so `open` is in reach.
 - **Hover trigger limitation**: `trigger="hover"` opens on mouseenter and closes on mouseleave **of the trigger only**. Moving the cursor into the panel doesn't keep it open — don't use hover for popovers that contain inputs or buttons (use `'click'` for those).
-- **No viewport collision detection**: if the popover would clip outside the viewport, it just does — pick a placement that makes sense for where the trigger lives, or wrap the page section in `overflow-visible` etc. For auto-flip, integrate Floating UI.
+- **Left and right edges only**: the panel moves sideways to stay on the screen; it does not flip above or below. On a phone, `placement="left"` / `"right"` can end up over its trigger, so prefer `top` / `bottom` there. For auto-flip, integrate Floating UI.
 - **Arrow border**: the diamond's two visible edges are bordered (matching `border-base-300`) so the panel + arrow read as a single shape. With `arrow=false`, the panel still floats but no pointer.
 - **z-50**: the panel is at `z-50`. If your layout has higher-stacking siblings (sticky headers, modals), adjust via the wrapper's `class="z-..."` override on the **wrapper** (not the panel) since `relative` on the wrapper creates a new stacking context.

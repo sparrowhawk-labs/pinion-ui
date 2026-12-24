@@ -16,7 +16,7 @@
 @endphp
 
 <div
-    x-data="{ open: {{ $c['forceOpen'] ? 'true' : 'false' }} }"
+    x-data="{ open: {{ $c['forceOpen'] ? 'true' : 'false' }}, {!! pn_keep_on_screen() !!} }"
     @if(!$c['forceOpen'])
         x-on:mouseenter="open = true"
         x-on:mouseleave="open = false"
@@ -29,6 +29,7 @@
 
     <div
         x-show="open"
+        x-init="new ResizeObserver(() => keepOnScreen($el)).observe($el)" x-on:resize.window="keepOnScreen($el)"
         x-cloak
         role="tooltip"
         x-transition.opacity.duration.100ms

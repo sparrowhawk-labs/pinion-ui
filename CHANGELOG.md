@@ -7,6 +7,44 @@ carries the authoritative audit trail of intentional default flips during `0.x`)
 
 For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.md`.
 
+## [0.27.1] — 2026-12-24
+
+Phone fixes: six components stuck out of a 320–430px screen. On a wider screen nothing changes, unless a panel used to open
+partly off the screen. Also released for the plain HTML version as [`html-v0.2.1`](#html-v021--2026-12-24).
+
+### Fixed
+- **`<x-pagination.full>` fits on a phone.** Below 640px it hides the page numbers next to the current one (the arrows beside them
+  do the same) and keeps the first, current and last page: `‹ 1 … 5 … 20 ›`. Each button is still 44px wide or more in `md` and `lg`.
+  Before, the row was cut off on both sides of a 320px screen, and with `plush` on a 375px one.
+- **`<x-theme-tune-switcher>` fits on a phone.** Below 640px the bar goes onto a second line when it needs to, and the small
+  category label is left out of the button (the open list still shows it). Before, the light/dark button was off the left edge.
+  On touch screens each control now answers to a 44px area and the list rows are 44px tall.
+- **Panels stay on the screen.** `<x-popover>`, `<x-tooltip>`, `<x-theme-tune-switcher>` and `<x-settings-switcher>` move
+  sideways, only when part of the panel would be off the screen. The arrow keeps pointing at its button. A long tooltip wraps on a phone.
+- **`<x-sidebar>`** is never wider than the screen (`size="lg"`, or `md` with the `pixel` tune).
+
+Nothing to change in your code: run `composer update sparrowhawk-labs/pinion-ui` and rebuild your CSS (`npm run build`).
+
+## [html-v0.2.1] — 2026-12-24
+
+Plain HTML version ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README.md)). Same phone fixes as Laravel [`0.27.1`](#0271--2026-12-24).
+
+### How to update
+1. Change the version in your two `<head>` lines to `@html-v0.2.1`.
+2. Paste these components again, if your page has them. The changes are in their HTML, so step 1 alone does not bring them.
+
+| The version in your two lines | Paste these again |
+|---|---|
+| `html-v0.1.0`, `html-v0.1.1` | `terminal` (**security fix**), and everything in the next row |
+| `html-v0.1.2` | `alert`, `collapse`, `input`, `menu-divider`: part of their spacing disappears in every look.<br>`card`, `dropdown`, `input-number`, `pagination`, `pin-input`, `radio-group`, `range-slider`, `select`, `stat`, `stat-group`, `textarea`, `timeline`: only if you set `data-tune` to something other than `default`; their heights and gaps are off.<br>And everything in the next row |
+| `html-v0.2.0` | For phones: `pagination`, `popover`, `settings-switcher`, `sidebar`, `theme-tune-switcher`, `tooltip`. The HTML you have keeps working as before, without the phone fix |
+
+A component that is not in the table does not need to be pasted again.
+
+### Fixed
+- `pagination`, `popover`, `settings-switcher`, `sidebar`, `theme-tune-switcher` and `tooltip` no longer stick out of a 320–430px screen. Details: Laravel [`0.27.1`](#0271--2026-12-24).
+- The `html-v0.2.0` notes said that pasted HTML continues to work after changing the two lines. That was wrong; they are corrected below.
+
 ## [0.27.0] — 2026-12-24
 
 **Default look changes** for every tune except `default` (with a mouse). Also released for the plain HTML version as [`html-v0.2.0`](#html-v020--2026-12-24).
@@ -37,8 +75,11 @@ Plain HTML version ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README
 
 ### Changed
 - **Default flip — same vertical-only tune spacing and 32–48px control heights as Laravel `0.27.0`.** Horizontal spacing stays the same across tunes.
-- To upgrade, change the jsDelivr tag in your two `<head>` lines from `@html-v0.1.2` to `@html-v0.2.0`. Pasted component HTML continues to work; re-paste only if you want the updated t-shirt vertical classes (`py-md`, etc.).
-  - Coming from `html-v0.1.0` or `html-v0.1.1`? Also re-paste the `terminal` snippet for the security fix introduced in [`html-v0.1.2`](#html-v012--2026-12-24). (`dist/snippets/terminal.html` in `html-v0.2.0` includes the fix.)
+- **To upgrade from an older version, change the two `<head>` lines and paste some components again.** With only the two lines changed,
+  `alert`, `collapse`, `input` and `menu-divider` lose part of their spacing (an `alert` shrinks from 80 to 48px), and twelve more have
+  the wrong height in tunes other than `default`. Go straight to `html-v0.2.1`: its [How to update](#html-v021--2026-12-24) lists every component.
+  - Coming from `html-v0.1.0` or `html-v0.1.1`? Paste `terminal` again too, for the [security fix](#html-v012--2026-12-24).
+  - *Corrected on 2026-12-24. This entry first said that pasted component HTML continues to work, which was wrong.*
 - To keep the previous look, override `--ovr-h-field-md` / `--ovr-space-lg`, set `data-tune-density="normal"`, or stay on `@html-v0.1.2`.
 
 ### Fixed
@@ -87,6 +128,7 @@ fix as Laravel [`0.26.6`](#0266--2026-12-24).
 ### Fixed
 - **`terminal`:** the prompt and the command are on one line again, without the empty line and the wide indent before them
   (also included in the re-pasted HTML snippet, not in `pinion.js` / `pinion.css`).
+
 ## [html-v0.1.1] — 2026-12-23
 
 Plain HTML version only ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README.md)). Nothing changes for the Laravel package.

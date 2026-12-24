@@ -15,5 +15,7 @@ await Promise.all(ENGINES.flatMap(([e, parts, workers]) => Array.from({ length: 
   rmSync(`.cache/${e}-${i + 1}/results.json`, { force: true });
   return run('run.mjs', { BROWSER: e, WORKERS: workers, SHARD: `${i + 1}/${parts}` });
 })));
+// Phone widths last: it opens the most pages, and wants the machine to itself.
+const narrow = await Promise.all(ENGINES.flatMap(([e, parts]) => Array.from({ length: Math.min(parts, 2) }, (_, i) => run('narrow.mjs', { BROWSER: e, WORKERS: 4, SHARD: `${i + 1}/${Math.min(parts, 2)}` }))));
 const report = await run('report.mjs', {}, true); // decides: it checks the failures of the runs above once more
-process.exit(extras.every(Boolean) && report ? 0 : 1);
+process.exit([...extras, ...narrow, report].every(Boolean) ? 0 : 1);

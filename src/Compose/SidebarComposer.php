@@ -76,6 +76,7 @@ class SidebarComposer
             self::sideAnchor($side),
             'h-full',
             self::sizeWidth($size),
+            'max-w-full', // w-80 / w-96 are wider than a small phone
             'bg-base-100 text-base-content',
             $borderSide,
             // Functional overlay with only ONE perimeter border (the edge it

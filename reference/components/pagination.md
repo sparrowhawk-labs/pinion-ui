@@ -33,6 +33,10 @@ Full pagination control — Prev / first / dots / numbered window / dots / last 
 
 All other attributes pass through to the wrapper `<div>`.
 
+## On a phone
+
+Below 640px, when the row would not fit, the page numbers next to the current one are hidden and the first, current and last page stay: `‹ 1 … 5 … 20 ›`. The prev / next arrows reach the hidden ones. Buttons stay at least 44px wide (`md`, `lg`). It is CSS only; there is nothing to set. (v0.27.1)
+
 ## Slots
 
 None.

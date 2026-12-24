@@ -50,15 +50,21 @@
     $tuneList  = $tunes ?? pn_tunes();
     // compact = icon-only triggers (dots chip / Aa / sun-moon), labels and value text hidden;
     // hover titles keep the current values discoverable. Attribution stays via the pinned dropdown links.
-    $gap  = $compact ? 'gap-1.5' : 'gap-3';
+    $gap  = $compact ? 'gap-1.5 [@media(pointer:coarse)]:gap-3' : 'gap-3 [@media(pointer:coarse)]:gap-y-[18px]';
     $pad  = $compact ? 'px-2 py-1.5' : 'px-3 py-2';
     // tune-exempt (tune.css): the switcher is site chrome — a control that CHANGES the
     // tune must not itself be re-rendered by it (pinned base font, no draft rough
     // filter, static radius/border/shadow instead of tune tokens). Per-option
     // previews inside the dropdowns still track their OWN data-tune/data-theme.
+    // Phones (max-sm): the bar goes onto a second line instead of off the screen. Wider than that it never wraps, so a
+    // crowded desktop header keeps its layout.
+    $narrow = 'max-sm:flex-wrap '.($align === 'left' ? '' : 'max-sm:justify-end ');
     $wrap = $position === 'inline'
-        ? "tune-exempt relative inline-flex items-center {$gap}"
-        : "tune-exempt fixed top-3 right-4 z-[900] flex items-center {$gap} {$pad} rounded-lg border border-base-content/15 bg-base-100/90 backdrop-blur shadow-sm";
+        ? "tune-exempt relative inline-flex items-center {$gap} {$narrow}max-sm:max-w-full"
+        : "tune-exempt fixed top-3 right-4 z-[900] flex items-center {$gap} {$narrow}max-sm:max-w-[calc(100vw-2rem)] {$pad} rounded-lg border border-base-content/15 bg-base-100/90 backdrop-blur shadow-sm";
+    // Touch screens: the controls keep their quiet size, but each one answers to a 44px area around it (px, not rem: two
+    // tunes change the root font size). The gaps keep those areas from overlapping.
+    $touch = "relative before:absolute before:left-1/2 before:top-1/2 before:hidden before:h-full before:min-h-[44px] before:w-full before:min-w-[44px] before:-translate-x-1/2 before:-translate-y-1/2 before:content-[''] [@media(pointer:coarse)]:before:block";
     // drop=up flips both dropdowns above the trigger row (bottom-of-screen placements).
     $side    = $align === 'left' ? 'left-0' : 'right-0';
     $dropPos = $drop === 'up' ? "bottom-full {$side} mb-1" : "top-full {$side} mt-1";
@@ -95,7 +101,7 @@
     // visible, so the button never shows both icons stacked nor collapses empty for a frame.
     $modeBtn = <<<HTML
         <button type="button" x-on:click="setMode(mode === 'dark' ? 'light' : 'dark')"
-            class="p-1 rounded text-base-content/60 hover:bg-base-200 transition-colors cursor-pointer"
+            class="{$touch} p-1 rounded text-base-content/60 hover:bg-base-200 transition-colors cursor-pointer"
             x-bind:aria-label="mode === 'dark' ? 'Switch to light themes' : 'Switch to dark themes'"
             x-bind:title="mode === 'dark' ? 'Light themes' : 'Dark themes'">
             <span x-show="mode === 'dark'" x-cloak>{$sun}</span>
@@ -114,6 +120,7 @@
         tunes: @js(array_values($tuneList)),
         mode: 'light',
         themeOpen: false, tuneOpen: false,
+        {!! pn_keep_on_screen() !!},
         pairOf(id) {
             for (const g of this.groups) for (const t of g.items) {
                 if (t.light === id || t.dark === id) return t;
@@ -150,19 +157,20 @@
     @endif
 
     {{-- Theme --}}
-    <div class="flex items-center gap-2 relative" x-on:click.outside="themeOpen = false" x-on:keydown.escape.window="themeOpen = false">
+    <div class="flex items-center gap-2 relative max-sm:min-w-0" x-on:click.outside="themeOpen = false" x-on:keydown.escape.window="themeOpen = false">
         @unless ($compact)
             <label class="text-xs font-medium text-base-content/60">Theme</label>
         @endunless
         <button type="button" x-on:click="themeOpen = !themeOpen" x-bind:aria-expanded="themeOpen" x-bind:title="theme" aria-label="Theme"
-            class="text-xs px-2 py-1 rounded border border-base-300 bg-base-100 hover:bg-base-200 transition-colors flex items-center gap-1.5 cursor-pointer">
+            class="{{ $touch }} max-sm:min-w-0 text-xs px-2 py-1 rounded border border-base-300 bg-base-100 hover:bg-base-200 transition-colors flex items-center gap-1.5 cursor-pointer">
             <span x-bind:data-theme="theme" class="inline-flex shrink-0 items-center gap-1 px-1.5 py-0.5 rounded bg-base-100 border border-base-content/20">{!! $dots !!}</span>
             @unless ($compact)
-                <span x-text="theme"></span>
+                <span class="max-sm:truncate" x-text="theme"></span>
                 {{-- category chip — the lineup uses bare names (no mood- prefix since
-                     v0.7.0), so the selected theme's category is surfaced here --}}
+                     v0.7.0), so the selected theme's category is surfaced here. Phones have no
+                     room for it; the open list still shows it --}}
                 <template x-if="grouped && catOf(theme)">
-                    <span class="inline-flex items-center gap-1 text-[9px] font-semibold uppercase tracking-wide text-base-content/45">
+                    <span class="inline-flex max-sm:hidden items-center gap-1 text-[9px] font-semibold uppercase tracking-wide text-base-content/45">
                         <span class="size-1.5 rounded-full" x-bind:class="catColor[catOf(theme)]"></span>
                         <span x-text="catOf(theme)"></span>
                     </span>
@@ -171,7 +179,8 @@
             @endunless
         </button>
         <div x-show="themeOpen" x-cloak x-transition.opacity.duration.100ms
-            class="absolute {{ $dropPos }} z-50 w-64 rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
+            x-init="new ResizeObserver(() => keepOnScreen($el)).observe($el)" x-on:resize.window="keepOnScreen($el)"
+            class="absolute {{ $dropPos }} z-50 w-64 max-w-[calc(100vw-1rem)] rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
         @if ($attribution)
             {!! $attrLink !!}
         @endif
@@ -188,7 +197,7 @@
                         <template x-for="t in g.items" x-bind:key="t.name">
                             <li>
                                 <button type="button" x-on:click="setTheme(t)" role="option" x-bind:aria-selected="isActive(t)"
-                                    class="flex items-center gap-2.5 w-full px-3 py-1.5 text-xs hover:bg-base-200 transition-colors text-left"
+                                    class="flex items-center gap-2.5 w-full px-3 py-1.5 [@media(pointer:coarse)]:min-h-[44px] text-xs hover:bg-base-200 transition-colors text-left"
                                     x-bind:class="isActive(t) ? 'bg-base-200 font-semibold' : ''">
                                     <span x-bind:data-theme="idFor(t)" class="inline-flex shrink-0 items-center gap-1 px-2 py-1.5 rounded-md bg-base-100 border border-base-content/20">{!! $dots !!}</span>
                                     <span x-text="grouped ? t.name : idFor(t)"></span>
@@ -204,12 +213,12 @@
     </div>
 
     {{-- Tune --}}
-    <div class="flex items-center gap-2 relative" x-on:click.outside="tuneOpen = false" x-on:keydown.escape.window="tuneOpen = false">
+    <div class="flex items-center gap-2 relative max-sm:min-w-0" x-on:click.outside="tuneOpen = false" x-on:keydown.escape.window="tuneOpen = false">
         @unless ($compact)
             <label class="text-xs font-medium text-base-content/60">Tune</label>
         @endunless
         <button type="button" x-on:click="tuneOpen = !tuneOpen" x-bind:aria-expanded="tuneOpen" x-bind:title="tune" aria-label="Tune"
-            class="text-xs px-2 py-1 rounded border border-base-300 bg-base-100 hover:bg-base-200 transition-colors flex items-center gap-1.5 cursor-pointer">
+            class="{{ $touch }} max-sm:min-w-0 text-xs px-2 py-1 rounded border border-base-300 bg-base-100 hover:bg-base-200 transition-colors flex items-center gap-1.5 cursor-pointer">
             {{-- trigger shows the tune NAME in the neutral chrome font (no data-tune
                  binding) — the applied tune must not restyle the switcher itself;
                  font previews live on the options inside the dropdown --}}
@@ -221,7 +230,8 @@
             @endif
         </button>
         <div x-show="tuneOpen" x-cloak x-transition.opacity.duration.100ms
-            class="absolute {{ $dropPos }} z-50 w-60 rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
+            x-init="new ResizeObserver(() => keepOnScreen($el)).observe($el)" x-on:resize.window="keepOnScreen($el)"
+            class="absolute {{ $dropPos }} z-50 w-60 max-w-[calc(100vw-1rem)] rounded-md border border-base-300 bg-base-100 shadow-lg overflow-hidden">
         @if ($attribution)
             {!! $attrLink !!}
         @endif
@@ -229,7 +239,7 @@
             <template x-for="t in tunes" x-bind:key="t">
                 <li>
                     <button type="button" x-on:click="setTune(t)" role="option" x-bind:aria-selected="tune === t"
-                        class="flex items-center gap-2 w-full px-3 py-2 hover:bg-base-200 transition-colors text-left"
+                        class="flex items-center gap-2 w-full px-3 py-2 [@media(pointer:coarse)]:min-h-[44px] hover:bg-base-200 transition-colors text-left"
                         x-bind:class="tune === t ? 'bg-base-200' : ''">
                         <span x-bind:data-tune="t" class="text-sm leading-none" x-text="'Aa ' + t"></span>
                         <span x-show="tune === t">{!! $check !!}</span>
