@@ -53,6 +53,9 @@ jobs:
               git log ${PREV:+$PREV..}"$TAG" --format='- %s'; } > notes.md
             echo "source=git-log" >> "$GITHUB_OUTPUT"
           fi
+          # "#section" and "./file" only work inside the changelog itself; a release page needs the full address.
+          MAIN="https://github.com/$GITHUB_REPOSITORY/blob/main"
+          sed -i -e "s|](#|]($MAIN/$CHANGELOG#|g" -e "s|](\./|]($MAIN/$(dirname "$CHANGELOG")/|g" -e 's|/blob/main/\./|/blob/main/|g' notes.md
           if [ -f "$CHANGELOG" ]; then
             printf '\n---\nFull history: [%s](https://github.com/%s/blob/main/%s)\n' "$CHANGELOG" "$GITHUB_REPOSITORY" "$CHANGELOG" >> notes.md
           fi
