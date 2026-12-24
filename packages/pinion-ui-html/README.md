@@ -16,8 +16,8 @@ It is the same file as **Copy a starter page** in the gallery.
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.css">
-  <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.2/packages/pinion-ui-html/dist/pinion.css">
+  <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.2/packages/pinion-ui-html/dist/pinion.js"></script>
 </head>
 <body style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem">
 
@@ -58,8 +58,8 @@ For any other component, press **Whole page** in the [gallery](https://pinion-ui
 1. Add two lines to your `<head>`:
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.css">
-   <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.1/packages/pinion-ui-html/dist/pinion.js"></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.2/packages/pinion-ui-html/dist/pinion.css">
+   <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.1.2/packages/pinion-ui-html/dist/pinion.js"></script>
    ```
 
 2. In the [gallery](https://pinion-ui.dev/html/), press **Copy HTML** on a component and paste it into your `<body>`.

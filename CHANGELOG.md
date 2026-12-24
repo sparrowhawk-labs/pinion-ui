@@ -7,21 +7,48 @@ carries the authoritative audit trail of intentional default flips during `0.x`)
 
 For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.md`.
 
-## [Unreleased]
+## [0.26.6] — 2026-12-24
+
+Security fix for `<x-terminal>` (Laravel). Also released for the plain HTML version as [`html-v0.1.2`](#html-v012--2026-12-24).
 
 ### Security
-- `<x-terminal>` and the plain HTML `terminal`: the `text` of a line is now shown as text. Before, HTML in it became part of
-  the page, so an app that put someone else's text in a line (a name, a comment, a log) let that text run a script in the
-  browser of whoever opened the page. Affected: v0.5.0 to v0.26.5, html-v0.1.0 and html-v0.1.1.
-  - Not affected: lines you wrote yourself, `prompt`, `title`, and text you had already passed through `e()`.
-  - A side effect of the same bug is fixed too: `cat <file>` used to lose its `<file>`.
-  - If you passed text through `e()` to work around this, remove it: `&lt;` is now shown as `&lt;`.
-  - Plain HTML: the fix is in the HTML you pasted, not in `pinion.js`. Copy the component again.
-  - Until you update: `'text' => e($text)` in Laravel.
+- **`<x-terminal>`: a line's `text` is now always shown as plain text.** Before, HTML inside `text` was rendered as part of
+  the page, so any app that put someone else's text in a line (a user name, comment, or log) let that text run a script in
+  the browser of whoever opened the page.
+  - **Affected versions:** `v0.5.0` to `v0.26.5` (and plain HTML `html-v0.1.0`, `html-v0.1.1`).
+  - **Affected usage:** you pass untrusted or external input into `lines[...]['text']` (for example user input, query strings,
+    API responses, or log lines) without passing it through `e()` first.
+  - **Not affected:** static lines you wrote yourself, `prompt`, `title`, and `text` values you had already passed through `e()`.
+  - **How to fix:** run `composer update sparrowhawk-labs/pinion-ui`. If you previously wrapped `text` in `e()` as a workaround,
+    remove it — otherwise `&lt;` will now be shown literally as `&lt;`.
+  - **If you cannot update yet:** pass untrusted values through `e()`, e.g. `'text' => e($text)`.
+  - A side effect of the same bug is fixed too: commands like `cat <file>` used to drop `<file>`.
 
 ### Fixed
-- `<x-terminal>` and the plain HTML `terminal`: the prompt and the command are on one line again, without the empty line and the
-  wide indent before them.
+- **`<x-terminal>`:** the prompt and the command are on one line again, without the empty line and the wide indent before them.
+
+## [html-v0.1.2] — 2026-12-24
+
+Security fix for the plain HTML `terminal` component ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README.md)). Same
+fix as Laravel [`0.26.6`](#0266--2026-12-24).
+
+### Security
+- **`terminal`: a line's `text` is now always shown as plain text.** Before, HTML inside `text` was rendered as part of the
+  page, so any page that put someone else's text into a line's `text` let that text run a script in the visitor's browser.
+  - **Affected versions:** `html-v0.1.0` and `html-v0.1.1`.
+  - **Affected usage:** you changed a line's `text` in the pasted `terminal` snippet to show untrusted or external text (a name,
+    comment, log, or query string).
+  - **Not affected:** snippets where you only keep text you wrote yourself, `prompt`, or `text` that is already HTML-escaped.
+  - **How to fix:** **re-paste the `terminal` HTML snippet** from `packages/pinion-ui-html/dist/snippets/terminal.html` (or, if
+    you customized it, replace the `const esc = ...` line inside `highlight(text)`):
+    - Before: `const esc = s =&gt; s.replace(/&amp;/g, '&amp;').replace(/&lt;/g, '&lt;').replace(/&gt;/g, '&gt;');`
+    - After: `const esc = s =&gt; s.replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');`
+    The fix is in the pasted HTML itself — updating only `pinion.js` or `pinion.css` does **not** fix it.
+  - A side effect of the same bug is fixed too: commands like `cat <file>` used to drop `<file>`.
+
+### Fixed
+- **`terminal`:** the prompt and the command are on one line again, without the empty line and the wide indent before them
+  (also included in the re-pasted HTML snippet, not in `pinion.js` / `pinion.css`).
 
 ## [html-v0.1.1] — 2026-12-23
 
