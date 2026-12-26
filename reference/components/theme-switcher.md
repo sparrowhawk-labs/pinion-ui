@@ -16,12 +16,13 @@ Click-to-cycle theme switcher. Toggles between an Alpine-tracked list of theme n
 |------|------|---------|-------------|
 | `themes` | `array<string>` | `['pinion', 'pinion-dark']` | Themes to cycle through, in order. Each value must be a shipped pinion-ui theme (`<name>` / `<name>-dark` pairs, or `reactive`) — daisyUI stock names don't exist in the build (v0.6.0). |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Button + icon size. `sm` → `w-8 h-8` / `w-4 h-4` icon. `lg` → `w-12 h-12` / `w-6 h-6` icon. |
+| `storageKey` | `string \| null` | `null` | Prefix of the localStorage key. `null` = the prefix [`<x-look-head>`](./look-head.md) reads (`pinion-ui.look.storage_key`, `pn`). |
 
 All other attributes pass through to the root `<button>` (`class`, `aria-label`, `@click`, etc.). A default `aria-label="Toggle theme"` is set unless overridden.
 
 ## Slots
 
-None — the icon is rendered by the component (sun in dark theme, moon otherwise). For custom icons, build a thin Alpine wrapper that calls the same `document.documentElement.setAttribute('data-theme', …)` + `localStorage.setItem('theme', …)` pair.
+None — the icon is rendered by the component (sun in dark theme, moon otherwise). For custom icons, build a thin Alpine wrapper that calls the same `document.documentElement.setAttribute('data-theme', …)` + `localStorage.setItem('pn-theme', …)` pair.
 
 ## Examples
 
@@ -57,7 +58,9 @@ Theme-switcher composes classes **inline** in [`src/resources/views/components/t
 
 ## Notes
 
-- The switcher reads the initial theme from `document.documentElement.getAttribute('data-theme')` and falls back to `themes[0]`. If a value exists in `localStorage` under the `theme` key **and** is included in `:themes`, it overrides the SSR value on mount.
+- The choice is remembered as `pn-theme`, the key `<x-look-head>` reads, and also as `theme`, the key used up to v0.27. On load a remembered theme that is in `:themes` wins over what the server put on `<html>`.
+- Put `<x-look-head />` in `<head>` so the remembered theme is there before anything is painted. Without it the button's own inline script does the same as soon as the browser reads it, which can be late when the button is far down the page.
+- During a click, CSS transitions are off for two frames, so the whole page changes at once.
 - This means the daisyUI / SSR theme can flash briefly before Alpine hydrates. To avoid the flash, render the initial `data-theme` server-side from the same `localStorage` value (e.g. via a small head script).
 - Persistence is `localStorage` only — no cookie, no server round-trip. SSR consumers should set `data-theme` from their own store and rely on this component only for client-side toggling.
 - The component renders a `<button type="button">` — it will not submit forms.

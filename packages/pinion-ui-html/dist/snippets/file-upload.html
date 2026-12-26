@@ -1,4 +1,4 @@
-<label data-pinion for="avatar" class="flex flex-col gap-1.5" x-data="{
+<label data-pinion for="photos" class="flex flex-col gap-1.5" x-data="{
         items: [],
         simulate: false,
         fmt(bytes) {
@@ -6,22 +6,74 @@
             if (bytes &lt; 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
             return (bytes / 1024 / 1024).toFixed(1) + ' MB';
         },
+        count: 0,
+        wire: null, // the Livewire property, when the input has wire:model
+        batch: [],  // the last pick, and what was listed before it
+        before: [],
+        init() {
+            const model = Array.from(this.$refs.input.attributes).find(a =&gt; a.name.startsWith('wire:model'));
+            if (!model || !this.$wire) return;
+            this.wire = model.value;
+            // $this-&gt;reset('photos') after saving empties the list as well
+            this.$wire.$watch(this.wire, v =&gt; { if (v === null || v === '' || v?.length === 0) this.clear(); });
+        },
+        // The input holds what the form sends, so dropped and removed files have to go through it.
+        put(files) {
+            const data = new DataTransfer();
+            files.forEach(f =&gt; data.items.add(f));
+            this.$refs.input.files = data.files;
+        },
+        // It also fires on the way from one child to the next (Safari does not say to which), so ask where the pointer is.
+        onDragLeave(event) {
+            const box = event.currentTarget.getBoundingClientRect();
+            const inside = event.clientX &gt; box.left &amp;&amp; event.clientX &lt; box.right &amp;&amp; event.clientY &gt; box.top &amp;&amp; event.clientY &lt; box.bottom;
+            if (!inside) event.currentTarget.removeAttribute('data-dragging');
+        },
+        onDrop(event) {
+            const input = this.$refs.input;
+            const files = Array.from(event.dataTransfer.files);
+            if (!files.length || input.disabled) return;
+            this.put(input.multiple ? files : files.slice(0, 1));
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        },
         onChange(event) {
-            this.releaseAll();
             const list = Array.from(event.target.files || []);
-            this.items = list.map(f =&gt; {
+            if (this.wire &amp;&amp; !list.length) return; // Livewire keeps what it has, too
+            this.before = this.wire ? this.items : [];
+            if (!this.wire) this.releaseAll();
+            this.batch = list.map(f =&gt; {
                 const isImage = (f.type || '').startsWith('image/');
                 return {
+                    key: ++this.count,
+                    file: f,
                     name: f.name,
                     size: f.size,
                     type: f.type,
                     thumb: isImage ? URL.createObjectURL(f) : null,
                     progress: this.simulate ? 0 : 100,
                     complete: !this.simulate,
+                    tmp: null,   // its name on the server, once Livewire has it
+                    gone: false, // removed before that
                 };
             });
+            this.items = [...this.batch];
             if (this.simulate) this.runSimulation();
             event.target.dispatchEvent(new CustomEvent('file-upload-change', { detail: { files: list }, bubbles: true }));
+        },
+        // Livewire has the files: learn their names, list what the property holds, take out what was removed meanwhile.
+        onUploaded() {
+            if (!this.wire) return;
+            // livewire-file:&lt;name&gt;, or livewire-file:&lt;signature&gt;:&lt;name&gt; in newer versions
+            const held = [].concat(this.$wire.$get(this.wire) ?? []).map(v =&gt; String(v).split(':').pop());
+            const added = held.slice(-this.batch.length);
+            this.batch.forEach((it, i) =&gt; { it.tmp = added[i]; });
+            this.items = [...this.before.filter(it =&gt; held.includes(it.tmp)), ...this.batch.filter(it =&gt; !it.gone)];
+            this.batch.filter(it =&gt; it.gone).forEach(it =&gt; this.unwire(it));
+        },
+        unwire(it) {
+            if (it.tmp) this.$wire.$removeUpload(this.wire, it.tmp);
+            else it.gone = true;
         },
         runSimulation() {
             this.items.forEach(it =&gt; {
@@ -33,22 +85,39 @@
                 setTimeout(tick, 80 + Math.random() * 200);
             });
         },
-        remove(index) {
-            const it = this.items[index];
-            if (it &amp;&amp; it.thumb) URL.revokeObjectURL(it.thumb);
-            this.items.splice(index, 1);
-            if (this.items.length === 0 &amp;&amp; this.$refs.input) this.$refs.input.value = '';
+        remove(index, byKeyboard = false) {
+            const [it] = this.items.splice(index, 1);
+            if (!it) return;
+            if (it.thumb) URL.revokeObjectURL(it.thumb);
+            if (this.wire) this.unwire(it);
+            const files = this.items.map(i =&gt; i.file);
+            this.put(files);
+            const input = this.$refs.input;
+            input.dispatchEvent(new CustomEvent('file-upload-remove', { detail: { file: it.file, files }, bubbles: true }));
+            if (byKeyboard) input.focus();
+        },
+        clear() {
+            this.releaseAll();
+            this.items = [];
         },
         releaseAll() {
             for (const it of this.items) if (it.thumb) URL.revokeObjectURL(it.thumb);
         },
-    }" x-init="() =&gt; { $watch('items', () =&gt; {}); }">
-  <span class="text-base-content text-[length:var(--text-field-sm)] font-medium">Avatar</span>
-  <div class="flex items-stretch overflow-clip transition-colors rounded-[var(--radius-field)] bg-base-100 tune-border border-base-300 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary h-[var(--h-field-md)]">
-    <input x-ref="input" type="file" id="avatar" class="flex-1 min-w-0 w-full bg-transparent border-0 outline-none cursor-pointer pr-3 placeholder:text-base-content/40 text-base-content text-[length:var(--text-field-md)] file:mr-3 file:border-0 file:bg-base-200 file:text-base-content file:font-medium file:cursor-pointer hover:file:bg-base-300 transition-colors file:px-4 file:py-2" @change="onChange($event)" name="avatar" accept="image/*">
+    }" @reset.document="if ($event.target === $refs.input.form) clear()">
+  <span class="text-base-content text-[length:var(--text-field-sm)] font-medium">Photos</span>
+  <div class="flex flex-col items-center justify-center gap-2 text-center rounded-[var(--radius-box)] tune-border border-dashed border-base-300 bg-base-100 transition-colors cursor-pointer data-[dragging]:border-base-content data-[dragging]:bg-base-200 hover:border-primary focus-within:border-primary focus-within:ring-1 focus-within:ring-primary px-6 py-xl" @dragover.prevent="$el.toggleAttribute('data-dragging', !$refs.input.disabled)" @dragleave="onDragLeave($event)" @drop.prevent="$el.removeAttribute('data-dragging'); onDrop($event)">
+    <svg class="size-10 text-base-content/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"></path>
+    </svg>
+    <div>
+      <span class="font-semibold text-primary hover:underline">Browse</span>
+      <span class="text-base-content/60"> or drag and drop here</span>
+    </div>
+    <small class="text-[length:var(--text-field-xs)] text-base-content/60">PNG or JPG</small>
+    <input x-ref="input" type="file" id="photos" class="sr-only" @change="onChange($event)" x-on:livewire-upload-finish="onUploaded()" x-on:livewire-upload-error="items = before" x-on:livewire-upload-cancel="items = before" name="photos[]" accept="image/png,image/jpeg" multiple>
   </div>
   <ul class="mt-2 flex flex-col gap-1.5 empty:hidden" x-show="items.length &gt; 0" x-cloak>
-    <template x-for="(item, index) in items" :key="index">
+    <template x-for="(item, index) in items" :key="item.key">
       <li class="flex flex-col gap-1.5 px-3 py-xs rounded-[var(--radius-field)] tune-border border-base-300 bg-base-100 text-base-content text-[length:var(--text-field-sm)]">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -67,7 +136,7 @@
               <span class="text-[length:var(--text-field-xs)] text-base-content/50" x-text="fmt(item.size)"></span>
             </div>
           </div>
-          <button type="button" class="shrink-0 text-base-content/50 hover:text-error transition-colors cursor-pointer" @click.prevent="remove(index)" aria-label="Remove file">
+          <button type="button" class="shrink-0 text-base-content/50 hover:text-error transition-colors cursor-pointer" @click.prevent="remove(index, $event.detail === 0)" aria-label="Remove file">
             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
             </svg>

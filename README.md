@@ -4,7 +4,7 @@
 
 ### 📖 [pinion-ui.dev](https://pinion-ui.dev) — full docs, live component playground, theme/tune explorer
 
-**Not using Laravel?** The components also come as plain HTML to copy and paste: no framework, no build step, no npm. [Open the gallery →](https://pinion-ui.dev/html/) · [Guide](./packages/pinion-ui-html#readme)
+**Not using Laravel?** The same components also come as plain HTML to copy and paste, with no build step and no npm: [Guide](./packages/pinion-ui-html#readme) · [Gallery](https://pinion-ui.dev/html/)
 
 <br clear="left">
 
@@ -15,13 +15,13 @@
 
 <video src="https://github.com/sparrowhawk-labs/pinion-ui/raw/main/.github/media/hero.mp4" autoplay muted loop playsinline width="100%">One specimen, two attributes — data-tune morphs shape/space/type, data-theme morphs color</video>
 
-A Blade UI component library for Laravel built on **Tailwind v4 + daisyUI v5 + Alpine.js**. Ships 57 ready-to-use components and a 13-preset *Tune* token system that lets you reshape spacing, radii, and typography with a single attribute swap — without touching component code.
+A Blade UI component library for Laravel built on **Tailwind v4 + daisyUI v5 + Alpine.js**. Ships 56 ready-to-use components and a 13-preset *Tune* token system that lets you reshape spacing, radii, and typography with a single attribute swap — without touching component code.
 
 By [Sparrowhawk Labs](https://sparrowhawk-labs.dev) — part of the `pinion-*` series. Hard-requires [`sparrowhawk-labs/pinion-icons`](https://github.com/sparrowhawk-labs/pinion-icons).
 
 ## Features
 
-- **57 components** — buttons, inputs, selects, checkboxes, radios, toggles, textareas, file-upload, rating, range-slider, input-number, input-group, pin-input, dropdowns, popovers, modals, tabs, sidebars, accordions, collapses, alerts, badges, avatars, cards, tooltips, breadcrumbs, paginations, timelines, indicators, steppers, stats, skeletons, spinners, notification toasts, hero sections, theme-switcher, and more.
+- **56 components** — buttons, inputs, selects, checkboxes, radios, toggles, textareas, file-upload, rating, range-slider, input-number, input-group, pin-input, dropdowns, popovers, modals, tabs, sidebars, accordions, collapses, alerts, badges, avatars, cards, tooltips, breadcrumbs, paginations, timelines, indicators, steppers, stats, skeletons, spinners, notification toasts, hero sections, theme-switcher, and more.
 - **55 original themes × light/dark** — a brand default (`pinion`/`pinion-dark`) plus mood, SaaS, and industry palettes (`monokai`, `payments`, `atelier`, …), each shipped as a `<name>` / `<name>-dark` pair. daisyUI's built-in themes are deliberately not bundled — the lineup is the color system.
 - **Three orthogonal style layers** — `data-theme` for color, `data-tune` for shape/space/font, Blade props for component variant. Mix freely (`data-theme="monokai-dark" data-tune="soft"`).
 - **13 Tune presets** — `default`, `minimal`, `sharp`, `soft`, `plush`, `corporate`, `tech`, `brutal`, `editorial`, `luxury`, `pixel`, `draft`, `proto`. Each preset bundles ~30 CSS custom properties.
@@ -32,12 +32,20 @@ By [Sparrowhawk Labs](https://sparrowhawk-labs.dev) — part of the `pinion-*` s
 
 ## Installation
 
+You need PHP 8.2 or newer and Laravel 11, 12 or 13 with Vite and Tailwind CSS v4 (new apps have both since Laravel 12).
+
 ```bash
 composer require sparrowhawk-labs/pinion-ui
 php artisan ui:install --ai
 ```
 
-`ui:install` adds the required npm dependencies (`daisyui ^5`, `alpinejs ^3`, `@alpinejs/focus ^3` — needed by `<x-sidebar>` and any focus-trap UI), wires up `resources/css/app.css` (single `@import` of the pinion-ui preset) and `resources/js/app.js` (Alpine + focus plugin), and with `--ai` appends a `## pinion-ui (AI agents)` block to your project's `CLAUDE.md` pointing at `vendor/sparrowhawk-labs/pinion-ui/AGENTS.md`. Drop `--ai` to skip the AI snippet — you can re-run later, or copy the contents of `vendor/sparrowhawk-labs/pinion-ui/CLAUDE_SNIPPET.md` into your own `AGENTS.md` if you prefer that convention.
+`ui:install` does the wiring for you:
+
+- npm dependencies in `package.json`: `daisyui`, `alpinejs`, `@alpinejs/focus` and `@alpinejs/collapse`
+- one `@import` of the pinion-ui preset at the end of `resources/css/app.css`
+- Alpine and its two plugins in `resources/js/app.js`
+- `data-theme` and `data-tune` on the `<html>` of your layout, if you have one. A new app has none: the message “No standard layout found” is fine, the page below has both.
+- with `--ai`: a `## pinion-ui (AI agents)` block in your project's `AGENTS.md`, and an `@AGENTS.md` line in `CLAUDE.md` so that Claude Code reads it too. Without `--ai` it asks you first.
 
 It also installs a **lint-after-edit Claude Code hook**: `.claude/hooks/lint-blade.php` plus a `PostToolUse` entry in `.claude/settings.json`. After an agent edits a Blade file, the hook runs `ui:lint` on it and, on violations, injects them back into the agent's context (via `additionalContext`) so it fixes them in the same turn — not merely shown to you. Idempotent and self-guarding (a no-op where the script is absent, e.g. a shared symlinked `settings.json`). Skip with `--skip-hooks`.
 
@@ -47,22 +55,44 @@ Then build:
 npm install && npm run build
 ```
 
+### Your first component
+
+In a new Laravel app, replace everything in `resources/views/welcome.blade.php` with this:
+
+```blade
+<!DOCTYPE html>
+<html lang="en" data-theme="pinion" data-tune="default">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My page</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="mx-auto max-w-xl space-y-lg p-lg">
+    <x-alert color="success" title="Saved" dismissible>Your changes are live.</x-alert>
+    <x-input label="Email" type="email" name="email" />
+    <x-button>Save changes</x-button>
+</body>
+</html>
+```
+
+Run `npm run build` and `php artisan serve`, then open <http://localhost:8000>. While you work, `npm run dev` in a second terminal rebuilds the styles as you save.
+
+In an app you already have, make sure your layout loads the two files with `@vite` as above and has `data-theme` and `data-tune` on `<html>`. Then use the tags in any view.
+
+The package does not download fonts. The `<link>` above is the one for the `default` tune; for another tune, see [Loading the fonts](#loading-the-fonts-per-tune-not-all-in).
+
 ### CSS preset (handled by `ui:install`, here's what it adds)
 
 ```css
-@import "tailwindcss";
-
-/* Pinion UI preset — loads daisyUI (color layer only), the pinion-ui
-   theme lineup, and wires @source globs and Tune tokens.
-   Path is resolved relative to your app.css. */
 @import "../../vendor/sparrowhawk-labs/pinion-ui/src/resources/css/pinion-ui.css";
-
-/* Your own @source globs go AFTER the preset */
-@source "../**/*.blade.php";
-@source "../**/*.js";
 ```
 
-> **Do not add your own `@plugin "daisyui";` line** (remove it if an earlier setup added one — `ui:install` does this for you). The preset loads daisyUI with `themes: false` plus a full component exclude list: daisyUI *color token utilities* stay fully available (`bg-primary`, `text-base-content`, `data-theme`), but daisyUI *component classes* (`.btn`, `.card`, `.alert`, …) and daisyUI's *built-in themes* (`light`, `dark`, `dracula`, …) are not generated — the pinion-ui lineup (45 originals × light/dark + `reactive`) is the only theme source. A standalone full plugin would silently re-enable every daisyUI component class and theme.
+This one line loads daisyUI (colors only), the themes and the tunes, and tells Tailwind where the package keeps its classes.
+Tailwind finds the classes in your own views by itself. Leave the line where `ui:install` put it.
+
+> **Do not add your own `@plugin "daisyui";` line** (remove it if an earlier setup added one — `ui:install` does this for you). The preset loads daisyUI with `themes: false` plus a full component exclude list: daisyUI *color token utilities* stay fully available (`bg-primary`, `text-base-content`, `data-theme`), but daisyUI *component classes* (`.btn`, `.card`, `.alert`, …) and daisyUI's *built-in themes* (`light`, `dark`, `dracula`, …) are not generated — the pinion-ui lineup (55 originals × light/dark + `reactive`) is the only theme source. A standalone full plugin would silently re-enable every daisyUI component class and theme.
 
 > **Why a preset?**
 > Pinion UI's Compose layer keeps class strings inside PHP (e.g. `bg-primary text-primary-content peer-checked:border-primary/70`). Tailwind v4's default scan only sees `*.blade.php` / `*.js`, so without the preset's `@source` rules those classes are silently dropped from the build. The preset's `@source` paths resolve from the preset file's own location — add a new component in the package and consumer apps keep working, no `app.css` re-edit needed.
@@ -103,15 +133,17 @@ so the theme × tune choice is visible at the cascade root (`ui:lint` nudges you
     <p>Card body</p>
 </x-card>
 
-{{-- Modal with Alpine-driven open state --}}
-<x-modal title="Confirm" size="md">
-    {{-- modal body --}}
+{{-- Modal: the trigger opens it --}}
+<x-modal title="Delete this project?">
+    <x-slot:trigger><x-button appearance="outline" color="error">Delete</x-button></x-slot:trigger>
+    <p>You cannot undo this.</p>
+    <x-slot:actions><x-button color="error" @click="open = false">Delete</x-button></x-slot:actions>
 </x-modal>
 
 {{-- Tabs (nested children since v0.4.0) --}}
 <x-tabs variant="underline">
-    <x-tab name="overview" label="Overview"><p>…</p></x-tab>
-    <x-tab name="specs"    label="Specs"><p>…</p></x-tab>
+    <x-tab name="overview" label="Overview"><p>What it is.</p></x-tab>
+    <x-tab name="specs"    label="Specs"><p>The numbers.</p></x-tab>
 </x-tabs>
 
 {{-- Hero section --}}
@@ -121,6 +153,8 @@ so the theme × tune choice is visible at the cascade root (`ui:lint` nudges you
     :primaryAction="['label' => 'Get started', 'href' => '/docs']" />
 ```
 
+Every component has a page with its props, slots and examples: [`reference/components/`](./reference/components/index.md).
+
 Components are registered as **anonymous components** (no prefix needed) for the common case. The fully-qualified `<x-pn::button>` form is also available if you need to disambiguate.
 
 ## The three style layers
@@ -129,7 +163,7 @@ Components are registered as **anonymous components** (no prefix needed) for the
 |-------|------------------|----------|----------|
 | **Theme** | `data-theme` | Color palette | `pinion`, `pinion-dark`, `monokai`, `payments-dark` (55 original light/dark pairs — see `AGENTS.md` for the catalog) |
 | **Tune** | `data-tune` | Shape, spacing, font, component sizing | `default`, `tech`, `editorial`, `soft` |
-| **Component** | Blade props | Variant, size, behavior | `variant="primary"`, `size="lg"`, `dismissible` |
+| **Component** | Blade props | Variant, size, behavior | `color="primary"`, `appearance="outline"`, `size="lg"`, `dismissible` |
 
 Theme and Tune are fully orthogonal — any combination works.
 
@@ -183,7 +217,7 @@ harness). Recipe:
    multi-hundred-KB CJK font CSS never blocks first paint.
 
 CSS entry points: `tune.css` = fonts + tokens (the historical single
-import, what the preset uses); `tune-core.css` = tokens only (zero font
+import, what the preset uses; “fonts” here means PixelMplus only); `tune-core.css` = tokens only (zero font
 assets in your build); `tune-fonts.css` = the PixelMplus `@font-face` set
 alone.
 
@@ -222,7 +256,7 @@ Most components share a `Compose` layer (`src/Compose/*Composer.php`) that centr
 `pinion-ui` hard-requires [`sparrowhawk-labs/pinion-icons`](https://github.com/sparrowhawk-labs/pinion-icons) — install it once, then use `<x-i>` anywhere alongside `pinion-ui` components:
 
 ```blade
-<x-button variant="primary">
+<x-button color="primary">
     <x-i type="check" class="w-4 h-4" /> Confirm
 </x-button>
 ```

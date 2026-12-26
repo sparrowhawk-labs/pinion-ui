@@ -101,6 +101,9 @@ the component's bubbling **`file-upload-change`** CustomEvent instead and hand t
 />
 ```
 
+When the visitor removes a file, `file-upload-remove` fires with `$event.detail.file` (the removed one) and
+`$event.detail.files` (what is left). With your own `$wire.upload()`, remove it from the property there.
+
 `$event.detail.files` is a plain array of the selected `File` objects; the event
 fires on every (re-)selection, bubbles, and coexists with the built-in preview list.
 `$wire` resolves through Alpine's scope chain, so this works inside teleported
@@ -122,5 +125,6 @@ Inline mode reuses the standard `FieldVariants` shell shared with `<x-input>` / 
 
 - The progress bar flips to `bg-success!` once a row completes (the Alpine `complete` flag) — matches MUI / Ant / Dropzone done-state feedback.
 - `multiple` mode automatically appends `[]` to `name` so Laravel receives an array.
-- The native `<input type="file">` already handles file drops in dropzone mode, so no drag-handler JS is needed; the dashed border is purely visual.
+- What the list shows is what the form sends: × takes the file out of the input, a drop on the dropzone puts files in, and `form.reset()` empties the list.
+- With `wire:model`, × also removes the file from the Livewire property (also while it is still uploading), and `$this->reset('photos')` empties the list.
 - Object URLs created for image thumbnails are revoked on remove / replace to avoid memory leaks.

@@ -7,11 +7,11 @@ const btn = (label, extra = '') => `<x-button ${extra}>${label}</x-button>`;
 export const components = [
   // ── Actions & form ─────────────────────────────────────────────────────
   { slug: 'button', group: 'Form', blade: `<x-button color="primary">Save changes</x-button>` },
-  { slug: 'button-group', group: 'Form', blade: `<x-button-group>
-    <x-button appearance="outline" color="neutral">Left</x-button>
-    <x-button appearance="outline" color="neutral">Center</x-button>
-    <x-button appearance="outline" color="neutral">Right</x-button>
-</x-button-group>` },
+  { slug: 'button-group', group: 'Form', blade: `<div x-data="{ range: 'Week' }"><x-button-group aria-label="Range">
+    <x-button appearance="outline" color="neutral" aria-pressed="false" x-bind:aria-pressed="range === 'Day'" x-on:click="range = 'Day'">Day</x-button>
+    <x-button appearance="outline" color="neutral" aria-pressed="true" x-bind:aria-pressed="range === 'Week'" x-on:click="range = 'Week'">Week</x-button>
+    <x-button appearance="outline" color="neutral" aria-pressed="false" x-bind:aria-pressed="range === 'Month'" x-on:click="range = 'Month'">Month</x-button>
+</x-button-group></div>` },
   { slug: 'segmented', group: 'Form', blade: `<x-segmented aria-label="View" :options="[['value'=>'list','label'=>'List'],['value'=>'grid','label'=>'Grid']]" />` },
   { slug: 'input', group: 'Form', blade: `<x-input id="email" name="email" type="email" label="Email" placeholder="you@example.com" hint="We never share it." />` },
   { slug: 'textarea', group: 'Form', blade: `<x-textarea id="message" name="message" label="Message" rows="3" placeholder="Write something" />` },
@@ -20,7 +20,7 @@ export const components = [
   { slug: 'radio', group: 'Form', blade: `<div><x-radio id="size-s" name="size" value="s" label="Small" checked /><x-radio id="size-l" name="size" value="l" label="Large" /></div>` },
   { slug: 'radio-group', group: 'Form', blade: `<x-radio-group name="tier" label="Tier" :options="['free'=>'Free','pro'=>'Pro','team'=>'Team']" value="pro" />` },
   { slug: 'toggle', group: 'Form', blade: `<x-toggle id="alerts" name="alerts" value="1" label="Email alerts" />` },
-  { slug: 'file-upload', group: 'Form', blade: `<x-file-upload id="avatar" name="avatar" label="Avatar" accept="image/*" />` },
+  { slug: 'file-upload', group: 'Form', blade: `<x-file-upload appearance="dropzone" id="photos" name="photos" label="Photos" description="PNG or JPG" accept="image/png,image/jpeg" multiple />` },
   { slug: 'rating', group: 'Form', blade: `<x-rating name="score" :value="3" />` },
   { slug: 'range-slider', group: 'Form', blade: `<x-range-slider id="volume" name="volume" label="Volume" :min="0" :max="100" :value="40" showValue />` },
   { slug: 'input-number', group: 'Form', blade: `<x-input-number id="qty" name="qty" label="Quantity" :value="1" :min="0" :max="10" />` },
@@ -100,7 +100,6 @@ export const components = [
   { slug: 'settings-switcher', group: 'Look & page', blade: `<div class="flex justify-end"><x-settings-switcher :storage="false" /></div>` },
   { slug: 'backdrop', group: 'Look & page', blade: `<div class="relative isolate overflow-hidden h-40"><x-backdrop pattern="grid-s" local /></div>` },
   { slug: 'section-hero', group: 'Look & page', blade: `<x-section.hero title="Ship faster" subtitle="A UI kit that changes its whole look with one attribute." />` },
-  { slug: 'skin-wall', group: 'Look & page', blade: `<x-skin-wall :height="280" :columns="4"><div style="width:100%"><h1>Balance</h1><x-button color="primary">Ship it</x-button></div></x-skin-wall>` },
   { slug: 'look-head', group: 'Look & page', blade: `<x-look-head />`,
     note: 'Reads its defaults from Laravel config at render time.' },
 ];

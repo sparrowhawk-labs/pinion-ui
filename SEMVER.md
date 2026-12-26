@@ -52,6 +52,19 @@ If you depend on this package in a production app, pin to a specific patch (`^0.
 
 A non-exhaustive audit trail of intentional breaking changes during `0.x`. Defaults flipped quietly (without a release-note callout) do not appear here; they don't exist.
 
+### v0.28.0 (and html-v0.3.0) — 2026-12-26 — skin-wall removed, button group, input label
+
+- **Removed — `<x-skin-wall>`.** Without a copy, a page that uses it fails with “Unable to locate a class or view for component [skin-wall]”.
+  Copy `skin-wall.blade.php` from v0.27 into `resources/views/components/` first; the tag stays the same. v0.4.6 to v0.27.1 and html-v0.1.0
+  to html-v0.2.1 stay published under MIT.
+
+- **Default flip — `<x-button-group>` styles its toggles.** A child with `aria-pressed="true"` gets a `base-content` fill and a bar; one with
+  `aria-pressed="false"` gets the neutral outline, whatever its own `appearance`. Classes with `!` on the child still win. Children without
+  `aria-pressed` do not change.
+- **Default flip — `<x-input floating>` renders the label above the field.** The prop is accepted and ignored. A form gets taller by the
+  label row. `InputComposer` no longer returns `floatingLabel`.
+- `<x-theme-switcher>` remembers under `{storage_key}-theme` (`pn-theme`) as well as `theme`. When both exist, `pn-theme` wins.
+
 ### v0.27.1 (and html-v0.2.1) — 2026-12-24 — phone widths
 
 Not a default flip, but visible below 640px: `<x-pagination.full>` hides the neighbours of the current page when the row would not fit, and

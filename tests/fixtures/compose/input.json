@@ -71,14 +71,14 @@
         }
     },
     {
-        "name": "floating md with label adds floating pad",
+        "name": "floating has no effect: the label is above the field (v0.28.0)",
         "props": {
             "floating": true,
             "hasLabel": true
         },
         "expected": {
-            "wrapper": "flex items-stretch transition-colors overflow-clip rounded-[var(--radius-field)] bg-base-100 tune-border border-base-300 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary h-[var(--h-field-md)] min-h-10",
-            "inputClass": "flex-1 min-w-0 w-full bg-transparent border-0 outline-none placeholder:text-base-content/40 peer text-[length:var(--text-field-md)] px-[var(--px-input-md)] pt-4 pb-0.5"
+            "wrapper": "flex items-stretch transition-colors overflow-clip rounded-[var(--radius-field)] bg-base-100 tune-border border-base-300 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary h-[var(--h-field-md)]",
+            "inputClass": "flex-1 min-w-0 w-full bg-transparent border-0 outline-none placeholder:text-base-content/40 peer text-[length:var(--text-field-md)] px-[var(--px-input-md)]"
         }
     },
     {
@@ -100,7 +100,6 @@
             "wrapper": "flex items-stretch transition-colors overflow-clip rounded-[var(--radius-field)] bg-transparent tune-border border-base-content/45 focus-within:border-base-content h-[var(--h-field-md)]",
             "inputClass": "flex-1 min-w-0 w-full bg-transparent border-0 outline-none placeholder:text-base-content/40 peer text-[length:var(--text-field-md)] px-[var(--px-input-md)]",
             "addonBase": "flex items-center shrink-0 bg-base-200 text-base-content/60 px-[var(--px-input-md)] text-[length:var(--text-field-md)]",
-            "floatingLabel": "absolute left-[var(--px-input-md)] top-1/2 -translate-y-1/2 text-base-content/50 pointer-events-none origin-[0_0] transition-all duration-150 text-[length:var(--text-field-md)] peer-focus:top-1 peer-focus:translate-y-0 peer-focus:text-[length:var(--text-field-xs)] peer-focus:text-base-content/60 peer-[:not(:placeholder-shown)]:top-1 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-[length:var(--text-field-xs)] peer-[:not(:placeholder-shown)]:text-base-content/60",
             "labelColor": "text-base-content",
             "hintColor": "text-base-content/50"
         }
@@ -115,7 +114,6 @@
             "wrapper": "flex items-stretch transition-colors overflow-clip rounded-[var(--radius-field)] bg-transparent tune-border border-error focus-within:border-error h-[var(--h-field-md)]",
             "inputClass": "flex-1 min-w-0 w-full bg-transparent border-0 outline-none placeholder:text-base-content/40 peer text-[length:var(--text-field-md)] px-[var(--px-input-md)]",
             "addonBase": "flex items-center shrink-0 bg-base-200 text-base-content/60 px-[var(--px-input-md)] text-[length:var(--text-field-md)]",
-            "floatingLabel": "absolute left-[var(--px-input-md)] top-1/2 -translate-y-1/2 text-base-content/50 pointer-events-none origin-[0_0] transition-all duration-150 text-[length:var(--text-field-md)] peer-focus:top-1 peer-focus:translate-y-0 peer-focus:text-[length:var(--text-field-xs)] peer-focus:text-base-content/60 peer-[:not(:placeholder-shown)]:top-1 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-[length:var(--text-field-xs)] peer-[:not(:placeholder-shown)]:text-base-content/60",
             "labelColor": "text-error",
             "hintColor": "text-error"
         }

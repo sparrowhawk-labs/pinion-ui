@@ -7,6 +7,101 @@ carries the authoritative audit trail of intentional default flips during `0.x`)
 
 For releases before `v0.4.0`, see the per-tag GitHub release notes and `SEMVER.md`.
 
+## [0.28.0] — 2026-12-26
+
+Fixes a file field that sent files the user had removed. Also released for the plain HTML version as [`html-v0.3.0`](#html-v030--2026-12-26).
+
+### How to update
+
+1. **If you use `<x-skin-wall>`, copy it into your app first**: see [Keep using skin-wall](#keep-using-skin-wall).
+2. `composer update` alone keeps you on v0.27, because a `^0.27` in your `composer.json` does not allow v0.28. Run:
+
+   ```bash
+   composer require sparrowhawk-labs/pinion-ui:^0.28
+   npm run build
+   php artisan view:clear
+   ```
+
+3. Look once at the two parts that changed, if you use them:
+
+| If your app uses | You will see |
+|---|---|
+| `<x-button-group>` with `aria-pressed` | The chosen button is filled in the text color, with a small bar. The others get a gray outline, also if they had a colored one. Remove your own styles for the chosen button if you added some. For your brand color instead, see [`button-group`](./reference/components/button-group.md). |
+| `<x-input floating>` | The label is above the field, so the form is a little taller. |
+
+Nothing else changes. If your app has its own copy of `file-upload`, `theme-switcher`, `button-group` or `input` in `resources/views/components`,
+the fixes are not in that copy.
+
+### Removed
+- **`<x-skin-wall>`** is no longer part of the free package. Everything up to v0.27.1 stays free under MIT, so you can keep it.
+
+#### Keep using skin-wall
+
+The component is one file and needs nothing else. While you are still on v0.27, copy it into your app:
+
+```bash
+mkdir -p resources/views/components
+cp vendor/sparrowhawk-labs/pinion-ui/src/resources/views/components/skin-wall.blade.php resources/views/components/
+```
+
+Your `<x-skin-wall>` tags then work as before. Write it without a prefix: `<x-pn::skin-wall>` no longer finds it.
+Already updated and seeing “Unable to locate a class or view for component [skin-wall]”? Download the file into the same folder:
+
+```bash
+curl -fL --create-dirs -o resources/views/components/skin-wall.blade.php https://raw.githubusercontent.com/sparrowhawk-labs/pinion-ui/v0.27.1/src/resources/views/components/skin-wall.blade.php
+```
+
+### Changed
+
+**Default look changes** for `<x-button-group>` with `aria-pressed` and for `<x-input floating>`.
+
+- **`<x-button-group>` shows which button is on.** The child with `aria-pressed="true"` is filled and carries a small bar, in every theme and
+  tune. The other buttons of such a group get a neutral outline. Buttons without `aria-pressed` look the same as before.
+  Setting `aria-pressed` when someone clicks is still up to your code, as before.
+- **`<x-input floating>` puts the label above the field**, like every other input. The label no longer sits inside the box or moves.
+  `floating` stays accepted and does nothing; `<x-select floating>` is unchanged.
+
+### Fixed
+- **`<x-theme-switcher>` no longer flickers.** The page used to change in steps for about 0.2 s, with both icons side by side. Now everything
+  changes in one frame. A remembered dark theme no longer opens light first: the choice was saved under a key `<x-look-head>` did not read.
+  It is now saved as `pn-theme`; a choice saved by an older version is still used.
+- **`<x-file-upload>`: a file removed with × is no longer sent.** Before, with several files, the removed one was sent anyway. With `wire:model`
+  it is now removed from the Livewire property too.
+- **`<x-file-upload appearance="dropzone">` accepts dropped files.** Before, the browser opened the file instead. The box also highlights
+  while files are held over it, and `form.reset()` empties the list.
+
+### Added
+- `<x-file-upload>` fires `file-upload-remove` with the removed file and the files that are left.
+- `<x-theme-switcher storage-key="…">`.
+
+### Documentation
+- The README now takes you from an empty Laravel app to a first component on the screen.
+- The number of themes is 55 (each light and dark) everywhere; some pages still said 37, 39, 45 or 54.
+
+## [html-v0.3.0] — 2026-12-26
+
+The same fixes as Laravel [`0.28.0`](#0280--2026-12-26), for the plain HTML version. The fixes are in the HTML you pasted, so changing the version alone does not bring them.
+
+### How to update
+1. Change the version in your two `<head>` lines to `@html-v0.3.0`.
+2. Paste these again, if your page has them. Open the link, press **Copy raw file** on GitHub, and replace the old one: everything from its first tag,
+   the one with `data-pinion`, to the matching closing tag.
+3. What you paste is a sample, so put your own words and settings back: the label, the button texts, `id`, `for` and `name`, and for a file field also `accept` and `multiple`.
+
+| Paste again, if your page has it | If you copied it from | Until you do |
+|---|---|---|
+| [`file-upload`](./packages/pinion-ui-html/dist/snippets/file-upload.html) | any version before `html-v0.3.0` | **files removed with × are still sent** |
+| [`theme-switcher`](./packages/pinion-ui-html/dist/snippets/theme-switcher.html) | any version before `html-v0.3.0` | the page flickers when it changes between light and dark |
+| [`button-group`](./packages/pinion-ui-html/dist/snippets/button-group.html) | any version before `html-v0.3.0` | a click does not mark the chosen button |
+
+Coming from a version before `html-v0.2.1`? A few more components need it: see [the full list](./packages/pinion-ui-html/README.md#update-a-page-you-made-earlier).
+
+### Removed
+- The `skin-wall` snippet. A wall you already pasted keeps working. The last version that has it is [`html-v0.2.1`](https://github.com/sparrowhawk-labs/pinion-ui/blob/html-v0.2.1/packages/pinion-ui-html/dist/snippets/skin-wall.html).
+
+### Changed
+- The `button-group` sample is now a choice of one, and the `file-upload` sample a dropzone for several files.
+
 ## [0.27.1] — 2026-12-24
 
 Phone fixes: six components stuck out of a 320–430px screen. On a wider screen nothing changes, unless a panel used to open
@@ -85,6 +180,21 @@ Plain HTML version ([`packages/pinion-ui-html`](./packages/pinion-ui-html/README
   - Coming from `html-v0.1.0` or `html-v0.1.1`? Paste `terminal` again too, for the [security fix](#html-v012--2026-12-24).
   - *Corrected on 2026-12-24. This entry first said that pasted component HTML continues to work, which was wrong.*
 - To keep the previous heights and spacing after pasting again, override `--ovr-h-field-md` / `--ovr-space-lg`, set `data-tune-density="normal"`, or stay on `@html-v0.1.2` and change nothing.
+
+### Changed
+- **Tunes now differ in height and vertical spacing, and no longer sideways.** `p-lg`, `gap-md` and the other t-shirt
+  utilities follow the tune on the vertical axis and stay the same on the horizontal one, so columns and edges keep
+  their place when the tune changes. Control heights spread from 32 to 48px (md) instead of 36 to 42px (`pixel` was 49.5px, now 44px). The `default` tune
+  looks the same as before with a mouse. See SEMVER.md for the numbers.
+- On touch screens, md controls are at least 44px and lg at least 48px tall, in every tune.
+- `data-tune-density` has five steps (`compact` `snug` `normal` `relaxed` `airy`) and moves control heights as well. It can
+  be set on a single section.
+- `<x-input floating>` and `<x-select floating>` never shrink below their default height, so dense tunes no longer cut
+  the text off.
+
+### Added
+- `--rhythm-3xs` … `--rhythm-7xl`: the vertical counterpart of `--spacing-*`, for your own CSS.
+- `ui:eject` writes `py-* px-*` pairs when a tune's vertical and horizontal values differ.
 
 ### Fixed
 - **Control heights in `pixel` and `minimal` tunes now match Laravel.** Before, the `:root[data-tune="pixel"]` / `:root[data-tune="minimal"]` overrides were dropped when scoping utilities to `[data-pinion]`, which made `pixel` controls taller (49.5px instead of 44px) and `minimal` controls shorter (37.5px instead of 44px).

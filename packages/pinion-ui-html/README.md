@@ -1,6 +1,6 @@
 # Pinion UI for plain HTML
 
-57 components as plain HTML. Copy one, paste it into any page. No framework, no build step, no npm. Free, MIT.
+56 components as plain HTML. Copy one, paste it into any page. No framework, no build step, no npm. Free, MIT.
 
 **[Open the gallery → pinion-ui.dev/html](https://pinion-ui.dev/html/)**
 
@@ -16,8 +16,8 @@ It is the same file as **Copy a starter page** in the gallery.
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.1/packages/pinion-ui-html/dist/pinion.css">
-  <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.1/packages/pinion-ui-html/dist/pinion.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.3.0/packages/pinion-ui-html/dist/pinion.css">
+  <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.3.0/packages/pinion-ui-html/dist/pinion.js"></script>
 </head>
 <body style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem">
 
@@ -50,6 +50,7 @@ It is the same file as **Copy a starter page** in the gallery.
 ```
 
 Now change `data-theme="pinion" data-tune="default"` to `data-theme="pop" data-tune="brutal"` and reload: same HTML, different look.
+`data-theme` changes the colors, `data-tune` the shape, the spacing and the font. (A tune names a Google Font but does not load it. Until you do, you see a fallback.)
 
 For any other component, press **Whole page** in the [gallery](https://pinion-ui.dev/html/) and paste it into an empty file.
 
@@ -58,15 +59,17 @@ For any other component, press **Whole page** in the [gallery](https://pinion-ui
 1. Add two lines to your `<head>`:
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.1/packages/pinion-ui-html/dist/pinion.css">
-   <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.2.1/packages/pinion-ui-html/dist/pinion.js"></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.3.0/packages/pinion-ui-html/dist/pinion.css">
+   <script defer src="https://cdn.jsdelivr.net/gh/sparrowhawk-labs/pinion-ui@html-v0.3.0/packages/pinion-ui-html/dist/pinion.js"></script>
    ```
 
 2. In the [gallery](https://pinion-ui.dev/html/), press **Copy HTML** on a component and paste it into your `<body>`.
    Change the words. Keep the `data-pinion` attribute: it turns the styles on.
+   Components have no space around them; add your own, for example `style="margin-top: 24px"`.
 
 Do not want a CDN? Download the [`dist`](dist) folder and point the two lines at your copy.
-Working with an AI assistant? Give it this page. The HTML of each component is at `dist/snippets/<name>.html`.
+Working with an AI assistant? Give it this page. The HTML of each component is at [`dist/snippets/<name>.html`](dist/snippets); the names are [below](#component-names).
+These files always match the version on this page. The gallery can be one version behind for a short time after a release.
 
 ## Your colors
 
@@ -94,13 +97,14 @@ The questions of an accordion are plain text, so they use `--color-base-content`
 
 - **Your page keeps its own style.** Nothing outside `data-pinion` changes, as long as you do not set `data-theme` or `data-tune`.
   The other way round too: your `button { … }` or `p { … }` rules do not reach the components. Your class rules (`.content p`) do.
-- **37 of the 57 components need only the CSS.** The gallery marks the ones that use `pinion.js`.
+- **32 of the 56 components need only the CSS.** The gallery marks the ones that use `pinion.js`.
   Alpine.js is already inside it, so do not add Alpine yourself. If JavaScript is off or the script fails to load, accordion and tab content is shown in full.
 - **Size:** 51 KB CSS and 29 KB JS, gzipped, for everything.
 - **FAQ:** `accordion` keeps one answer open at a time and needs `pinion.js`. `collapse` (one per question) needs no JS. Both are fine.
+- **`file-upload` sends nothing by itself.** The files go with your form: `<form method="post" enctype="multipart/form-data">`. The full green bar means that a file is on the list, not that it is uploaded.
+  Change `accept` for the kinds of files you take, and `name` for the name your server reads.
 - **A notice or a banner** is `alert`. A message that appears and goes away is `notification-system`.
-- **Space around a component** is yours to add, for example `style="margin-top: 24px"`.
-- **Font:** components use your page's font.
+- **Font:** components use your page's font, unless you set a `data-tune`.
 - **Change the look** with two attributes on `<html>`, for example `data-theme="atelier" data-tune="editorial"`.
   This also sets the background, text color and font of the page. To restyle one part only, put both on a wrapper `<div>`.
   Names are at the end of this page.
@@ -114,20 +118,25 @@ The questions of an accordion are plain text, so they use `--color-base-content`
 
 ## Update a page you made earlier
 
-1. Change the version in your two `<head>` lines to `@html-v0.2.1`.
-2. Copy these components from the [gallery](https://pinion-ui.dev/html/) and paste them again, if your page has them. The changes are in their HTML, so step 1 alone does not bring them.
+1. Change the version in your two `<head>` lines to `@html-v0.3.0`.
+2. Paste these components again, if your page has them. The changes are in their HTML, so step 1 alone does not bring them.
+   Open the link in the table, press **Copy raw file** on GitHub, and replace the old one: everything from its first tag, the one with `data-pinion`, to the matching closing tag.
+3. What you paste is a sample, so put your own words and settings back: the label, the button texts, `id`, `for` and `name`, and for a file field also `accept` and `multiple`.
 
 Go by the version you copied each component from. If you once changed your two lines to `html-v0.2.0` without pasting anything
 again, as the notes for that version first told you to, your components are still from the version you had before.
 
 | Paste again, if your page has it | If you copied it from | Until you do |
 |---|---|---|
-| `terminal` | `html-v0.1.0` or `html-v0.1.1` | **a security hole stays open** ([details](../../CHANGELOG.md#html-v012--2026-12-24)) |
-| `alert`, `collapse`, `input`, `menu-divider` | any `html-v0.1.x` | part of their spacing is missing |
-| `card`, `dropdown`, `input-number`, `pin-input`, `radio-group`, `range-slider`, `select`, `stat`, `stat-group`, `textarea`, `timeline` | any `html-v0.1.x`, and your page sets `data-tune` to something other than `default` | their heights and gaps are off |
-| `pagination`, `popover`, `settings-switcher`, `sidebar`, `theme-tune-switcher`, `tooltip` | any version before `html-v0.2.1` | they can stick out of a phone screen, as before |
+| [`file-upload`](dist/snippets/file-upload.html) | any version before `html-v0.3.0` | **files removed with × are still sent** |
+| [`theme-switcher`](dist/snippets/theme-switcher.html) | any version before `html-v0.3.0` | the page flickers when it changes between light and dark |
+| [`button-group`](dist/snippets/button-group.html) | any version before `html-v0.3.0` | a click does not mark the chosen button |
+| [`terminal`](dist/snippets/terminal.html) | `html-v0.1.0` or `html-v0.1.1` | **a security hole stays open** ([details](../../CHANGELOG.md#html-v012--2026-12-24)) |
+| [`alert`](dist/snippets/alert.html), [`collapse`](dist/snippets/collapse.html), [`input`](dist/snippets/input.html), [`menu-divider`](dist/snippets/menu-divider.html) | any `html-v0.1.x` | part of their spacing is missing |
+| [`card`](dist/snippets/card.html), [`dropdown`](dist/snippets/dropdown.html), [`input-number`](dist/snippets/input-number.html), [`pin-input`](dist/snippets/pin-input.html), [`radio-group`](dist/snippets/radio-group.html), [`range-slider`](dist/snippets/range-slider.html), [`select`](dist/snippets/select.html), [`stat`](dist/snippets/stat.html), [`stat-group`](dist/snippets/stat-group.html), [`textarea`](dist/snippets/textarea.html), [`timeline`](dist/snippets/timeline.html) | any `html-v0.1.x`, and your page sets `data-tune` to something other than `default` | their heights and gaps are off |
+| [`pagination`](dist/snippets/pagination.html), [`popover`](dist/snippets/popover.html), [`settings-switcher`](dist/snippets/settings-switcher.html), [`sidebar`](dist/snippets/sidebar.html), [`theme-tune-switcher`](dist/snippets/theme-tune-switcher.html), [`tooltip`](dist/snippets/tooltip.html) | any version before `html-v0.2.1` | they can stick out of a phone screen, as before |
 
-Every other component can stay as it is.
+Every other component can stay as it is, also a `skin-wall`: it is no longer in the set, but one you pasted keeps working.
 
 ## Talk to your own code
 
@@ -177,6 +186,15 @@ The `table` snippet has two columns. For a third, copy one `<th>` and one `<td>`
 | A page that uses Bootstrap | Everything works. Some colors and paddings follow Bootstrap, because both use names like `text-primary`. |
 | A page that already uses Tailwind | Use the Tailwind preset in [`pinion-ui-css`](../pinion-ui-css) instead. |
 | React, Vue | The HTML works when inserted as an HTML string. There are no `<Tabs>`-style components yet. |
+
+## Component names
+
+- **Form:** `button`, `button-group`, `segmented`, `input`, `textarea`, `select`, `checkbox`, `radio`, `radio-group`, `toggle`, `file-upload`, `rating`, `range-slider`, `input-number`, `input-group`, `pin-input`
+- **Data display:** `card`, `badge`, `avatar`, `avatar-group`, `accordion`, `collapse`, `divider`, `kbd`, `table`, `table-scroll`, `terminal`, `timeline`, `stat`, `stat-group`, `indicator`, `positioning-map`
+- **Feedback:** `alert`, `progress`, `skeleton`, `spinner`, `notification-system`
+- **Navigation:** `tabs`, `menu-item`, `menu-divider`, `dropdown`, `breadcrumb`, `sidebar`, `stepper`, `pagination`, `pagination-simple`, `lang-switcher`
+- **Overlay:** `modal`, `tooltip`, `popover`
+- **Look and page:** `theme-switcher`, `theme-tune-switcher`, `settings-switcher`, `backdrop`, `section-hero`, `look-head`
 
 ## Theme and tune names
 

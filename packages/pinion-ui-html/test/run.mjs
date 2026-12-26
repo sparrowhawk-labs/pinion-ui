@@ -35,7 +35,8 @@ for (const fw of ['react', 'vue']) {
 
 const CSS = '<link rel="stylesheet" href="/dist/pinion.css">';
 const JS = '<script defer src="/dist/pinion.js"></script>';
-const LOOKS = [['pinion', 'default'], ['pinion-dark', 'brutal'], ['monokai', 'editorial']];
+// `pixel` and `minimal` also scale the root font size, so they go through rules the others never touch.
+const LOOKS = [['pinion', 'default'], ['pinion-dark', 'brutal'], ['monokai', 'editorial'], ['pinion', 'pixel'], ['pinion', 'minimal']];
 const hosts = {
   bootstrap: { css: '<link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css">' },
   handmade: { css: `<style>html{font-family:Georgia,serif}body{color:#234;line-height:1.9;letter-spacing:.01em}h1,h2,h3{color:crimson;margin:2em 0 1em;text-transform:uppercase}
@@ -128,7 +129,6 @@ const checkIn = async (ctx, slug) => {
   const r = { slug, look: { values: 0, different: 0, samples: [] } };
   const [theme0, tune0] = LOOKS[0];
   const [a, b] = await Promise.all([open(ctx, slug, { ref: 1, js: 1, theme: theme0, tune: tune0 }), open(ctx, slug, { js: 1, theme: theme0, tune: tune0 })]);
-  if (slug === 'skin-wall') await Promise.all([a, b].map((p) => p.evaluate(() => Promise.race([document.fonts.ready.then(() => true), new Promise((r) => setTimeout(r, 1500))]))));
   if (slug === 'terminal') await Promise.all([a, b].map((p) => p.waitForTimeout(3500))); // let the typing finish
   for (const [theme, tune] of LOOKS) {
     await Promise.all([a, b].map((p) => p.evaluate(([th, tu]) => { Object.assign(document.documentElement.dataset, { theme: th, tune: tu }); }, [theme, tune])));

@@ -102,8 +102,8 @@ class FileUploadComposer
 
     /**
      * Dropzone mode — large dashed-border drop zone with a hidden input. The
-     * native `<input type="file">` already accepts dropped files, so we don't
-     * need any drag-handler JS; the visual is the entire affordance.
+     * input is out of sight, so the box itself takes the drop and hands the
+     * files over; `data-dragging` is set while files are held over it.
      */
     private static function dropzoneField(string $size, string $color): string
     {
@@ -118,6 +118,7 @@ class FileUploadComposer
             'flex flex-col items-center justify-center gap-2 text-center',
             'rounded-[var(--radius-box)] tune-border border-dashed border-base-300 bg-base-100',
             'transition-colors cursor-pointer',
+            'data-[dragging]:border-base-content data-[dragging]:bg-base-200',
             $hover,
             $padding
         );

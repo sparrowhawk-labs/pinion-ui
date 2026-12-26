@@ -12,7 +12,7 @@
     'iconRight' => null,
     'prefix' => null,
     'suffix' => null,
-    'floating' => false,
+    'floating' => false, // no effect since v0.28.0: the label is always above the field
     'required' => false,
     'disabled' => false,
     'readonly' => false,
@@ -29,8 +29,6 @@
         'appearance'   => $appearance,
         'size'         => $size,
         'error'        => $error,
-        'floating'     => $floating,
-        'hasLabel'     => (bool) $label,
         'hasIconLeft'  => (bool) $iconLeft,
         'hasIconRight' => (bool) $iconRight,
         'disabled'     => $disabled,
@@ -38,7 +36,7 @@
 @endphp
 
 <div class="w-full">
-    @if($label && !$floating)
+    @if($label)
         <div class="flex items-baseline justify-between mb-[calc(var(--rhythm-sm)/2)]">
             <label for="{{ $inputId }}" class="block text-[length:var(--text-field-sm)] font-medium {{ $c['labelColor'] }}">
                 {{ $label }}
@@ -65,7 +63,6 @@
             <input
                 type="{{ $type }}"
                 id="{{ $inputId }}"
-                @if($floating && $label) placeholder=" " @endif
                 @if($name) name="{{ $name }}" @endif
                 {{ $attributes->whereStartsWith('wire:') }}
                 {{ $attributes->whereDoesntStartWith('wire:')->merge(['class' => $c['inputClass']]) }}
@@ -73,13 +70,6 @@
                 @if($disabled) disabled @endif
                 @if($readonly) readonly @endif
             />
-
-            @if($floating && $label)
-                <label for="{{ $inputId }}" class="{{ $c['floatingLabel'] }}">
-                    {{ $label }}
-                    @if($required)<span class="text-error ml-0.5">*</span>@endif
-                </label>
-            @endif
 
             @if($iconRight)
                 <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-base-content/40 pointer-events-none">

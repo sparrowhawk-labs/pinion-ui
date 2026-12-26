@@ -18,12 +18,12 @@ class UiInstall extends Command
         {--skip-hooks : Skip installing the lint-after-edit Claude Code hook}
         {--git-hook : Install a general (agent-agnostic) git pre-commit ui:lint hook}';
 
-    protected $description = 'Install pinion-ui v2 components with required dependencies';
+    protected $description = 'Install pinion-ui components with required dependencies';
 
     public function handle()
     {
         $this->info('');
-        $this->info('  pinion-ui v2 Installation');
+        $this->info('  pinion-ui installation');
         $this->info('  ─────────────────────────');
         $this->newLine();
 
@@ -98,7 +98,7 @@ class UiInstall extends Command
         $this->newLine();
         $this->line('  Theme: pinion (GitHub-Primer-derived blue) is shipped as the default.');
         $this->line('  Every theme has a dark pair — for dark mode set <html data-theme="pinion-dark">.');
-        $this->line('  39 themes × light/dark ship built in: zen, frost, ember, … (<name> / <name>-dark).');
+        $this->line('  55 themes × light/dark ship built in: zen, frost, ember, … (<name> / <name>-dark).');
         $this->newLine();
         $this->line('  Documentation:');
         $this->line('    - README:     vendor/sparrowhawk-labs/pinion-ui/README.md');

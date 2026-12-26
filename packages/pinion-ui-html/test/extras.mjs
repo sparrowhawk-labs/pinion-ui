@@ -29,7 +29,42 @@ const page = async (path, options) => { const ctx = await browser.newContext(opt
   if (process.env.CDN !== 'live') await p.route(`${CDN}/**`, (r) => { const f = new URL(r.request().url()).pathname.split('/dist/')[1]; return r.fulfill({ contentType: TYPES[extname(f)], body: readFileSync(join(dist, f)) }); });
   p.missing = []; p.on('response', (r) => r.status() >= 400 && p.missing.push(r.url())); await p.goto(base + path); await p.waitForTimeout(200); return p; };
 
+const files = [['a.png'], ['b.png'], ['c.png']].map(([name]) => ({ name, mimeType: 'image/png', buffer: Buffer.from('x') }));
+const sent = (p) => p.evaluate(() => [...new FormData(document.querySelector('form')).values()].map((f) => f.name).join());
+/** For every painted frame: the page's background, the colour of a button with a transition, the icon. */
+const watch = () => { const log = (window.frames_ = []); const look = () => {
+  const b = document.querySelector('[aria-label="Toggle theme"]'), t = document.getElementById('trail');
+  if (b && t) log.push([getComputedStyle(document.body).backgroundColor, getComputedStyle(t).color, [...b.querySelectorAll('svg')].map((s) => getComputedStyle(s).display).join()].join('|'));
+  requestAnimationFrame(look); }; requestAnimationFrame(look); };
+const themed = () => `<!doctype html><html data-theme="pinion"><head><link rel="stylesheet" href="/pinion.css"><style>body{background:var(--color-base-100)}#trail{color:var(--color-base-content);transition:color .2s}</style><script>(${watch})()</script></head><body>${snippet('theme-switcher')}<p id="trail">x</p><script defer src="/pinion.js"></script></body></html>`;
+
 const tests = {
+  'file-upload: a removed file is not sent, dropped files are, a reset empties the list': async () => {
+    body['/files'] = `<form>${snippet('file-upload')}<button type="reset">Reset</button></form>`; const p = await page('/files');
+    await p.locator('input[type=file]').setInputFiles(files); await p.locator('button[aria-label="Remove file"]').nth(1).click();
+    const kept = await sent(p) === 'a.png,c.png' && await p.getByRole('listitem').count() === 2;
+    const taken = await p.locator('input[type=file]').evaluate((i) => { const data = new DataTransfer(); data.items.add(new File(['x'], 'd.png', { type: 'image/png' })); data.items.add(new File(['x'], 'e.png', { type: 'image/png' })); return !i.parentElement.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: data })); });
+    const dropped = await sent(p) === 'd.png,e.png' && await p.getByText('e.png').isVisible();
+    let outside = true; // a drag from outside the browser: only Chromium lets a test make one
+    if (engine === 'chromium') {
+      const cdp = await p.context().newCDPSession(p), box = await p.getByText('or drag and drop here').boundingBox();
+      for (const type of ['dragEnter', 'dragOver', 'drop']) await cdp.send('Input.dispatchDragEvent', { type, x: box.x + 9, y: box.y + 5, data: { items: [], files: [join(dist, 'pinion.css')], dragOperationsMask: 1 } });
+      await p.waitForTimeout(200); outside = await sent(p) === 'pinion.css';
+    }
+    await p.getByRole('button', { name: 'Reset' }).click(); await p.waitForTimeout(100);
+    return kept && taken && dropped && outside && await p.getByRole('listitem').count() === 0;
+  },
+  'theme-switcher: the page changes in one frame, and opens in the saved theme': async () => {
+    body['/theme'] = themed(); const p = await page('/theme'); const click = () => p.getByRole('button', { name: 'Toggle theme' }).click();
+    await click(); await p.waitForTimeout(400); const seen = new Set(await p.evaluate(() => window.frames_));
+    await p.reload(); await p.waitForTimeout(400); const opened = new Set(await p.evaluate(() => window.frames_));
+    return seen.size === 2 && opened.size === 1 && seen.has([...opened][0]) && await p.evaluate(() => document.documentElement.dataset.theme) === 'pinion-dark';
+  },
+  'button-group: the chosen button is filled, and only one is': async () => {
+    body['/group'] = snippet('button-group'); const p = await page('/group'); await p.getByRole('button', { name: 'Month' }).click(); await p.mouse.move(0, 300); await p.waitForTimeout(400);
+    const fill = await p.locator('button').evaluateAll((all) => all.map((b) => [b.getAttribute('aria-pressed'), getComputedStyle(b).backgroundColor !== 'rgba(0, 0, 0, 0)', getComputedStyle(b, '::after').width === '16px'].join()));
+    return fill.join(' ') === 'false,false,false false,false,false true,true,true';
+  },
   'terminal keeps the prompt and the command on one line': async () => {
     body['/terminal-line'] = snippet('terminal'); const p = await page('/terminal-line'); await p.waitForTimeout(900);
     return p.evaluate(() => { const [prompt, text] = [...document.querySelectorAll('.whitespace-pre-wrap span')].map((e) => e.getBoundingClientRect()); return prompt.top === text.top && prompt.left - document.querySelector('.whitespace-pre-wrap').getBoundingClientRect().left < 1; });

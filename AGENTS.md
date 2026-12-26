@@ -1,6 +1,6 @@
 # AGENTS.md — pinion-ui (Laravel Blade adapter)
 
-> **Stack**: Laravel Blade + Tailwind v4 + daisyUI v5 + Alpine.js. This is the Blade stack adapter for Pinion UI. Vanilla / React / Vue / Web Components adapters will each ship as their own NPM package with their own `AGENTS.md` (planned v0.5+). One package = one stack adapter, self-contained.
+> **Stack**: Laravel Blade + Tailwind v4 + daisyUI v5 + Alpine.js. This is the Blade stack adapter for Pinion UI. Plain HTML is a separate edition with its own docs: [`packages/pinion-ui-html`](./packages/pinion-ui-html/README.md).
 
 **Read this file before writing code that uses `sparrowhawk-labs/pinion-ui`.** It captures the rules, gotchas, and lookup paths an AI agent needs to use Pinion UI correctly.
 
@@ -55,7 +55,7 @@ Per-component docs cover the full prop tables and slot contracts: [`reference/co
 
 | Layer | Where it lives | Examples |
 |---|---|---|
-| **Theme** (color palette) | `<html data-theme="...">` | `pinion`, `pinion-dark`, `monokai`, `payments-dark` (54 original light/dark pairs — see the theme lineup section below; daisyUI's built-in themes do **not** exist in the build) |
+| **Theme** (color palette) | `<html data-theme="...">` | `pinion`, `pinion-dark`, `monokai`, `payments-dark` (55 original light/dark pairs — see the theme lineup section below; daisyUI's built-in themes do **not** exist in the build) |
 | **Tune** (shape / space / font) | `<html data-tune="...">` | `default`, `minimal`, `tech`, `editorial`, `soft`, `plush`, `proto` (13 presets) |
 | **Component** (variant / size / state) | Blade props | `color="primary"`, `size="lg"`, `dismissible` |
 | **Responsive root text** (opt-in) | `<html data-text-scale="a\|b">` | drops the ROOT font-size on narrow screens, so everything authored in rem — glyphs, t-shirt spacing, field heights — shrinks together. Omit for no change. |
@@ -155,7 +155,7 @@ Suppress an intentional exception with a `pinion-lint-ignore` comment on the lin
 
 ## Theme lineup & selection guide (v0.7.0)
 
-pinion-ui ships **only original themes**. daisyUI's built-in themes are disabled (`themes: false`) — setting `data-theme="dracula"` or `"light"` does nothing. The lineup is 54 themes, each a **light/dark pair** (Tonal = tone-on-tone sets since v0.15.0: primary / secondary / accent share the base hue; primary is a surface tone one step off the canvas in both modes, so `bg-primary` surfaces flip with the mode and never invert. Such a primary is unreadable as *text* — which is why every theme block carries an ink per semantic color (`--pn-ink` / `--pn-ink-<name>`) and the preset re-routes the foreground uses of every color to it; see **Ink** under the color vocabulary. Nothing to do on your side: keep writing `text-primary` / `text-warning`. The filled primary button uses `--pn-solid-primary` for the same reason (v0.26.0)):
+pinion-ui ships **only original themes**. daisyUI's built-in themes are disabled (`themes: false`) — setting `data-theme="dracula"` or `"light"` does nothing. The lineup is 55 themes, each a **light/dark pair** (Tonal = tone-on-tone sets since v0.15.0: primary / secondary / accent share the base hue; primary is a surface tone one step off the canvas in both modes, so `bg-primary` surfaces flip with the mode and never invert. Such a primary is unreadable as *text* — which is why every theme block carries an ink per semantic color (`--pn-ink` / `--pn-ink-<name>`) and the preset re-routes the foreground uses of every color to it; see **Ink** under the color vocabulary. Nothing to do on your side: keep writing `text-primary` / `text-warning`. The filled primary button uses `--pn-solid-primary` for the same reason (v0.26.0)):
 
 - **Naming**: `<name>` = light, `<name>-dark` = dark (`payments` / `payments-dark`), and **all names are bare** — the v0.6 `mood-` prefix was dropped in v0.7.0 (`mood-zen` → `zen`, …; the whole prefix is gone). A theme's category (Brand / Mood / SaaS / Industry / Tonal) is metadata: it lives in `lineup.json`, in the Group column below, and as the grouped headings + category chip in `<x-theme-tune-switcher>` — it is no longer encoded in the name.
 - **Default**: `pinion` applies at `:root` automatically when no `data-theme` is set; if the OS prefers dark (`prefers-color-scheme: dark`), `pinion-dark` applies instead (it carries daisyUI's `prefersdark` flag). An explicit `data-theme` on any element always wins over both. To pin light regardless of OS setting, set `data-theme="pinion"` explicitly.

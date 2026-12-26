@@ -1,6 +1,6 @@
 ## pinion-ui (AI agents) — Laravel Blade adapter
 
-**Stack**: Laravel Blade + Tailwind v4 + daisyUI v5 + Alpine.js. (Vanilla / React / Vue / Web Components adapters are planned as separate NPM packages for v0.5+; each will ship its own `AGENTS.md` so the consumer's LLM reads one stack adapter at a time, not a multi-stack mega-doc.)
+**Stack**: Laravel Blade + Tailwind v4 + daisyUI v5 + Alpine.js. (Plain HTML is a separate edition with its own docs: `packages/pinion-ui-html/README.md`. Do not mix its snippets into Blade.)
 
 Before writing pinion-ui code, read **`vendor/sparrowhawk-labs/pinion-ui/AGENTS.md`** — it lists calling conventions (`<x-button>` anonymous / `<x-pn::button>` namespaced), the Compose-pattern invariants, daisyUI gotchas (verified, do not "fix"), and the lookup workflow for per-component reference docs.
 
@@ -11,7 +11,7 @@ Before writing pinion-ui code, read **`vendor/sparrowhawk-labs/pinion-ui/AGENTS.
 
 **Never daisyUI _component_ classes** (`.btn` `.card` `.badge` `.input` `.alert` `.menu` …) — excluded from the build, they produce no styling. **Never fixed palette/hex colors** (`bg-blue-500`, `#1d4ed8`) — they ignore `data-theme`. Full rule + examples: AGENTS.md → "Class vocabulary".
 
-**Themes**: pinion-ui ships 37 original themes as `<name>` (light) / `<name>-dark` pairs — daisyUI's stock themes (`light`, `dark`, `dracula`, …) do **not** exist in the build. Default is `pinion`. When scaffolding a page, pick the theme whose domain matches the app (e.g. `payments`, `monokai`, `atelier`) via **AGENTS.md → "Theme lineup & selection guide"** and set `<html data-theme="…" data-tune="…">`.
+**Themes**: pinion-ui ships 55 original themes as `<name>` (light) / `<name>-dark` pairs — daisyUI's stock themes (`light`, `dark`, `dracula`, …) do **not** exist in the build. Default is `pinion`. When scaffolding a page, pick the theme whose domain matches the app (e.g. `payments`, `monokai`, `atelier`) via **AGENTS.md → "Theme lineup & selection guide"** and set `<html data-theme="…" data-tune="…">`.
 
 This block is a *summary*. Anything not stated here is authoritative in **AGENTS.md → "Class vocabulary"** — read it when the summary doesn't cover your case. Enforcement backstop: **`php artisan ui:lint`** flags excluded daisyUI component classes and fixed/hex colors and exits non-zero, so it gates CI / pre-commit / a PostToolUse hook.
 

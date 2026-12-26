@@ -82,6 +82,19 @@ The wrapper softens hover. To keep the **active** button fully saturated, use `!
 </x-button-group>
 ```
 
+### One of several (toggle)
+
+```blade
+<div x-data="{ range: 'Week' }">
+    <x-button-group aria-label="Range">
+        @foreach (['Day', 'Week', 'Month'] as $r)
+            <x-button appearance="outline" color="neutral"
+                x-bind:aria-pressed="range === '{{ $r }}'" x-on:click="range = '{{ $r }}'">{{ $r }}</x-button>
+        @endforeach
+    </x-button-group>
+</div>
+```
+
 ## Class composition
 
 See [`src/Compose/ButtonGroupComposer.php`](../../src/Compose/ButtonGroupComposer.php). Returns `root` only — a long class string composed of:
@@ -90,6 +103,7 @@ See [`src/Compose/ButtonGroupComposer.php`](../../src/Compose/ButtonGroupCompose
 - **Radii reset + restore**: `[&>*]:rounded-none [&>*:first-child]:rounded-l-[var(--radius-field)] [&>*:last-child]:rounded-r-[var(--radius-field)]` (top/bottom for vertical).
 - **Inner-border collapse**: `[&>*:not(:last-child)]:border-r-0` (bottom for vertical).
 - **Active-item seam ownership** (v0.10.4): `[&>[aria-pressed=true]:not(:last-child)]:border-r-[length:var(--border)] [&>[aria-pressed=true]+*]:border-l-0` — the `aria-pressed="true"` segment takes back its trailing border and the next item drops its leading one, so all four edges of the active segment paint in the active color.
+- **Toggles** (v0.28.0): a child with `aria-pressed="true"` is filled with `base-content` and carries a small bar, so the chosen one shows in every theme and tune, and without colour. Children with `aria-pressed="false"` share one quiet outline, whatever their own `appearance`. Buttons without `aria-pressed` are left alone.
 - **Soft hover**: `[&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300`.
 
 This replaces the pre-v0.3.3 reliance on daisyUI's `.join` / `.join-item` system, which lost to Tailwind utility specificity in practice (Tailwind's `rounded-[var(--radius-field)]` on each child outranked daisyUI's `:where(...)` selectors). The new approach is self-contained and works regardless of child component.
@@ -105,4 +119,4 @@ This replaces the pre-v0.3.3 reliance on daisyUI's `.join` / `.join-item` system
 - **v0.3.3 BC note**: `class="join-item"` on children is no longer needed. Leaving it in place is harmless (the class becomes inert). Drop it when you next touch the markup.
 - **v0.3.3 BC note**: hover styling is now overridden by the wrapper (soft tint). If you rely on a child's own appearance hover (e.g. `outline-neutral`'s full-invert), use `!important` in your override class or move that button out of `<x-button-group>`.
 - Icon-only group items typically need `class="w-10 h-10 !p-0"` to keep square cells; `aria-label` is recommended on each.
-- The `active`-state pattern requires `!important` (`!bg-primary !text-primary-content !border-primary`) so the active style outranks the wrapper's hover override. Without `!`, the hover tint covers the active highlight.
+- Mark the chosen button with `aria-pressed` and nothing else. Your own `!bg-primary !text-primary-content !border-primary` still wins over the built-in fill if you want another colour.

@@ -1,37 +1,45 @@
 [
     {
         "name": "default — horizontal: inline-flex + radii zeroed except ends + soft hover override",
-        "props": {},
+        "props": [],
         "expected": {
-            "root": "inline-flex [&>*]:rounded-none [&>*:first-child]:rounded-l-[var(--radius-field)] [&>*:last-child]:rounded-r-[var(--radius-field)] [&>*:not(:last-child)]:border-r-0 [&>[aria-pressed=true]:not(:last-child)]:border-r-[length:var(--border)] [&>[aria-pressed=true]+*]:border-l-0 [&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300"
+            "root": "inline-flex [&>*]:rounded-none [&>*:first-child]:rounded-l-[var(--radius-field)] [&>*:last-child]:rounded-r-[var(--radius-field)] [&>*:not(:last-child)]:border-r-0 [&>[aria-pressed=true]:not(:last-child)]:border-r-[length:var(--border)] [&>[aria-pressed=true]+*]:border-l-0 [&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300 [&>[aria-pressed=true]]:relative [&>[aria-pressed=true]]:bg-base-content [&>[aria-pressed=true]]:text-base-100 [&>[aria-pressed=true]]:border-base-content [&>[aria-pressed=true]]:hover:bg-base-content [&>[aria-pressed=true]]:hover:text-base-100 [&>[aria-pressed=true]]:hover:border-base-content [&>[aria-pressed=false]]:bg-transparent [&>[aria-pressed=false]]:text-base-content [&>[aria-pressed=false]]:border-base-content/10 [&>[aria-pressed=true]]:after:absolute [&>[aria-pressed=true]]:after:rounded-full [&>[aria-pressed=true]]:after:bg-current [&>[aria-pressed=true]]:after:bottom-[3px] [&>[aria-pressed=true]]:after:inset-x-0 [&>[aria-pressed=true]]:after:mx-auto [&>[aria-pressed=true]]:after:w-4 [&>[aria-pressed=true]]:after:h-[3px]"
         }
     },
     {
         "name": "orientation=horizontal (explicit) — same as default",
-        "props": { "orientation": "horizontal" },
+        "props": {
+            "orientation": "horizontal"
+        },
         "expected": {
-            "root": "inline-flex [&>*]:rounded-none [&>*:first-child]:rounded-l-[var(--radius-field)] [&>*:last-child]:rounded-r-[var(--radius-field)] [&>*:not(:last-child)]:border-r-0 [&>[aria-pressed=true]:not(:last-child)]:border-r-[length:var(--border)] [&>[aria-pressed=true]+*]:border-l-0 [&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300"
+            "root": "inline-flex [&>*]:rounded-none [&>*:first-child]:rounded-l-[var(--radius-field)] [&>*:last-child]:rounded-r-[var(--radius-field)] [&>*:not(:last-child)]:border-r-0 [&>[aria-pressed=true]:not(:last-child)]:border-r-[length:var(--border)] [&>[aria-pressed=true]+*]:border-l-0 [&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300 [&>[aria-pressed=true]]:relative [&>[aria-pressed=true]]:bg-base-content [&>[aria-pressed=true]]:text-base-100 [&>[aria-pressed=true]]:border-base-content [&>[aria-pressed=true]]:hover:bg-base-content [&>[aria-pressed=true]]:hover:text-base-100 [&>[aria-pressed=true]]:hover:border-base-content [&>[aria-pressed=false]]:bg-transparent [&>[aria-pressed=false]]:text-base-content [&>[aria-pressed=false]]:border-base-content/10 [&>[aria-pressed=true]]:after:absolute [&>[aria-pressed=true]]:after:rounded-full [&>[aria-pressed=true]]:after:bg-current [&>[aria-pressed=true]]:after:bottom-[3px] [&>[aria-pressed=true]]:after:inset-x-0 [&>[aria-pressed=true]]:after:mx-auto [&>[aria-pressed=true]]:after:w-4 [&>[aria-pressed=true]]:after:h-[3px]"
         }
     },
     {
         "name": "orientation=vertical — flex-col + radii on top/bottom + bottom border collapse",
-        "props": { "orientation": "vertical" },
+        "props": {
+            "orientation": "vertical"
+        },
         "expected": {
-            "root": "inline-flex flex-col [&>*]:rounded-none [&>*:first-child]:rounded-t-[var(--radius-field)] [&>*:last-child]:rounded-b-[var(--radius-field)] [&>*:not(:last-child)]:border-b-0 [&>[aria-pressed=true]:not(:last-child)]:border-b-[length:var(--border)] [&>[aria-pressed=true]+*]:border-t-0 [&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300"
+            "root": "inline-flex flex-col [&>*]:rounded-none [&>*:first-child]:rounded-t-[var(--radius-field)] [&>*:last-child]:rounded-b-[var(--radius-field)] [&>*:not(:last-child)]:border-b-0 [&>[aria-pressed=true]:not(:last-child)]:border-b-[length:var(--border)] [&>[aria-pressed=true]+*]:border-t-0 [&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300 [&>[aria-pressed=true]]:relative [&>[aria-pressed=true]]:bg-base-content [&>[aria-pressed=true]]:text-base-100 [&>[aria-pressed=true]]:border-base-content [&>[aria-pressed=true]]:hover:bg-base-content [&>[aria-pressed=true]]:hover:text-base-100 [&>[aria-pressed=true]]:hover:border-base-content [&>[aria-pressed=false]]:bg-transparent [&>[aria-pressed=false]]:text-base-content [&>[aria-pressed=false]]:border-base-content/10 [&>[aria-pressed=true]]:after:absolute [&>[aria-pressed=true]]:after:rounded-full [&>[aria-pressed=true]]:after:bg-current [&>[aria-pressed=true]]:after:left-1 [&>[aria-pressed=true]]:after:inset-y-0 [&>[aria-pressed=true]]:after:my-auto [&>[aria-pressed=true]]:after:h-4 [&>[aria-pressed=true]]:after:w-[3px]"
         }
     },
     {
         "name": "unknown orientation → fallback to horizontal",
-        "props": { "orientation": "diagonal" },
+        "props": {
+            "orientation": "diagonal"
+        },
         "expected": {
-            "root": "inline-flex [&>*]:rounded-none [&>*:first-child]:rounded-l-[var(--radius-field)] [&>*:last-child]:rounded-r-[var(--radius-field)] [&>*:not(:last-child)]:border-r-0 [&>[aria-pressed=true]:not(:last-child)]:border-r-[length:var(--border)] [&>[aria-pressed=true]+*]:border-l-0 [&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300"
+            "root": "inline-flex [&>*]:rounded-none [&>*:first-child]:rounded-l-[var(--radius-field)] [&>*:last-child]:rounded-r-[var(--radius-field)] [&>*:not(:last-child)]:border-r-0 [&>[aria-pressed=true]:not(:last-child)]:border-r-[length:var(--border)] [&>[aria-pressed=true]+*]:border-l-0 [&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300 [&>[aria-pressed=true]]:relative [&>[aria-pressed=true]]:bg-base-content [&>[aria-pressed=true]]:text-base-100 [&>[aria-pressed=true]]:border-base-content [&>[aria-pressed=true]]:hover:bg-base-content [&>[aria-pressed=true]]:hover:text-base-100 [&>[aria-pressed=true]]:hover:border-base-content [&>[aria-pressed=false]]:bg-transparent [&>[aria-pressed=false]]:text-base-content [&>[aria-pressed=false]]:border-base-content/10 [&>[aria-pressed=true]]:after:absolute [&>[aria-pressed=true]]:after:rounded-full [&>[aria-pressed=true]]:after:bg-current [&>[aria-pressed=true]]:after:bottom-[3px] [&>[aria-pressed=true]]:after:inset-x-0 [&>[aria-pressed=true]]:after:mx-auto [&>[aria-pressed=true]]:after:w-4 [&>[aria-pressed=true]]:after:h-[3px]"
         }
     },
     {
         "name": "empty string orientation → fallback to horizontal",
-        "props": { "orientation": "" },
+        "props": {
+            "orientation": ""
+        },
         "expected": {
-            "root": "inline-flex [&>*]:rounded-none [&>*:first-child]:rounded-l-[var(--radius-field)] [&>*:last-child]:rounded-r-[var(--radius-field)] [&>*:not(:last-child)]:border-r-0 [&>[aria-pressed=true]:not(:last-child)]:border-r-[length:var(--border)] [&>[aria-pressed=true]+*]:border-l-0 [&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300"
+            "root": "inline-flex [&>*]:rounded-none [&>*:first-child]:rounded-l-[var(--radius-field)] [&>*:last-child]:rounded-r-[var(--radius-field)] [&>*:not(:last-child)]:border-r-0 [&>[aria-pressed=true]:not(:last-child)]:border-r-[length:var(--border)] [&>[aria-pressed=true]+*]:border-l-0 [&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300 [&>[aria-pressed=true]]:relative [&>[aria-pressed=true]]:bg-base-content [&>[aria-pressed=true]]:text-base-100 [&>[aria-pressed=true]]:border-base-content [&>[aria-pressed=true]]:hover:bg-base-content [&>[aria-pressed=true]]:hover:text-base-100 [&>[aria-pressed=true]]:hover:border-base-content [&>[aria-pressed=false]]:bg-transparent [&>[aria-pressed=false]]:text-base-content [&>[aria-pressed=false]]:border-base-content/10 [&>[aria-pressed=true]]:after:absolute [&>[aria-pressed=true]]:after:rounded-full [&>[aria-pressed=true]]:after:bg-current [&>[aria-pressed=true]]:after:bottom-[3px] [&>[aria-pressed=true]]:after:inset-x-0 [&>[aria-pressed=true]]:after:mx-auto [&>[aria-pressed=true]]:after:w-4 [&>[aria-pressed=true]]:after:h-[3px]"
         }
     }
 ]

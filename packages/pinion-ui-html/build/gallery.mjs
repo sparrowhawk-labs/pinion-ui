@@ -73,7 +73,7 @@ export function gallery(components, snippets) {
   .g-card details { border-top: 1px solid var(--color-base-300); padding: 8px 16px 12px; font-size: 13px; }
   .g-card summary { cursor: pointer; }
   .g-card pre { margin-top: 8px; }
-  [id="skin-wall"], [id="section-hero"], [id="theme-tune-switcher"], [id="pagination"] { grid-column: 1 / -1; }
+  [id="section-hero"], [id="theme-tune-switcher"], [id="pagination"] { grid-column: 1 / -1; }
 </style>
 </head>
 <body>

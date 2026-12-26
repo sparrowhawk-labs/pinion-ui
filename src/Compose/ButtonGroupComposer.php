@@ -15,6 +15,7 @@ namespace SparrowhawkLabs\PinionUi\Compose;
  *   2. collapse the inner border between adjacent children
  *   3. soften hover so a segmented control reads as a calm tint rather
  *      than a saturated full inversion
+ *   4. show which toggle is on (`aria-pressed="true"`)
  *
  * Children no longer need `class="join-item"` — the wrapper handles
  * everything. The class is still harmless if passed for BC.
@@ -66,6 +67,25 @@ class ButtonGroupComposer
         // reads too heavy when several buttons sit shoulder-to-shoulder).
         $softHover = '[&>*]:hover:bg-base-200 [&>*]:hover:text-base-content [&>*]:hover:border-base-300';
 
-        return FieldVariants::join($layout, $radii, $borderCollapse, $activeSeam, $softHover);
+        return FieldVariants::join($layout, $radii, $borderCollapse, $activeSeam, $softHover, self::toggles($vertical));
+    }
+
+    /**
+     * Toggles (children with `aria-pressed`). The one that is on inverts to
+     * text-on-page colours: the strongest contrast every theme has, whatever
+     * its primary is. The bar inside it is the cue that needs no colour at
+     * all; it is absolute, so choosing never moves a label. Toggles that are
+     * off share one quiet look, or a row of solid buttons would hide the
+     * chosen one. A child's own `!bg-…` still wins.
+     */
+    private static function toggles(bool $vertical): string
+    {
+        $on = '[&>[aria-pressed=true]]:relative [&>[aria-pressed=true]]:bg-base-content [&>[aria-pressed=true]]:text-base-100 [&>[aria-pressed=true]]:border-base-content [&>[aria-pressed=true]]:hover:bg-base-content [&>[aria-pressed=true]]:hover:text-base-100 [&>[aria-pressed=true]]:hover:border-base-content';
+        $off = '[&>[aria-pressed=false]]:bg-transparent [&>[aria-pressed=false]]:text-base-content [&>[aria-pressed=false]]:border-base-content/10';
+        $bar = '[&>[aria-pressed=true]]:after:absolute [&>[aria-pressed=true]]:after:rounded-full [&>[aria-pressed=true]]:after:bg-current ' . ($vertical
+            ? '[&>[aria-pressed=true]]:after:left-1 [&>[aria-pressed=true]]:after:inset-y-0 [&>[aria-pressed=true]]:after:my-auto [&>[aria-pressed=true]]:after:h-4 [&>[aria-pressed=true]]:after:w-[3px]'
+            : '[&>[aria-pressed=true]]:after:bottom-[3px] [&>[aria-pressed=true]]:after:inset-x-0 [&>[aria-pressed=true]]:after:mx-auto [&>[aria-pressed=true]]:after:w-4 [&>[aria-pressed=true]]:after:h-[3px]');
+
+        return "$on $off $bar";
     }
 }
